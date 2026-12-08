@@ -20,7 +20,7 @@ services:
       - POSTGRES_PASSWORD=onlinejudge
 
   judge-server:
-    image: registry.cn-hangzhou.aliyuncs.com/onlinejudge/judge_server
+    image: xmuoj/judge-server:py311
     container_name: judge-server
     restart: always
     read_only: true
@@ -43,6 +43,29 @@ services:
       - TOKEN=CHANGE_THIS
       # - judger_debug=1
   
+  judge-server-2:
+    image: xmuoj/judge-server:py311
+    container_name: judge-server-2
+    restart: always
+    read_only: true
+    cap_drop:
+      - SETPCAP
+      - MKNOD
+      - NET_BIND_SERVICE
+      - SYS_CHROOT
+      - SETFCAP
+      - FSETID
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./data/backend/test_case:/test_case:ro
+      - ./data/judge_server_2/log:/log
+      - ./data/judge_server_2/run:/judger
+    environment:
+      - SERVICE_URL=http://judge-server-2:8080
+      - BACKEND_URL=http://oj-backend:8000/api/judge_server_heartbeat/
+      - TOKEN=CHANGE_THIS
+
   oj-backend:
     image: registry.cn-hangzhou.aliyuncs.com/onlinejudge/oj_backend
     container_name: oj-backend
