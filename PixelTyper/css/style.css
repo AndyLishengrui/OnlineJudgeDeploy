@@ -414,3 +414,20 @@ body {
 @media (max-width: 600px) {
   .llm-mods { grid-template-columns: 1fr; }
 }
+
+/* ─── 平板软键盘代理（仅触屏设备生效，桌面端不可见不聚焦） ─── */
+.kbd-proxy {
+  position: fixed; left: 4px; bottom: 4px; width: 40px; height: 30px;
+  font-size: 16px; padding: 0; border: 0; resize: none;
+  opacity: .02;                       /* 不能为 0：iOS 对完全透明的输入框不弹键盘 */
+  color: transparent; caret-color: transparent; background: transparent;
+  pointer-events: none;               /* 不拦截触摸，焦点全靠程序给 */
+  z-index: 5;
+}
+.touch-tab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 6;
+  font-size: 20px; padding: 12px 20px;
+  touch-action: manipulation;
+}
+/* 游戏区消双击缩放/点按延迟（平板连续点按补键盘焦点用） */
+#screen-game { touch-action: manipulation; }

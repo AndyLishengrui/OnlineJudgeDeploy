@@ -23,7 +23,7 @@
 
   // 中文字符（含中文注释、中文串、全角标点、破折号/省略号/中文引号）无法用键盘直接敲，
   // 这类位置在打字时自动跳过：不计击键、不计准确率，也不要求输入。
-  const AUTO_RE = /[\u00B7\u2000-\u206F\u2E80-\u2FFF\u3000-\u303F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/;
+  const AUTO_RE = /[\u00A0-\u00BF\u00D7\u00F7\u2000-\u27BF\u2E80-\u2FFF\u3000-\u303F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/;
   const isAutoChar = ch => AUTO_RE.test(ch);
 
   class TypingSession {
@@ -103,7 +103,7 @@
       let lineStart = 0;
       for (let k = 0; k <= n; k++) {
         if (k === n || s[k] === '\n') {
-          let allAuto = true;
+          let allAuto = k > lineStart;  // 空行不算「整行注释」，行尾换行仍要敲
           for (let m = lineStart; m < k; m++) { if (!auto[m]) { allAuto = false; break; } }
           if (allAuto && k < n) auto[k] = true;
           lineStart = k + 1;

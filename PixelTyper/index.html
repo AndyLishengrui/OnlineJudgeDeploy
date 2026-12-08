@@ -120,6 +120,12 @@
 
     <div id="ime-warning" class="ime-warning hidden">⚠ 检测到中文输入法<br>请切换为英文输入法 (Shift / Ctrl+Space)</div>
     <div id="shake-anchor"></div>
+
+    <!-- 平板软键盘代理：触屏设备聚焦它唤出系统键盘，input/keydown 统一喂给引擎（桌面端不聚焦、无感知） -->
+    <textarea id="kbd-proxy" class="kbd-proxy" tabindex="-1" aria-hidden="true"
+      autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+      enterkeyhint="enter" data-enable-grammarly="false"></textarea>
+    <button class="px-btn touch-tab hidden" id="btn-tab-touch" type="button" title="补当前行缩进">⇥ Tab</button>
   </section>
 
   <!-- ══════════ 结算画面 ══════════ -->

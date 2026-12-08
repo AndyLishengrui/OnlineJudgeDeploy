@@ -83,6 +83,15 @@ window.PTAB_LESSONS = [
   "src": "10 题 · 20 关",
   "p": 10,
   "n": 20
+ },
+ {
+  "no": 12,
+  "mod": 3,
+  "label": "PTA12",
+  "title": "字典2",
+  "src": "8 题 · 16 关",
+  "p": 8,
+  "n": 16
  }
 ];
 window.PTAB_SNIPPETS = [
@@ -1561,5 +1570,149 @@ window.PTAB_SNIPPETS = [
   "hint": "另一种写法",
   "alt": true,
   "code": "a = input()\nb = input()\nprint(a.translate({ord(c): None for c in b}))"
+ },
+ {
+  "id": "pta-12-01",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.1 通过两个列表构建字典",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "keys = input().split()\nvals = input().split()\nd = dict(zip(keys, vals))\nprint(sorted(d.items()))"
+ },
+ {
+  "id": "pta-12-01b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.1 通过两个列表构建字典",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "keys = input().split()\nvals = input().split()\nd = {k: v for k, v in zip(keys, vals)}\nprint(sorted(d.items()))"
+ },
+ {
+  "id": "pta-12-02",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.2 求单词长度并排序",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "n = int(input())\nws = [input() for _ in range(n)]\nfor w in sorted(ws):\n    print(w, len(w))"
+ },
+ {
+  "id": "pta-12-02b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.2 求单词长度并排序",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "n = int(input())\nws = sorted(input() for _ in range(n))\nfor w in ws:\n    print(f\"{w} {len(w)}\")"
+ },
+ {
+  "id": "pta-12-03",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.3 求单词长度（元组输出）",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "n = int(input())\nws = [input() for _ in range(n)]\nfor w in sorted(ws, key=lambda w: (len(w), w)):\n    print((len(w), w))"
+ },
+ {
+  "id": "pta-12-03b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.3 求单词长度（元组输出）",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "n = int(input())\npairs = sorted((len(w), w) for w in (input() for _ in range(n)))\nfor p in pairs:\n    print(p)"
+ },
+ {
+  "id": "pta-12-04",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.4 统计一段英文中的字符个数",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "from collections import Counter\ns = input().lower()\nc = Counter(ch for ch in s if ch.isalpha())\nfor ch, n in c.most_common(5):\n    print(f\"{ch} {n},\", end=\"\")\nprint()"
+ },
+ {
+  "id": "pta-12-04b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.4 统计一段英文中的字符个数",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "s = input().lower()\nd = {}\nfor ch in s:\n    if ch.isalpha():\n        d[ch] = d.get(ch, 0) + 1\ntop = sorted(d.items(), key=lambda kv: -kv[1])[:5]\nprint(\"\".join(f\"{ch} {n},\" for ch, n in top))"
+ },
+ {
+  "id": "pta-12-05",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.5 统计单词个数并排序输出",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "words = set()\nwhile True:\n    line = input().strip()\n    if line == \"!!!!!\":\n        break\n    if line:\n        words.update(line.split())\nws = sorted(words)\nprint(len(ws))\nfor w in ws[:10]:\n    print(w)"
+ },
+ {
+  "id": "pta-12-05b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.5 统计单词个数并排序输出",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "import sys\nwords = set()\nfor line in sys.stdin:\n    line = line.strip()\n    if line == \"!!!!!\":\n        break\n    words.update(line.split())\nws = sorted(words)\nprint(len(ws))\nprint(\"\\n\".join(ws[:10]))"
+ },
+ {
+  "id": "pta-12-06",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.6 找出出现次数最多的字符串",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "d = {}\nwhile True:\n    s = input()\n    if s == \"q\":\n        break\n    d[s] = d.get(s, 0) + 1\nw = max(d, key=d.get)\nprint(w, d[w])"
+ },
+ {
+  "id": "pta-12-06b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.6 找出出现次数最多的字符串",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "from collections import Counter\nc = Counter()\nwhile True:\n    s = input()\n    if s == \"q\":\n        break\n    c[s] += 1\nw, n = c.most_common(1)[0]\nprint(w, n)"
+ },
+ {
+  "id": "pta-12-07",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.7 字符串去重排序",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "s = set(input())\nprint(\"\".join(sorted(s)))"
+ },
+ {
+  "id": "pta-12-07b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.7 字符串去重排序",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "s = input()\nprint(\"\".join(sorted(set(s))))"
+ },
+ {
+  "id": "pta-12-08",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.8 删除重复元素",
+  "hint": "参考代码",
+  "alt": false,
+  "code": "data = input().split(\",\")\nnums = set(int(x) for x in data)\nfor x in sorted(nums, reverse=True):\n    print(x, end=\" \")\nprint()"
+ },
+ {
+  "id": "pta-12-08b",
+  "lesson": 12,
+  "tier": 5,
+  "title": "PTA12.8 删除重复元素",
+  "hint": "另一种写法",
+  "alt": true,
+  "code": "nums = set(map(int, input().split(\",\")))\nprint(\" \".join(map(str, sorted(nums, reverse=True))) + \" \")"
  }
 ];

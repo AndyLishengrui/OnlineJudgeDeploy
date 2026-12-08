@@ -889,7 +889,8 @@
         : `打过 ${b.attempts} 次还没达标，最好准确率 ${b.bestAcc || '—'}%（达标线 80%）`;
     $('#game-timer').textContent = '0.0s';
     $('#progress-fill').style.width = '0%';
-    mascotSay('idle', opts.boss ? pick(MASCOT_LINES.boss) : pick(MASCOT_LINES.start));
+    mascotSay('idle', opts.boss ? pick(MASCOT_LINES.boss)
+      : IS_TOUCH ? '触屏模式：点屏幕唤出键盘，右下角 ⇥ 补缩进～' : pick(MASCOT_LINES.start));
 
     // 注释与文档字符串整段不要求敲（Python 用 #/三引号，C++ 用 // 与 /* */）
     const commentStyle = /^cppq-/.test(snippet.id || '') ? 'cpp' : 'python';
@@ -899,6 +900,8 @@
     setCursor(0, session.cursor);   // 开头若是注释或文档字符串，光标直接跳到第一个要敲的字符
     show('screen-game');
     $('#code-panel').focus();
+    focusKbd();
+    if (IS_TOUCH && tabBtn) tabBtn.classList.remove('hidden');
 
     gameCtx.timerId = setInterval(gameTick, 100);
   }
@@ -986,6 +989,7 @@
   function finishReview() {
     clearInterval(gameCtx.timerId);
     gameCtx.review = true;
+    if (IS_TOUCH && kbdProxy) kbdProxy.blur(); // 打完收起软键盘，复盘点按钮
     const stats = session.finalStats();
     const stars = TypingSession.starsFor(stats, gameCtx.snippet.tier);
     $('#review-title').textContent = stars > 0
@@ -1047,6 +1051,7 @@
     gameCtx.settled = true; // 复盘界面按钮+回车可能触发两次，幂等
     if (!win) { gameCtx.failed = true; session.done = true; } // 失败后锁键盘
     clearInterval(gameCtx.timerId);
+    if (IS_TOUCH && kbdProxy) kbdProxy.blur(); // 结算离开战场，收起软键盘
     const stats = session.finalStats();
     const sn = gameCtx.snippet;
     const stars = win ? TypingSession.starsFor(stats, sn.tier) : 0;
@@ -1493,6 +1498,59 @@
   let imeWarnTimer = null;
   function gameActive() { return $('#screen-game').classList.contains('active') && session && !session.done; }
 
+
+  // ─────────── 平板软键盘代理 ───────────
+  // 触屏设备没有实体键盘，全局 keydown 永远等不到事件：聚焦一个几乎透明的
+  // <textarea> 唤出系统软键盘，再把 input/keydown 统一喂给引擎（monkeytype 同款方案）。
+  // 全部逻辑包在 IS_TOUCH 里：桌面端代理永远不聚焦，行为零变化。
+  const IS_TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  const kbdProxy = $('#kbd-proxy');
+  const tabBtn = $('#btn-tab-touch');
+  const KBD_SENT = ' ';  // 哨兵字符：让 textarea 恒有内容，退格时 input 事件必定触发
+
+  function focusKbd() {
+    if (!IS_TOUCH || !kbdProxy) return;
+    kbdProxy.value = KBD_SENT;
+    kbdProxy.setSelectionRange(1, 1);
+    kbdProxy.focus({ preventScroll: true });
+  }
+
+  function feedKbdChar(c) {
+    if (!gameActive()) return;
+    if (c === '\n' && gameCtx.snippet.lane === 'ft') return; // 指法课无换行
+    session.typeChar(c, Date.now());
+  }
+
+  if (IS_TOUCH && kbdProxy) {
+    // 可打印字符走 input 事件（软键盘 keydown 常报 'Unidentified'，不可靠）
+    kbdProxy.addEventListener('input', e => {
+      const t = e.inputType || '', d = e.data;
+      kbdProxy.value = KBD_SENT;
+      kbdProxy.setSelectionRange(1, 1);
+      if (!gameActive() || e.isComposing) return;
+      if (t.startsWith('delete')) { session.backspace(Date.now()); return; }
+      if (t === 'insertLineBreak' || t === 'insertParagraph') { feedKbdChar('\n'); return; }
+      if ((t === 'insertText' || t === 'insertReplacementText') && d) [...d].forEach(feedKbdChar);
+      // insertFromPaste / insertCompositionText 等忽略：防粘贴刷关；中文 IME 有弹窗提醒
+    });
+    // 退格/回车/Tab 走 keydown：preventDefault 后内容不变、不产生 input 事件，不会重复喂
+    kbdProxy.addEventListener('keydown', e => {
+      if (!gameActive() || e.isComposing) return;
+      if (e.key === 'Backspace') { e.preventDefault(); session.backspace(Date.now()); }
+      else if (e.key === 'Enter') { e.preventDefault(); feedKbdChar('\n'); }
+      else if (e.key === 'Tab') { e.preventDefault(); session.tabFill(Date.now()); }
+    });
+    // 软键盘被收起后，点战场任意处在用户手势内重新唤出（iOS 只允许手势内 focus）
+    $('#screen-game').addEventListener('pointerdown', () => {
+      if (gameActive() && document.activeElement !== kbdProxy) focusKbd();
+    });
+    // iPad 软键盘没有 Tab 键：悬浮按钮补当前行缩进
+    tabBtn.addEventListener('click', () => {
+      if (gameActive()) { const n = session.tabFill(Date.now()); if (n > 0) SFX.key(session.combo); }
+      focusKbd();
+    });
+  }
+
   document.addEventListener('compositionstart', () => {
     if (!gameActive()) return;
     $('#ime-warning').classList.remove('hidden');
@@ -1515,6 +1573,7 @@
       return;
     }
     if (!gameActive()) return;
+    if (e.target === kbdProxy) return; // 触屏：代理聚焦时字符由它的 input/keydown 喂，防重复
     if (e.isComposing) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
@@ -1654,6 +1713,7 @@
     $('#btn-quit-level').onclick = () => {
       SFX.click();
       if (gameCtx) clearInterval(gameCtx.timerId);
+      if (IS_TOUCH && kbdProxy) kbdProxy.blur(); // 撤退也收起软键盘
       session = null;
       if (gameCtx) gameCtx.review = false;
       const bk = bankAtTier(curStageTier);

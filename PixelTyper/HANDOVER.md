@@ -25,7 +25,7 @@
 > 生成/校验脚本 `data/build_cppbank_extra.py`（C++ 卡现为 **8 实验 / 42 关**）。
 >
 > 2026-11-10：新增《Python 公共课 PTA 题库》独立卡片（`data/ptabank.js`，源 = OJ
-> [Contest 483](https://xmuoj.com/contest/483)，现为 **9 周 / 82 题 / 164 关**（PTA1–PTA11，PTA5/PTA9 无题））。
+> [Contest 483](https://xmuoj.com/contest/483)，现为 **10 周 / 90 题 / 180 关**（PTA1–PTA12，PTA5/PTA9 无题））。
 > 代码取自每题 hint 里「📖 参考题解」页的「参考代码」与「另一种写法」，同题两种写法各占一关。
 > 其中 14 题（28 份代码块）原题解含中文字符串，按老师口径**只在本卡英译**（原题解页不动）：
 > 覆盖表 `data/pta_en_overrides.json`，这些关卡的 hint 会注明「中文字符串已译成英文
@@ -36,6 +36,12 @@
 > 2026-11-18：新增《Python 面向对象编程实验》独立卡片（`data/oopbank.js`，4 实验 / 33 关，
 > tier -7）。每个实验的片段按顺序拼接 = 完整参考项目源文件（library.py / country_store.py /
 > scraper.py+merge.py / 四件套）；生成与复现脚本见仓库根目录 `oop_build_20261118/`。
+>
+> 2026-11-20：PTA 卡并入第 12 周「字典2」（8 题 / 16 关）⇒ **10 周 / 90 题 / 180 关**。
+> 同日新增**平板触屏软键盘代理**（`index.html#kbd-proxy` + `app.js` 的 `IS_TOUCH` 分支）：
+> 触屏端聚焦几乎透明的 textarea 唤出系统键盘，`input`/`keydown` 统一喂给引擎，
+> 右下角悬浮 ⇥ 按钮补当前行缩进；桌面端不聚焦、行为不变。
+> `engine.js` 的自动跳过字符集同时扩到 NBSP/×/÷ 等符号，空行不再被当成整行注释。
 
 附加：特训营地（tier 0 符号/数字训练）、每日挑战、排行榜（复用 OJ 账号）、老师自定义关卡包（管理员在线编辑 JSON 发布）。
 
