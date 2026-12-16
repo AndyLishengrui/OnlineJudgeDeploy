@@ -37,6 +37,10 @@ SCORE_MIN_INTERVAL = 1.5     # 秒，同一用户两次提交最小间隔
 ADMIN_TYPES = ("Super Admin", "Admin")
 XP_FACTOR = [0, 0.6, 1, 1.6]  # 与前端星级 XP 口径一致（不含 BOSS/每日加成）
 SID_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
+# 蓝桥杯速通执行包（/SuTong/ = py，/SuTongCpp/ = cpp）打勾进度
+SUT_SITES = ("py", "cpp")
+SUT_KEY_RE = re.compile(r"^w(0[1-9]|1[0-9]|2[0-4]):([0-9]{1,3})$")
+SUT_MAX_IDX = 200
 
 # ─────────── 数据库 ───────────
 _SCHEMA = """
@@ -67,6 +71,13 @@ CREATE TABLE IF NOT EXISTS packs (
     created_by INTEGER NOT NULL,
     created_at REAL NOT NULL,
     updated_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sut_progress (
+    user_id    INTEGER NOT NULL,
+    site       TEXT NOT NULL,
+    item_key   TEXT NOT NULL,
+    updated_at REAL NOT NULL,
+    PRIMARY KEY (user_id, site, item_key)
 );
 """
 
@@ -321,6 +332,39 @@ def validate_pack(body):
             "snippets": [validate_snippet(s, i) for i, s in enumerate(arr)]}
 
 
+def _sut_site(v):
+    if v not in SUT_SITES:
+        raise BadInput("site 必须是 py 或 cpp")
+    return v
+
+
+def _sut_key_ok(k):
+    if not isinstance(k, str):
+        return False
+    m = SUT_KEY_RE.match(k)
+    return bool(m) and int(m.group(2)) <= SUT_MAX_IDX
+
+
+def validate_sut_changes(body):
+    """POST /sut/progress 的请求体：{site, changes:{key: true|false}}。"""
+    if not isinstance(body, dict):
+        raise BadInput("请求体必须是 JSON 对象")
+    site = _sut_site(body.get("site"))
+    changes = body.get("changes")
+    if not isinstance(changes, dict) or not changes:
+        raise BadInput("changes 必须是非空对象")
+    if len(changes) > 500:
+        raise BadInput("一次最多提交 500 条")
+    out = {}
+    for k, v in changes.items():
+        if not _sut_key_ok(k):
+            raise BadInput("item key 不合法")
+        if not isinstance(v, bool):
+            raise BadInput("changes 的值必须是 true / false")
+        out[k] = v
+    return site, out
+
+
 # ─────────── HTTP 层 ───────────
 _last_submit = {}         # user_id -> ts
 _last_lock = threading.Lock()
@@ -363,6 +407,10 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("X-PT-Client") != "pixeltyper":
             raise Forbidden("bad client header")
 
+    def _require_sut_write_guard(self):
+        if self.headers.get("X-SUT-Client") != "sutong":
+            raise Forbidden("bad client header")
+
     def _require_admin(self):
         self._require_write_guard()
         user = current_user(self.headers)
@@ -388,6 +436,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._h_me()
             if path == "/my-scores":
                 return self._h_my_scores()
+            if path == "/sut/progress":
+                return self._h_sut_get(q)
             if path == "/leaderboard/overall":
                 return self._h_board_overall(q)
             m = re.match(r"^/leaderboard/snippet/([A-Za-z0-9._-]+)$", path)
@@ -411,6 +461,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path == "/scores":
                 return self._h_submit_score()
+            if self.path == "/sut/progress":
+                return self._h_sut_post()
             if self.path == "/packs":
                 return self._h_create_pack()
             self._err(404, "not found")
@@ -503,6 +555,42 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True, "user_id": uid, "count": len(scores),
                          "xp": xp, "scores": scores},
                    {"Vary": "Cookie"})
+
+    def _h_sut_get(self, q):
+        """GET /sut/progress?site=py|cpp —— 本账号在速通执行包上打勾的题目 key 列表。"""
+        site = _sut_site(q.get("site"))
+        user = current_user(self.headers)
+        if not user:
+            return self._send(401, {"ok": False, "error": "请先登录 xmuoj"})
+        with _db_lock, _db() as conn:
+            rows = conn.execute(
+                "SELECT item_key FROM sut_progress WHERE user_id=? AND site=? ORDER BY item_key",
+                (user["id"], site)).fetchall()
+        self._send(200, {"ok": True, "user_id": user["id"], "site": site,
+                         "items": [r["item_key"] for r in rows]},
+                   {"Vary": "Cookie"})
+
+    def _h_sut_post(self):
+        """POST /sut/progress —— 增量写入打勾状态（true=完成，false=取消）。"""
+        self._require_sut_write_guard()
+        user = current_user(self.headers)
+        if not user:
+            raise Unauthorized("请先登录 xmuoj")
+        site, changes = validate_sut_changes(self._body())
+        now = time.time()
+        with _db_lock, _db() as conn:
+            for k, done in changes.items():
+                if done:
+                    conn.execute(
+                        "INSERT INTO sut_progress(user_id, site, item_key, updated_at) "
+                        "VALUES(?,?,?,?) ON CONFLICT(user_id, site, item_key) "
+                        "DO UPDATE SET updated_at=excluded.updated_at",
+                        (user["id"], site, k, now))
+                else:
+                    conn.execute(
+                        "DELETE FROM sut_progress WHERE user_id=? AND site=? AND item_key=?",
+                        (user["id"], site, k))
+        self._send(200, {"ok": True, "site": site, "saved": len(changes)})
 
     def _h_submit_score(self):
         self._require_write_guard()
