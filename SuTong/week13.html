@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 13 周 · 博弈与 GF(2) · 蓝桥杯速通</title>
+<meta name="description" content="两个「看起来像智力题」的模板：NIM 异或、GF(2) 线性方程。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 13 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 13 · L2 专题突破</div>
+  <h1>博弈与 GF(2)</h1>
+  <p class="lede">两个「看起来像智力题」的模板：NIM 异或、GF(2) 线性方程。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>4 题</b></span>
+    <span class="m">预计 <b>6–7 小时</b></span>
+    <span class="m">对应真题 <b>B05 奇偶博弈、B04（国赛，选做）</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 4 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>NIM 异或判胜；SG 值的定义。</li>
+<li>异或线性基插入、查询、合并。</li>
+<li>函数图剥叶子；GF(2) 方程与自由变量。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K13 博弈论</b><span class="pre">前置：DP 入门</span></div>
+<div class="node"><b>K14 GF(2) / 线性基</b><span class="pre">前置：K11 / K13</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题突破</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 3/4 题配有逐题精讲视频——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">4 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w13:0" aria-label="标记完成：新NIM游戏"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W13-01" target="_blank" rel="noopener">新NIM游戏</a><span class="src">W13-01 · 原题 Contest 482 · I2 · <a class="vlink" href="https://www.bilibili.com/video/BV1K41AzHEyq" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">NIM/线性基</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:1" aria-label="标记完成：格鲁吉亚和鲍勃"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W13-02" target="_blank" rel="noopener">格鲁吉亚和鲍勃</a><span class="src">W13-02 · 原题 Contest 382 · ACW236 · <a class="vlink" href="https://www.bilibili.com/video/BV12s1AzQEY7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">博弈/SG</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:2" aria-label="标记完成：异或"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W13-03" target="_blank" rel="noopener">异或</a><span class="src">W13-03 · 原题 Contest 482 · I1 · <a class="vlink" href="https://www.bilibili.com/video/BV12s1AzQESu" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">异或线性基</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:3" aria-label="标记完成：异或"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W13-04" target="_blank" rel="noopener">异或</a><span class="src">W13-04 · 原题 Contest 382 · ACW228</span></td><td class="point">环异或线性基</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>4 题至少 2 题 AC（博弈 1 题 + 线性基 1 题）。</li>
+<li>NIM 异或判胜默写。</li>
+<li>B04 的方程能列出来。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>SG 值怎么定义？</li>
+<li>异或为 0 为什么必败？</li>
+<li>GF(2) 的自由变量在哪？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week12.html"><span class="lab">← 上一站</span><span class="t">第 12 周</span></a>
+  <a class="next" href="week14.html"><span class="lab">下一站 →</span><span class="t">真题：保底 6 题</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

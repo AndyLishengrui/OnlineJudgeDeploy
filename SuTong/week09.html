@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 9 周 · 贪心、堆与单调队列 · 蓝桥杯速通</title>
+<meta name="description" content="贪心不是拍脑袋，是「排序 + 反悔 + 单调」。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 09 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 09 · L2 专题突破</div>
+  <h1>贪心、堆与单调队列</h1>
+  <p class="lede">贪心不是拍脑袋，是「排序 + 反悔 + 单调」。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>4 题</b></span>
+    <span class="m">预计 <b>6–7 小时</b></span>
+    <span class="m">对应真题 <b>A06 购电优化</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 4 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>堆维护最值；能判断该用大根堆还是小根堆。</li>
+<li>反悔贪心：先拿，再退差价。</li>
+<li>单调队列滑窗；手写 deque 不卡。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K8 贪心 + 堆 / 单调队列</b><span class="pre">前置：K3</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题突破</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 3/4 题配有逐题精讲视频——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">4 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w09:0" aria-label="标记完成：技能升级"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W09-01" target="_blank" rel="noopener">技能升级</a><span class="src">W09-01 · 原题 Contest 325 · D2 · <a class="vlink" href="https://www.bilibili.com/video/BV12r1Fz5E1B" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">堆/二分</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:1" aria-label="标记完成：谦虚数字"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W09-02" target="_blank" rel="noopener">谦虚数字</a><span class="src">W09-02 · 原题 Contest 325 · D3 · <a class="vlink" href="https://www.bilibili.com/video/BV1Tz1Fz1Edw" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">堆</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:2" aria-label="标记完成：单调队列试炼之最大子序和"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W09-03" target="_blank" rel="noopener">单调队列试炼之最大子序和</a><span class="src">W09-03 · 原题 Contest 325 · O4</span></td><td class="point">单调队列</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:3" aria-label="标记完成：数据备份"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W09-04" target="_blank" rel="noopener">数据备份</a><span class="src">W09-04 · 原题 Contest 482 · M1 · <a class="vlink" href="https://www.bilibili.com/video/BV1X31AzhEZF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">反悔贪心</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>4 题 AC ≥ 3。</li>
+<li>能画出「退差价」过程。</li>
+<li>单调队列模板默写。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>贪心策略能否交换论证？</li>
+<li>堆里到底存什么？</li>
+<li>窗口什么时候弹出？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week08.html"><span class="lab">← 上一站</span><span class="t">第 8 周</span></a>
+  <a class="next" href="week10.html"><span class="lab">下一站 →</span><span class="t">并查集</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

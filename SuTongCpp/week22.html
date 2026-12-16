@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 22 周 · 提高专题 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="后缀数组、分块、决策单调性、2-SAT、二分图匹配，冲国赛的加分项。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 22 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 22 · L4 提高</div>
+  <h1>提高专题</h1>
+  <p class="lede">后缀数组、分块、决策单调性、2-SAT、二分图匹配，冲国赛的加分项。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>17 届国赛难度</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>每题至少能写出暴力与部分分。</li>
+<li>后缀数组/2-SAT/二分图匹配知道模板长什么样。</li>
+<li>能判断哪些题考场上该放弃。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K55 字符串进阶</b><span class="pre">前置：K35</span></div>
+<div class="node"><b>K56 分块与莫队</b><span class="pre">前置：K33</span></div>
+<div class="node"><b>K57 图论进阶</b><span class="pre">前置：K52</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S6 提高</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w22:0" aria-label="标记完成：天才ACM"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-01" target="_blank" rel="noopener">天才ACM</a><span class="src">W22-01 · 原题 Contest 382 · ACW109 · <a class="vlink" href="https://www.bilibili.com/video/BV1KSCWzuEnD" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">倍增/二分</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:1" aria-label="标记完成：后缀数组"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-02" target="_blank" rel="noopener">后缀数组</a><span class="src">W22-02 · 原题 Contest 382 · ACW140 · <a class="vlink" href="https://www.bilibili.com/video/BV1urCWzyE1Y" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">后缀数组</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:2" aria-label="标记完成：作诗"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-03" target="_blank" rel="noopener">作诗</a><span class="src">W22-03 · 原题 Contest 382 · ACW263 · <a class="vlink" href="https://www.bilibili.com/video/BV1UyCWzkEPN" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">分块</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:3" aria-label="标记完成：环路运输"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-04" target="_blank" rel="noopener">环路运输</a><span class="src">W22-04 · 原题 Contest 382 · ACW289 · <a class="vlink" href="https://www.bilibili.com/video/BV1s3CWzNEuT" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:4" aria-label="标记完成：诗人小G"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-05" target="_blank" rel="noopener">诗人小G</a><span class="src">W22-05 · 原题 Contest 382 · ACW304 · <a class="vlink" href="https://www.bilibili.com/video/BV1suCWziEfQ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">决策单调性</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:5" aria-label="标记完成：XOR和路径"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-06" target="_blank" rel="noopener">XOR和路径</a><span class="src">W22-06 · 原题 Contest 382 · ACW326 · <a class="vlink" href="https://www.bilibili.com/video/BV1WGCWzeEZw" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望 DP+高斯消元</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:6" aria-label="标记完成：卡图难题"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-07" target="_blank" rel="noopener">卡图难题</a><span class="src">W22-07 · 原题 Contest 382 · ACW370 · <a class="vlink" href="https://www.bilibili.com/video/BV1UACWz6EE6" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">2-SAT</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:7" aria-label="标记完成：車的放置"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W22-08" target="_blank" rel="noopener">車的放置</a><span class="src">W22-08 · 原题 Contest 382 · ACW373 · <a class="vlink" href="https://www.bilibili.com/video/BV1xMCWzTERe" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二分图匹配</td><td class="num">≈55 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 3。</li>
+<li>每题能说出适用场景。</li>
+<li>错题全部进错题本。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题完全没思路？</li>
+<li>哪题模板背下来了？</li>
+<li>考场上这题做还是放？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week21.html"><span class="lab">← 上一站</span><span class="t">第 21 周</span></a>
+  <a class="next" href="week23.html"><span class="lab">下一站 →</span><span class="t">提高补强</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W22-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

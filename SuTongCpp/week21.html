@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 21 周 · 图论加强 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="最短路、最小生成树、LCA、拓扑排序，A 组图论题的四大件。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 21 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 21 · L4 提高</div>
+  <h1>图论加强</h1>
+  <p class="lede">最短路、最小生成树、LCA、拓扑排序，A 组图论题的四大件。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>支撑 14A07 / 15A07</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>Dijkstra/Floyd/SPFA 都能写，知道什么时候用哪个。</li>
+<li>Kruskal/Prim 能写，次小生成树知道思路。</li>
+<li>LCA 倍增能默写。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K52 最短路</b><span class="pre">前置：K4</span></div>
+<div class="node"><b>K53 最小生成树</b><span class="pre">前置：K30</span></div>
+<div class="node"><b>K49 LCA</b><span class="pre">前置：K52</span></div>
+<div class="node"><b>K54 拓扑排序</b><span class="pre">前置：K52</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S5 图论</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w21:0" aria-label="标记完成：热浪"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-01" target="_blank" rel="noopener">热浪</a><span class="src">W21-01 · 原题 Contest 265 · A1 · <a class="vlink" href="https://www.bilibili.com/video/BV1woCWzeEn5" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">Dijkstra</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:1" aria-label="标记完成：最短路计数"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-02" target="_blank" rel="noopener">最短路计数</a><span class="src">W21-02 · 原题 Contest 265 · B1 · <a class="vlink" href="https://www.bilibili.com/video/BV1RGCszpEjd" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">最短路计数</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:2" aria-label="标记完成：Floyd试炼之牧区治理"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-03" target="_blank" rel="noopener">Floyd试炼之牧区治理</a><span class="src">W21-03 · 原题 Contest 265 · C1 · <a class="vlink" href="https://www.bilibili.com/video/BV1dgCsz9Eur" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">Floyd</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:3" aria-label="标记完成：最小生成树试炼之最短网络"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-04" target="_blank" rel="noopener">最小生成树试炼之最短网络</a><span class="src">W21-04 · 原题 Contest 265 · D1 · <a class="vlink" href="https://www.bilibili.com/video/BV19VCszQEte" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">最小生成树</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:4" aria-label="标记完成：最近公共祖先试炼之祖孙询问"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-05" target="_blank" rel="noopener">最近公共祖先试炼之祖孙询问</a><span class="src">W21-05 · 原题 Contest 265 · G1 · <a class="vlink" href="https://www.bilibili.com/video/BV1ZPCszZE2D" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">LCA（祖孙询问）</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:5" aria-label="标记完成：最近公共祖先试炼之距离"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-06" target="_blank" rel="noopener">最近公共祖先试炼之距离</a><span class="src">W21-06 · 原题 Contest 265 · G2 · <a class="vlink" href="https://www.bilibili.com/video/BV1ouCszsEH6" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">LCA+树上距离</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:6" aria-label="标记完成：拓扑排序试炼之家谱树"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-07" target="_blank" rel="noopener">拓扑排序试炼之家谱树</a><span class="src">W21-07 · 原题 Contest 265 · L1 · <a class="vlink" href="https://www.bilibili.com/video/BV1GvCWzUEsL" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">拓扑排序</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:7" aria-label="标记完成：次小生成树"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W21-08" target="_blank" rel="noopener">次小生成树</a><span class="src">W21-08 · 原题 Contest 265 · D9 · <a class="vlink" href="https://www.bilibili.com/video/BV1hBCWz2EQ5" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">次小生成树</td><td class="num">≈55 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 6。</li>
+<li>Dijkstra 堆优化能默写。</li>
+<li>LCA 倍增能默写。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题该用 SPFA 却用了 Dijkstra？</li>
+<li>MST 的边权 long long 了吗？</li>
+<li>LCA 的 depth 处理对吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week20.html"><span class="lab">← 上一站</span><span class="t">第 20 周</span></a>
+  <a class="next" href="week22.html"><span class="lab">下一站 →</span><span class="t">提高专题</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W21-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

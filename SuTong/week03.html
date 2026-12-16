@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 3 周 · 枚举、递归与排序二分 · 蓝桥杯速通</title>
+<meta name="description" content="用暴力打底，用递归展开，用排序二分把 O(n²) 降下来。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 03 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 03 · L1 算法基础</div>
+  <h1>枚举、递归与排序二分</h1>
+  <p class="lede">用暴力打底，用递归展开，用排序二分把 O(n²) 降下来。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>10 题</b></span>
+    <span class="m">预计 <b>7–9 小时</b></span>
+    <span class="m">对应真题 <b>间接支撑 A01 / A06</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 10 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>多重循环先写对，再谈剪枝。</li>
+<li>全排列、组合、N 皇后三个模板能默写。</li>
+<li>归并求逆序对；二分能区分「找值」和「找边界」。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>枚举与剪枝</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>递归 / 回溯</b><span class="pre">前置：函数</span></div>
+<div class="node"><b>排序 / 二分</b><span class="pre">前置：数组</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S1 算法基础</h3><p style="font-size:13.5px;color:var(--ink-2)">枚举、递归、排序二分（S1 前 3 集 · 待出）</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">10 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w03:0" aria-label="标记完成：完美立方"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-01" target="_blank" rel="noopener">完美立方</a><span class="src">W03-01 · 原题 Contest 88 · D1P2</span></td><td class="point">多重循环</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:1" aria-label="标记完成：两数之和"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-02" target="_blank" rel="noopener">两数之和</a><span class="src">W03-02 · 原题 Contest 88 · D2P1</span></td><td class="point">枚举优化</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:2" aria-label="标记完成：三数之和"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-03" target="_blank" rel="noopener">三数之和</a><span class="src">W03-03 · 原题 Contest 88 · D2P2</span></td><td class="point">去重</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:3" aria-label="标记完成：排列数字"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-04" target="_blank" rel="noopener">排列数字</a><span class="src">W03-04 · 原题 Contest 88 · D3P3</span></td><td class="point">全排列</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:4" aria-label="标记完成：N皇后问题"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-05" target="_blank" rel="noopener">N皇后问题</a><span class="src">W03-05 · 原题 Contest 88 · D3P5</span></td><td class="point">剪枝</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:5" aria-label="标记完成：放苹果"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-06" target="_blank" rel="noopener">放苹果</a><span class="src">W03-06 · 原题 Contest 88 · D4P2</span></td><td class="point">递归树</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:6" aria-label="标记完成：算24"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-07" target="_blank" rel="noopener">算24</a><span class="src">W03-07 · 原题 Contest 88 · D4P6</span></td><td class="point">回溯</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:7" aria-label="标记完成：归并排序"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-08" target="_blank" rel="noopener">归并排序</a><span class="src">W03-08 · 原题 Contest 89 · D1P4</span></td><td class="point">归并</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:8" aria-label="标记完成：求排列的逆序数"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-09" target="_blank" rel="noopener">求排列的逆序数</a><span class="src">W03-09 · 原题 Contest 89 · D1P5</span></td><td class="point">逆序对</td><td class="num">≈30 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:9" aria-label="标记完成：查找指定数"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W03-10" target="_blank" rel="noopener">查找指定数</a><span class="src">W03-10 · 原题 Contest 89 · D2P1</span></td><td class="point">二分</td><td class="num">≈30 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>10 题 AC ≥ 8。</li>
+<li>全排列模板 5 分钟默写。</li>
+<li>逆序对 20 分钟内写完。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题暴力超时？剪枝条件怎么想到的？</li>
+<li>递归的出口写对了吗？</li>
+<li>二分循环结束时 left/right 谁有效？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week02.html"><span class="lab">← 上一站</span><span class="t">第 2 周</span></a>
+  <a class="next" href="week04.html"><span class="lab">下一站 →</span><span class="t">栈队列、搜索与 DP 入门</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

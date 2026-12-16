@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 13 周 · DP 二：区间、状压与数位 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="环形拆链、二进制枚举状态、按位统计，A 组填空题的常见套路。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 13 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 13 · L2 专题</div>
+  <h1>DP 二：区间、状压与数位</h1>
+  <p class="lede">环形拆链、二进制枚举状态、按位统计，A 组填空题的常见套路。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A02 / 13A02</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>环形 DP 会断环成链或枚举起点。</li>
+<li>状压 DP 的状态压缩与合法性判断能写。</li>
+<li>数位 DP 的 limit/lead 两个标记不会漏。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K39 环形与区间 DP</b><span class="pre">前置：K38</span></div>
+<div class="node"><b>K40 状压 DP</b><span class="pre">前置：K19</span></div>
+<div class="node"><b>K41 数位 DP</b><span class="pre">前置：K37</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S3 DP</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w13:0" aria-label="标记完成：环形石子合并"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-01" target="_blank" rel="noopener">环形石子合并</a><span class="src">W13-01 · 原题 Contest 485 · J2 · <a class="vlink" href="https://www.bilibili.com/video/BV1tKkQzEESx" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">环形区间 DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:1" aria-label="标记完成：能量项链"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-02" target="_blank" rel="noopener">能量项链</a><span class="src">W13-02 · 原题 Contest 485 · J3 · <a class="vlink" href="https://www.bilibili.com/video/BV1bPkQzSEFf" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">能量项链</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:2" aria-label="标记完成：状压DP·小国列王"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-03" target="_blank" rel="noopener">状压DP·小国列王</a><span class="src">W13-03 · 原题 Contest 485 · L1 · <a class="vlink" href="https://www.bilibili.com/video/BV1A7CqzBEra" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状压 DP 入门</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:3" aria-label="标记完成：炮兵阵地"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-04" target="_blank" rel="noopener">炮兵阵地</a><span class="src">W13-04 · 原题 Contest 485 · L3 · <a class="vlink" href="https://www.bilibili.com/video/BV1TgCqzVEsJ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状压 DP（炮兵阵地）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:4" aria-label="标记完成：蒙德里安的梦想"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-05" target="_blank" rel="noopener">蒙德里安的梦想</a><span class="src">W13-05 · 原题 Contest 485 · L4 · <a class="vlink" href="https://www.bilibili.com/video/BV1KVCqz3ELs" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">轮廓线/状压（蒙德里安）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:5" aria-label="标记完成：愤怒的小鸟"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-06" target="_blank" rel="noopener">愤怒的小鸟</a><span class="src">W13-06 · 原题 Contest 485 · L5 · <a class="vlink" href="https://www.bilibili.com/video/BV1K3CqzCEUH" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状压+搜索（愤怒的小鸟）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:6" aria-label="标记完成：数位DP·度之统计"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-07" target="_blank" rel="noopener">数位DP·度之统计</a><span class="src">W13-07 · 原题 Contest 485 · K2 · <a class="vlink" href="https://www.bilibili.com/video/BV1K3CqzkEaS" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数位 DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w13:7" aria-label="标记完成：没有上司的舞会"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W13-08" target="_blank" rel="noopener">没有上司的舞会</a><span class="src">W13-08 · 原题 Contest 485 · M1 · <a class="vlink" href="https://www.bilibili.com/video/BV1f4CqzhEmt" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树形 DP（没有上司的舞会）</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 5。</li>
+<li>能默写状压 DP 的枚举子集。</li>
+<li>能解释数位 DP 的记忆化怎么写。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题状压数组开不下？</li>
+<li>环形 DP 的起点枚举漏了吗？</li>
+<li>数位 DP 的前导零处理了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week12.html"><span class="lab">← 上一站</span><span class="t">第 12 周</span></a>
+  <a class="next" href="week14.html"><span class="lab">下一站 →</span><span class="t">DP 三：树形、概率期望与优化</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W13-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+{
+ "updated": "2026-12-16",
+ "entries": [
+  {
+   "date": "2026-12-16",
+   "vendor": "千问办公",
+   "kind": "promo",
+   "title": "千问办公积分促销：注册 300 分 + 电商认证送 98 元月卡",
+   "body": "新用户注册立送 300 积分(3个月有效)；首次激活桌面端送 1 个月基础版(28元档)或 500 分；电商从业者认证送 1 个月标准版(98元档)+2000 分，活动至 12-31",
+   "action": "qwenwork.cn 注册 → 下载桌面端激活 → 电商从业者走店铺认证领标准版",
+   "link": "https://docs.qwenwork.cn/activity/ecommerce-certification-benefit",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "豆包工作",
+   "kind": "promo",
+   "title": "豆包教师会员 6 个月免费送，普通用户签到领额度",
+   "body": "教师认证送 6 个月会员(价值 1053 元)：每月 68 元标准套餐等价额度 + 百元创作额度包(Seedance视频/Seedream图)，活动 2026-12-10~2027-1-31；个人版取消 5 小时额度限制，每日签到送额度周一翻倍",
+   "action": "doubao.com/education 完成教师认证；普通用户装电脑版登录签到",
+   "link": "https://www.doubao.com/education",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "WorkBuddy",
+   "kind": "promo",
+   "title": "WorkBuddy 混元 Hy4 Flash 限免至 12-31，积分体系上线",
+   "body": "Free 版每月 100 积分、新用户注册送 250 分(14天)、每日签到 25 分(当月有效)；限时活动自动任务扩至 99 个、代码补全无限次；混元 Hy4 Flash 模型限时免费至 12-31",
+   "action": "workbuddy.ai 注册 → 桌面客户端每日签到领积分",
+   "link": "https://www.workbuddy.ai/docs/zh/workbuddy/pricing",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "OpenRouter",
+   "kind": "new",
+   "title": "OpenRouter 新增免费模型",
+   "body": "目录新增 scaledown/toolcall-fast:free，免费池已含 Gemma、Nemotron 等多款 :free 模型",
+   "action": "在 OpenRouter 目录中试用该免费模型",
+   "link": "https://openrouter.ai/models",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "Kilo",
+   "kind": "new",
+   "title": "Kilo 目录新增免费模型 arrow-2.5",
+   "body": "quiverai/arrow-2.5 进入 Kilo 免费池，需登录使用；同池另有 lyria、nemotron 等多款免费模型",
+   "action": "登录 Kilo 后在免费池试用 arrow-2.5",
+   "link": "https://kilo.ai",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-16",
+   "vendor": "Kilo",
+   "kind": "new",
+   "title": "Kilo 目录新增免费模型 toolcall-fast",
+   "body": "scaledown/toolcall-fast:free 进入 Kilo 免费池，需传非空 tools 数组，否则报 400",
+   "action": "在 Kilo 目录试用该免费模型，注意带 tools 参数",
+   "link": "https://kilo.ai",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "智谱AutoClaw",
+   "kind": "promo",
+   "title": "AutoClaw 小红书分享领 10M Tokens",
+   "body": "关注官方小红书号并发布真实体验笔记，可获 10M Tokens（1000 积分）",
+   "action": "关注官方号发笔记后领取奖励",
+   "link": "https://autoclaw.zhipuai.cn/blog/news/",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "七牛云",
+   "kind": "new",
+   "title": "七牛云开发者送300万Token",
+   "body": "开发者账号注册即领300万免费Token资源包，用于AI Token API调用",
+   "action": "注册七牛云开发者账号领取资源包",
+   "link": "https://developer.qiniu.com/aitokenapi",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-14",
+   "vendor": "DeepSeek",
+   "kind": "new",
+   "title": "V4.1-Flash-1214 发布：API 免费升级",
+   "body": "今晚发布，网页/App/API 同步切换；CUA 电脑操作能力大涨，终端/桌面基准全面提升；价格不变，deepseek-flash 调用即新版；权重 MIT 开源",
+   "action": "API 用户无需改代码自动升级；本地部署去 HF 拉权重",
+   "link": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+   "date": "2026-12-14",
+   "vendor": "天翼AI",
+   "kind": "promo",
+   "title": "天翼AI 送 10 亿 tokens，明天截止领取",
+   "body": "Xing4.1-Preview 资源包，12-15 前领券、领后 10 日内核销；星辰大模型新旗舰",
+   "action": "天翼AI开放平台手机号登录领券 → PC 端核销，今天就去",
+   "link": "https://www.tgjai.cn/article/free-ai-quota-20261211.html"
+  },
+  {
+   "date": "2026-11-23",
+   "vendor": "AMD",
+   "kind": "promo",
+   "title": "AMD Radeon免费API服务",
+   "body": "Token Factory在Radeon GPU托管模型，通过OpenAI兼容API提供，无需启动或消耗额度，复制API key即可请求。",
+   "action": "复制API key并调用OpenAI兼容接口",
+   "link": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "讯飞",
+   "kind": "new",
+   "title": "星辰 MaaS Spark-X2.6 送 10 亿 tokens",
+   "body": "maas.xfyun.cn 官宣「Spark-X2.6 零门槛领取 10 亿 tokens 免费额度」。X2.6 专属，需实名 + 模型广场逐模型开通授权；有效期官方未写，以控制台为准。与星火 Spark Lite 是两个产品，别混算。",
+   "action": "实名→逐模型开通授权→控制台确认到账与到期日",
+   "link": "https://maas.xfyun.cn",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "Google",
+   "kind": "new",
+   "title": "Gemini 4 Hydrogen 免费层 + Decision 1 每日 1 万次",
+   "body": "Gemini 4 Hydrogen 有免费层；11-11 上线的 Gemini Decision 1 免费层每天 10,000 次请求。⚠️ 免费层内容会用于改进 Google 产品，别传敏感数据。",
+   "action": "generativelanguage.googleapis.com/v1beta/openai/ 接入",
+   "link": "https://ai.google.dev",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-23",
+   "vendor": "阿里千问",
+   "kind": "new",
+   "title": "千问AI平台 Qwen4-Max 首发，480+ 模型各送 100万 token",
+   "body": "阿里新聚合平台（原百炼升级），OpenAI/Anthropic 双兼容；Qwen4-Max(2.4T)与 Qwen3.8-Flash 首发，新模型从发布日起算 90 天额度，新老用户都可领",
+   "action": "platform.qianwenai.com 实名开通即自动发放，无需绑卡",
+   "link": "https://platform.qianwenai.com/"
+  },
+  {
+   "date": "2026-11-30",
+   "vendor": "微信小程序",
+   "kind": "promo",
+   "title": "小程序成长计划：10 亿 tokens + 10 万生图",
+   "body": "报名至 12-31，额度领后 6 个月有效；支持混元 Hy4 和 deepseek-v4.1-flash；仅限微信生态内调用",
+   "action": "mp.weixin.qq.com 行业能力→小程序成长计划报名",
+   "link": "https://docs.cloudbase.net/ai/ai-inspire-plan"
+  },
+  {
+   "date": "2026-12-11",
+   "vendor": "移动云",
+   "kind": "promo",
+   "title": "MoMA 新用户 2500 万 tokens，12-31 前领",
+   "body": "移动云模型广场新人礼，确认至 12-31 领取有效",
+   "action": "移动云控制台模型广场领取",
+   "link": "https://www.tgjai.cn/article/free-ai-quota-20261211.html"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "七牛云",
+   "kind": "deadline",
+   "title": "Conatus 每日 1 亿 tokens，延期至 12-31",
+   "body": "每日 1 亿 tokens（Kimi/GLM/DeepSeek 旗舰混用），当日清零不结转；官方延期至 12-31 23:59",
+   "action": "api.qnaigc.com · OpenAI 兼容，月底收口前抓紧用",
+   "link": "https://api.qnaigc.com/v1",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "腾讯",
+   "kind": "baseline",
+   "title": "TokenHub 新人 100 万；混元 lite 永久免费",
+   "body": "TokenHub 新人 100 万 tokens（活动至 2026-12-31）；混元 lite 永久免费；Hy3/Hy4 限免属「到期续命」型，延期只更新不重复提醒。",
+   "action": "混元 lite 可挂免费层兜底",
+   "link": "https://cloud.tencent.com",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-18",
+   "vendor": "DeepSeek",
+   "kind": "promo",
+   "title": "服务端搜索和网页抓取不再收费",
+   "body": "自2026年11月18日起，服务端搜索和网页抓取免费，仅收token费用",
+   "action": "使用DeepSeek API时，搜索和网页抓取免费",
+   "link": "https://api-docs.deepseek.com/quick_start/pricing",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "DeepSeek",
+   "kind": "baseline",
+   "title": "无新人礼；每日 00:30–08:30 错峰半价",
+   "body": "长期政策：错峰时段 chat 5 折、reasoner 2.5 折。预付费不透支，对钱包最安全。",
+   "action": "夜间批任务（TTS预处理/ASR）走错峰渠道",
+   "link": "https://platform.deepseek.com",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "美团",
+   "kind": "new",
+   "title": "LongCat-2.5-Preview 免费 API",
+   "body": "美团 LongCat 开放平台免费调用 LongCat-2.5-Preview，OpenAI 兼容 api.longcat.chat/openai。",
+   "action": "新渠道，实测后可进 chat-free 分组",
+   "link": "https://api.longcat.chat/openai",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "火山方舟",
+   "kind": "baseline",
+   "title": "新人每模型 50 万 + 每日常态免费额",
+   "body": "2026 常态化：Seed-2.1-pro 每日 500 万 tokens、Lite 每日 200 万，零点刷新。豆包系模型走这里。",
+   "action": "量大管饱，适合做批量任务首选免费层",
+   "link": "https://console.volcengine.com/ark",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "讯飞星火",
+   "kind": "baseline",
+   "title": "Spark Lite 永久免费 + Pro/Max 免费包须手动领",
+   "body": "Spark Lite 永久免费（QPS≈2）；个人实名认证可领 Pro/Max 免费 token 包（常见 200 万/约一年），⚠️ 必须在产品页手动领取，不领直接调用会计费（报 11200）。OpenAI 兼容 spark-api-open.xf-yun.com/v1。",
+   "action": "实名认证后把 Lite 和 Pro/Max 免费包各领一遍；低 QPS 只适合低频调用",
+   "link": "https://xinghuo.xfyun.cn/sparkapi",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "AMD",
+   "kind": "new",
+   "title": "Token Factory 免费模型扩至 15 个",
+   "body": "AMD Radeon Cloud 文档 11-16 更新：Token Factory 现列 DS-V4-Flash、DS-V4.1-Flash、GLM-5.3-Flash、MiMo-V2.6-Flash、Qwen3.8-27B、Gemma-4-31B、MiniCPM 系、MinerU2.5-Pro、OmniVoice、d3 等 15 个模型；rc- key，OpenAI+Anthropic 双兼容，每日 pts 上限、零点重置。另注册送 100h W7900D GPU。",
+   "action": "developer.amd.com.cn 控制台 Token Factory 取 rc- key；非生产用途",
+   "link": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "DSH",
+   "kind": "new",
+   "title": "DeepSeek Harness：免费池聚合 36 源 + 零登录插件",
+   "body": "dsh-model 把魔搭/Cloudflare/OpenRouter :free/智谱/星火/千帆/混元/Gemini 免费档聚成 free/auto|smart|fast 三个路由模型，每日自动签到领积分；dsh-our-free-model 插件免登录免 key 直接用 DS-V4.1-Flash、Kimi K3（走 OpenCode Zen/Kilo 网关）。",
+   "action": "GitHub AIcivilization/dsh-model；网关型免费车道注意条款与稳定性，当体验级用",
+   "link": "https://github.com/AIcivilization/dsh-model",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "Pi",
+   "kind": "new",
+   "title": "Pi harness：MIT 免费 CLI + 目录内多款 $0 模型",
+   "body": "badlogic 的极简 agent harness（DSH 同类），CLI 开源免费；内置 OpenCode 免费模型车道，模型目录另有 $0 款：Nemotron 3.5 Lightning Free、小米 Token Plan 的 MiMo-V2.6-Flash/Pro、ZAI Coding Plan 的 GLM-5.3-Highspeed 等。/login 接订阅或免费 key，/model 切模型；11-20 新增 Beam 模型免费档。",
+   "action": "curl -fsSL pi.dev/install.sh | sh；启动后 /model 筛 $0 模型",
+   "link": "https://pi.dev/models",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "Cloudflare",
+   "kind": "new",
+   "title": "Workers AI 每日 1 万 neurons 免费",
+   "body": "Workers AI 免费档每日 1 万 neurons，可跑 @cf/zai-org/glm-4.7-flash（CF 托管版 GLM-4.7-Flash），OpenAI 兼容端点。",
+   "action": "api.cloudflare.com/client/v4/accounts/{ID}/ai/v1，可进备援层",
+   "link": "https://developers.cloudflare.com/workers-ai/",
+   "status": "active"
+  },
+  {
+   "date": "2026-12-11",
+   "vendor": "KRAFTON",
+   "kind": "new",
+   "title": "Raon-1 mini API 限时免费",
+   "body": "30B-A4B MoE，OpenAI/Anthropic/Responses 三格式兼容，262k 上下文；官方 unlimited-time 未公布，随时可能收费",
+   "action": "raon-mini.krafton.ai 注册建 key，Base URL raon-api.krafton.ai/v1",
+   "link": "https://raon-mini.krafton.ai/en"
+  },
+  {
+   "date": "2026-11-30",
+   "vendor": "智谱AutoClaw",
+   "kind": "promo",
+   "title": "AutoClaw 新用户注册领 2 亿 tokens",
+   "body": "约值 120 元，客户端内使用；官方未写截止，按保守口径尽快领",
+   "action": "AutoClaw 客户端注册即领",
+   "link": "https://www.tgjai.cn/article/free-ai-quota-20261130.html"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "多平台",
+   "kind": "baseline",
+   "title": "router 待收：LG EXAONE / 千帆 / EdgeOne / SCNet / MoMA",
+   "body": "LG K-EXAONE 2.5（api.exaone.ai/v1）、百度千帆 1700 万、腾讯 EdgeOne Makers（@makers/deepseek-v4-flash）、SCNet 1 亿词元（11-30 客户端权益、12-31 会场领取）、移动云 MoMA 2500 万（12-31 前领）。",
+   "action": "逐个实测后按需进 chat-free / 备援分组",
+   "link": "https://www.tgjai.cn/article/free-ai-quota-20261119.html",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "魔搭",
+   "kind": "baseline",
+   "title": "每日 2000 次免费 API 调用（或有魔粒新口径）",
+   "body": "API-Inference 覆盖 Qwen/DeepSeek/GLM 等开源模型，每账号每日合计 2000 次（UTC+8 零点重置）；须绑阿里云账号实名。⚠️ 2026-09 起有按「魔粒」抵扣的新口径，接入前先实测。OpenAI 兼容 api-inference.modelscope.cn/v1。",
+   "action": "绑阿里云实名→生成 ms- token 即用；生产别指望（无 SLA、高峰 429）",
+   "link": "https://modelscope.cn/my/myaccesstoken",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "智谱",
+   "kind": "baseline",
+   "title": "GLM-Flash 免费档 + Coding Plan 折扣",
+   "body": "GLM-Flash 系列 API 免费档长期可用；Coding Plan Lite ¥118（常态 ¥94.4），年付 7 折、非高峰 5 折抵扣。",
+   "action": "免费档接网关 chat-free 层首选之一",
+   "link": "https://bigmodel.cn",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "硅基流动",
+   "kind": "baseline",
+   "title": "实名后部分开源模型免费",
+   "body": "SiliconFlow：实名认证后部分开源小模型免费调用（Qwen/GLM 系列等），OpenAI 兼容 api.siliconflow.cn/v1；邀请注册双方各得 ¥14 额度。",
+   "action": "进备援层兜底，标记「降级质量」",
+   "link": "https://docs.siliconflow.cn",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "小米MiMo",
+   "kind": "baseline",
+   "title": "新客 ¥10 体验金（40 天）+ TTS 长期限免",
+   "body": "注册即送 ¥10 体验金 40 天有效；邀请双方各得 ¥10；TTS 系列长期限免。有 Anthropic 兼容端点，可直插 Claude Code。",
+   "action": "值得注册；TTS 限免可用于视频流水线配音",
+   "link": "https://platform.xiaomimimo.com",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "Kimi",
+   "kind": "baseline",
+   "title": "15 元代金券（永久，旗舰模型除外）",
+   "body": "注册送 ¥15 代金券永久有效，但旗舰模型不能用；另有充值活动（充 $5 送 $5、渠道 10% 最高 ¥1000）。",
+   "action": "额度小，只当体验",
+   "link": "https://platform.moonshot.cn",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-19",
+   "vendor": "Cursor",
+   "kind": "new",
+   "title": "Free 档限量请求 + 学生优惠入口",
+   "body": "cursor.com 免费档：限量智能体请求与聊天请求，用量池每周刷新、与 Grok 共享；定价页设学生优惠入口。",
+   "action": "学生身份可核验资格白嫖；普通用户 Free 档限量用",
+   "link": "https://cursor.com/cn/pricing",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "腾讯",
+   "kind": "baseline",
+   "title": "CodeBuddy 个人版免费 500 credits/月",
+   "body": "WorkBuddy/CodeBuddy 个人版每月 500 credits 免费；插件版每日 50 次 Craft，邀请码各得 20 次。",
+   "action": "IDE 助手类免费额度，按需领取",
+   "link": "https://codebuddy.cn",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "Trae",
+   "kind": "baseline",
+   "title": "Free 档 + 新用户 14 天 Pro 试用",
+   "body": "Free 档：Auto 模式 + 5000 次补全/月；新用户 14 天 Pro。大促时发折扣码。",
+   "action": "IDE 类，按习惯选用",
+   "link": "https://trae.ai",
+   "status": "active"
+  },
+  {
+   "date": "2026-11-03",
+   "vendor": "元宝",
+   "kind": "baseline",
+   "title": "消费端完全免费",
+   "body": "腾讯元宝 App 免费使用，官方称暂无收费计划；签到可领腾讯视频 VIP 等福利。",
+   "action": "日常问答白嫖位",
+   "link": "https://yuanbao.tencent.com",
+   "status": "active"
+  }
+ ]
+}

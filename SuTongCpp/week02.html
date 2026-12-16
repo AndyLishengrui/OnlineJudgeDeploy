@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 2 周 · STL、排序与位运算 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="vector/string/map/set/priority_queue 会用，sort 比较器写对，lowbit 成为条件反射。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 02 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 02 · L0 地基</div>
+  <h1>STL、排序与位运算</h1>
+  <p class="lede">vector/string/map/set/priority_queue 会用，sort 比较器写对，lowbit 成为条件反射。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>11 题</b></span>
+    <span class="m">预计 <b>6–8 小时</b></span>
+    <span class="m">对应真题 <b>—</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 11 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>知道什么时候用 vector / map / set / priority_queue，而不是全手写。</li>
+<li>结构体排序的比较器一次写对，不把相等情形写违反严格弱序。</li>
+<li>x &amp; -x、x &gt;&gt; k &amp; 1、__builtin_popcount 随手能写。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K4 STL 容器</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>K5 sort 与结构体比较器</b><span class="pre">前置：K2</span></div>
+<div class="node"><b>K6 位运算 / lowbit</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>K7 打表与大数</b><span class="pre">前置：K1</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S0 C++ 地基</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 11 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">11 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w02:0" aria-label="标记完成：快选第k个数"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-01" target="_blank" rel="noopener">快选第k个数</a><span class="src">W02-01 · 原题 Contest 89 · D1P2 · <a class="vlink" href="https://www.bilibili.com/video/BV1VX12zpEHe" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">快选第 k 个数（nth_element）</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:1" aria-label="标记完成：大数排序"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-02" target="_blank" rel="noopener">大数排序</a><span class="src">W02-02 · 原题 Contest 89 · D1P1 · <a class="vlink" href="https://www.bilibili.com/video/BV15D12z9EFs" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">大数比较（字符串/高精度）</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:2" aria-label="标记完成：Pell数列(打表法)"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-03" target="_blank" rel="noopener">Pell数列(打表法)</a><span class="src">W02-03 · 原题 Contest 90 · W3P0 · <a class="vlink" href="https://www.bilibili.com/video/BV17C12zbEvr" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">打表与预处理</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:3" aria-label="标记完成：二进制中1的个数(lowbit料理)"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-04" target="_blank" rel="noopener">二进制中1的个数(lowbit料理)</a><span class="src">W02-04 · 原题 Contest 90 · W3P1 · <a class="vlink" href="https://www.bilibili.com/video/BV1Ek12zFEWu" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">lowbit 与位运算</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:4" aria-label="标记完成：二进制中1的最低位位置(打表+Lowbit)"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-05" target="_blank" rel="noopener">二进制中1的最低位位置(打表+Lowbit)</a><span class="src">W02-05 · 原题 Contest 90 · W3P2 · <a class="vlink" href="https://www.bilibili.com/video/BV1L212z4ED9" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">lowbit 定位最低位</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:5" aria-label="标记完成：区间合并"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-06" target="_blank" rel="noopener">区间合并</a><span class="src">W02-06 · 原题 Contest 325 · G2 · <a class="vlink" href="https://www.bilibili.com/video/BV1jy12zZEoz" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">区间合并、结构体排序</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:6" aria-label="标记完成：有序分数"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-07" target="_blank" rel="noopener">有序分数</a><span class="src">W02-07 · 原题 Contest 325 · H1(例题) · <a class="vlink" href="https://www.bilibili.com/video/BV1uw1mzjEAp" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">分数比较、sort 比较器</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:7" aria-label="标记完成：哈希试炼之模拟散列表"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-08" target="_blank" rel="noopener">哈希试炼之模拟散列表</a><span class="src">W02-08 · 原题 Contest 482 · C1 · <a class="vlink" href="https://www.bilibili.com/video/BV1uF1mzmE1o" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">哈希表（set/map 去重）</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:8" aria-label="标记完成：完美立方"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-09" target="_blank" rel="noopener">完美立方</a><span class="src">W02-09 · 原题 Contest 88 · D1P2 · <a class="vlink" href="https://www.bilibili.com/video/BV1TN1mz5Eqc" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">多重循环枚举与剪枝</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:9" aria-label="标记完成：火柴排队"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-10" target="_blank" rel="noopener">火柴排队</a><span class="src">W02-10 · 原题 Contest 325 · C1(例题) · <a class="vlink" href="https://www.bilibili.com/video/BV1MA1mz1EVz" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">排序+贪心</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:10" aria-label="标记完成：递归实现指数型枚举"></td><td class="num">11</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W02-11" target="_blank" rel="noopener">递归实现指数型枚举</a><span class="src">W02-11 · 原题 Contest 382 · ACW92 · <a class="vlink" href="https://www.bilibili.com/video/BV13d12znEy8" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">递归枚举与二进制子集</td><td class="num">≈20 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>11 题 AC ≥ 9。</li>
+<li>能默写结构体 sort 比较器。</li>
+<li>能解释 x &amp; -x 为什么取到最低位的 1。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题本可以用 STL 却手写了？</li>
+<li>比较器有没有写成 &lt;= 导致 UB？</li>
+<li>大数题为什么不能直接读进 long long？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week01.html"><span class="lab">← 上一站</span><span class="t">第 1 周</span></a>
+  <a class="next" href="week03.html"><span class="lab">下一站 →</span><span class="t">枚举、模拟与构造</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W02-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

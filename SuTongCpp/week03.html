@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 3 周 · 枚举、模拟与构造 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="先把暴力写对，再谈优化：枚举范围、状态表示、边界处理。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 03 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 03 · L1 基础</div>
+  <h1>枚举、模拟与构造</h1>
+  <p class="lede">先把暴力写对，再谈优化：枚举范围、状态表示、边界处理。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>7–9 小时</b></span>
+    <span class="m">对应真题 <b>间接支撑 A03 / A05</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>枚举前先估复杂度：n≤20 可以 2^n，n≤10^5 只能 O(n log n)。</li>
+<li>模拟题按「读入 → 处理 → 输出」三段写，不边读边算。</li>
+<li>构造题先手玩小样例，再总结规律。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K8 枚举与状态表示</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>K9 模拟</b><span class="pre">前置：K2</span></div>
+<div class="node"><b>K10 构造</b><span class="pre">前置：K8</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S1 基础算法</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w03:0" aria-label="标记完成：开铁箱问题"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-01" target="_blank" rel="noopener">开铁箱问题</a><span class="src">W03-01 · 原题 Contest 88 · D1P5 · <a class="vlink" href="https://www.bilibili.com/video/BV1tH12zCEJu" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">枚举与状态表示</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:1" aria-label="标记完成：四数之和"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-02" target="_blank" rel="noopener">四数之和</a><span class="src">W03-02 · 原题 Contest 88 · D2P3 · <a class="vlink" href="https://www.bilibili.com/video/BV16q12zYErG" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">多重循环枚举与去重</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:2" aria-label="标记完成：费解的开关"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-03" target="_blank" rel="noopener">费解的开关</a><span class="src">W03-03 · 原题 Contest 88 · Boss02 · <a class="vlink" href="https://www.bilibili.com/video/BV1wi12zNE5P" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">位运算枚举、状压雏形</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:3" aria-label="标记完成：特殊密码锁"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-04" target="_blank" rel="noopener">特殊密码锁</a><span class="src">W03-04 · 原题 Contest 88 · D2P4 · <a class="vlink" href="https://www.bilibili.com/video/BV1z612zhEv9" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">枚举与字符串处理</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:4" aria-label="标记完成：时间谜题"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-05" target="_blank" rel="noopener">时间谜题</a><span class="src">W03-05 · 原题 Contest 88 · D1P6 · <a class="vlink" href="https://www.bilibili.com/video/BV1Fz12zAEzY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">模拟与条件枚举</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:5" aria-label="标记完成：日期差值"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-06" target="_blank" rel="noopener">日期差值</a><span class="src">W03-06 · 原题 Contest 325 · F1(例题) · <a class="vlink" href="https://www.bilibili.com/video/BV1Ch12zqEyV" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">日期模拟</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:6" aria-label="标记完成：日期问题"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-07" target="_blank" rel="noopener">日期问题</a><span class="src">W03-07 · 原题 Contest 325 · F2 · <a class="vlink" href="https://www.bilibili.com/video/BV1s812zMEHz" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">日期枚举</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w03:7" aria-label="标记完成：回文日期"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W03-08" target="_blank" rel="noopener">回文日期</a><span class="src">W03-08 · 原题 Contest 325 · F3 · <a class="vlink" href="https://www.bilibili.com/video/BV1He12zvECs" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">回文判断与日期枚举</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 7。</li>
+<li>每题能写出暴力复杂度并判断是否可过。</li>
+<li>日期题能独立处理闰年与跨月。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题枚举漏了边界？</li>
+<li>哪题本可以 O(n) 却写了 O(n²)？</li>
+<li>模拟题的输出格式对了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week02.html"><span class="lab">← 上一站</span><span class="t">第 2 周</span></a>
+  <a class="next" href="week04.html"><span class="lab">下一站 →</span><span class="t">递归、回溯与搜索</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W03-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

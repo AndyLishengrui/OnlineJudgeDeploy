@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 11 周 · 线段树、Trie 与字符串 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="线段树维护区间最值/和，Trie 处理异或与前缀，哈希/KMP 处理字符串匹配。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 11 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 11 · L2 专题</div>
+  <h1>线段树、Trie 与字符串</h1>
+  <p class="lede">线段树维护区间最值/和，Trie 处理异或与前缀，哈希/KMP 处理字符串匹配。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A08 / 13A08 / 15A08</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>线段树的 build/pushup/query 能默写。</li>
+<li>Trie 的插入与查询能写，知道最大异或怎么贪心。</li>
+<li>KMP 的 next 数组能推，哈希冲突知道怎么处理。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K33 线段树</b><span class="pre">前置：K32</span></div>
+<div class="node"><b>K34 Trie</b><span class="pre">前置：K4</span></div>
+<div class="node"><b>K35 字符串哈希/KMP</b><span class="pre">前置：K3</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w11:0" aria-label="标记完成：线段树之整数问题(2)"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-01" target="_blank" rel="noopener">线段树之整数问题(2)</a><span class="src">W11-01 · 原题 Contest 325 · P5 · <a class="vlink" href="https://www.bilibili.com/video/BV1TUkQzSEKm" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">线段树（区间查询）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:1" aria-label="标记完成：雪花雪花雪花"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-02" target="_blank" rel="noopener">雪花雪花雪花</a><span class="src">W11-02 · 原题 Contest 482 · C3 · <a class="vlink" href="https://www.bilibili.com/video/BV1UmkQznEgH" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">哈希（雪花）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:2" aria-label="标记完成：兔子与兔子"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-03" target="_blank" rel="noopener">兔子与兔子</a><span class="src">W11-03 · 原题 Contest 482 · C4 · <a class="vlink" href="https://www.bilibili.com/video/BV1NQkQzmE6L" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">字符串哈希</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:3" aria-label="标记完成：哈希试炼之字符串哈希"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-04" target="_blank" rel="noopener">哈希试炼之字符串哈希</a><span class="src">W11-04 · 原题 Contest 325 · N3 · <a class="vlink" href="https://www.bilibili.com/video/BV1KDkQzEEq7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">字符串哈希</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:4" aria-label="标记完成：Trie试炼之最大异或对"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-05" target="_blank" rel="noopener">Trie试炼之最大异或对</a><span class="src">W11-05 · 原题 Contest 482 · D1 · <a class="vlink" href="https://www.bilibili.com/video/BV1ZTkXziECM" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">Trie+最大异或</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:5" aria-label="标记完成：前缀统计"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-06" target="_blank" rel="noopener">前缀统计</a><span class="src">W11-06 · 原题 Contest 482 · D2 · <a class="vlink" href="https://www.bilibili.com/video/BV1fKkXzTEHL" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">Trie 前缀统计</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:6" aria-label="标记完成：干草堆"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-07" target="_blank" rel="noopener">干草堆</a><span class="src">W11-07 · 原题 Contest 382 · ACW331 · <a class="vlink" href="https://www.bilibili.com/video/BV1qgkXzvE1A" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调栈+二分</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:7" aria-label="标记完成：匹配统计"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W11-08" target="_blank" rel="noopener">匹配统计</a><span class="src">W11-08 · 原题 Contest 382 · ACW160 · <a class="vlink" href="https://www.bilibili.com/video/BV17ukXzKES2" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">KMP/匹配统计</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 5。</li>
+<li>能默写线段树区间查询。</li>
+<li>能解释 KMP 失配后为什么跳到 next[j]。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题线段树 pushup 写错？</li>
+<li>Trie 节点数开够了吗？</li>
+<li>哈希的 base 与模数选对了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week10.html"><span class="lab">← 上一站</span><span class="t">第 10 周</span></a>
+  <a class="next" href="week12.html"><span class="lab">下一站 →</span><span class="t">DP 一：线性与背包</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W11-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

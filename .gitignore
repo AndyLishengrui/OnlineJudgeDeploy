@@ -4,3 +4,7 @@ data/
 # pixeltyper-api/data/ 里的 SQLite 数据库仍然忽略）
 !PixelTyper/data/
 !PixelTyper/data/**
+
+# promo-monitor 的归档数据与视频列表需要入库（同样只放行这一处）
+!promo-monitor/site/data/
+!promo-monitor/site/data/**

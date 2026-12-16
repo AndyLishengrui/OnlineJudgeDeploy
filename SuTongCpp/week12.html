@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 12 周 · DP 一：线性与背包 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="状态定义 → 转移 → 初始化 → 遍历顺序，四步写全再提交。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 12 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 12 · L2 专题</div>
+  <h1>DP 一：线性与背包</h1>
+  <p class="lede">状态定义 → 转移 → 初始化 → 遍历顺序，四步写全再提交。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>9 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A06</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 9 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>01/完全/多重/分组背包都能写，知道一维滚动为什么倒序。</li>
+<li>LIS 的 O(n²) 与 O(n log n) 都会。</li>
+<li>区间 DP 的枚举顺序（长度从小到大）不会写反。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K36 背包</b><span class="pre">前置：K8</span></div>
+<div class="node"><b>K37 线性 DP</b><span class="pre">前置：K36</span></div>
+<div class="node"><b>K38 区间 DP</b><span class="pre">前置：K37</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S3 DP</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 9 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">9 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w12:0" aria-label="标记完成：采药"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-01" target="_blank" rel="noopener">采药</a><span class="src">W12-01 · 原题 Contest 485 · A1 · <a class="vlink" href="https://www.bilibili.com/video/BV1LhkQzwEfh" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">01 背包</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:1" aria-label="标记完成：完全背包问题"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-02" target="_blank" rel="noopener">完全背包问题</a><span class="src">W12-02 · 原题 Contest 485 · B1 · <a class="vlink" href="https://www.bilibili.com/video/BV17bkQzYE5g" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">完全背包</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:2" aria-label="标记完成：多重背包问题 II"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-03" target="_blank" rel="noopener">多重背包问题 II</a><span class="src">W12-03 · 原题 Contest 485 · C2 · <a class="vlink" href="https://www.bilibili.com/video/BV1jbkQzYExF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">多重背包（二进制拆分）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:3" aria-label="标记完成：分组背包问题"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-04" target="_blank" rel="noopener">分组背包问题</a><span class="src">W12-04 · 原题 Contest 485 · D1 · <a class="vlink" href="https://www.bilibili.com/video/BV1dakQzhEu7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">分组背包</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:4" aria-label="标记完成：数字三角形"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-05" target="_blank" rel="noopener">数字三角形</a><span class="src">W12-05 · 原题 Contest 485 · G1 · <a class="vlink" href="https://www.bilibili.com/video/BV1zskQzKEnF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数字三角形</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:5" aria-label="标记完成：最长上升子序列 II"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-06" target="_blank" rel="noopener">最长上升子序列 II</a><span class="src">W12-06 · 原题 Contest 485 · H7 · <a class="vlink" href="https://www.bilibili.com/video/BV16pkQzqExD" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">LIS 二分优化</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:6" aria-label="标记完成：最长公共子序列"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-07" target="_blank" rel="noopener">最长公共子序列</a><span class="src">W12-07 · 原题 Contest 485 · I1 · <a class="vlink" href="https://www.bilibili.com/video/BV17tkQzPELd" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">LCS</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:7" aria-label="标记完成：石子合并"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-08" target="_blank" rel="noopener">石子合并</a><span class="src">W12-08 · 原题 Contest 485 · J1 · <a class="vlink" href="https://www.bilibili.com/video/BV1ExkQzvEMs" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">区间 DP（石子合并）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:8" aria-label="标记完成：背包问题求方案数"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W12-09" target="_blank" rel="noopener">背包问题求方案数</a><span class="src">W12-09 · 原题 Contest 485 · F1 · <a class="vlink" href="https://www.bilibili.com/video/BV18kkQz9EmY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">背包方案数</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>9 题 AC ≥ 7。</li>
+<li>能默写 01 背包一维版。</li>
+<li>能解释区间 DP 为什么按长度枚举。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题状态定义漏了维度？</li>
+<li>滚动数组更新方向对吗？</li>
+<li>初始化有没有漏掉不可能状态？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week11.html"><span class="lab">← 上一站</span><span class="t">第 11 周</span></a>
+  <a class="next" href="week13.html"><span class="lab">下一站 →</span><span class="t">DP 二：区间、状压与数位</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W12-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

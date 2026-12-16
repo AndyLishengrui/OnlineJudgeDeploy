@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 7 周 · 栈、队列、堆与贪心 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="单调栈/单调队列解决「下一个更大」与「窗口最值」；堆解决「每次取最优」。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 07 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 07 · L1 基础</div>
+  <h1>栈、队列、堆与贪心</h1>
+  <p class="lede">单调栈/单调队列解决「下一个更大」与「窗口最值」；堆解决「每次取最优」。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>7–9 小时</b></span>
+    <span class="m">对应真题 <b>间接支撑 A06 / A07</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>单调栈/队列的进栈出栈条件能讲清楚。</li>
+<li>priority_queue 默认大根堆，小根堆怎么写。</li>
+<li>贪心题能说出交换论证或反例。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K20 栈与单调栈</b><span class="pre">前置：K4</span></div>
+<div class="node"><b>K21 队列与单调队列</b><span class="pre">前置：K20</span></div>
+<div class="node"><b>K22 堆与贪心</b><span class="pre">前置：K5</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S1 基础算法</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w07:0" aria-label="标记完成：单调栈"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-01" target="_blank" rel="noopener">单调栈</a><span class="src">W07-01 · 原题 Contest 325 · O2 · <a class="vlink" href="https://www.bilibili.com/video/BV11bkDzCEiY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调栈</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:1" aria-label="标记完成：滑动窗口"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-02" target="_blank" rel="noopener">滑动窗口</a><span class="src">W07-02 · 原题 Contest 325 · O3 · <a class="vlink" href="https://www.bilibili.com/video/BV1KtkDzLEC8" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列（滑动窗口）</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:2" aria-label="标记完成：单调队列试炼之最大子序和"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-03" target="_blank" rel="noopener">单调队列试炼之最大子序和</a><span class="src">W07-03 · 原题 Contest 325 · O4 · <a class="vlink" href="https://www.bilibili.com/video/BV1yakDzrEE9" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列+前缀和</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:3" aria-label="标记完成：括号画家"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-04" target="_blank" rel="noopener">括号画家</a><span class="src">W07-04 · 原题 Contest 482 · E6 · <a class="vlink" href="https://www.bilibili.com/video/BV1yhkDzGEkv" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">栈与括号匹配</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:4" aria-label="标记完成：合并果子"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-05" target="_blank" rel="noopener">合并果子</a><span class="src">W07-05 · 原题 Contest 91 · TX02 · <a class="vlink" href="https://www.bilibili.com/video/BV1UpkDzmE4v" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">优先队列（合并果子）</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:5" aria-label="标记完成：货仓选址"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-06" target="_blank" rel="noopener">货仓选址</a><span class="src">W07-06 · 原题 Contest 91 · TX03 · <a class="vlink" href="https://www.bilibili.com/video/BV1gHkDzJEKq" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">中位数贪心</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:6" aria-label="标记完成：耍杂技的牛"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-07" target="_blank" rel="noopener">耍杂技的牛</a><span class="src">W07-07 · 原题 Contest 91 · TX04 · <a class="vlink" href="https://www.bilibili.com/video/BV1mxkDz1EtU" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">排序贪心（交换论证）</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:7" aria-label="标记完成：区间选点"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W07-08" target="_blank" rel="noopener">区间选点</a><span class="src">W07-08 · 原题 Contest 325 · Y2 · <a class="vlink" href="https://www.bilibili.com/video/BV1tskDz7ED8" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">区间贪心</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 7。</li>
+<li>能默写单调栈求左右第一个更小。</li>
+<li>能说出「合并果子为什么用小根堆」。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题该用单调队列却用了 multiset？</li>
+<li>堆的删除操作处理了吗？</li>
+<li>贪心的正确性怎么验证？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week06.html"><span class="lab">← 上一站</span><span class="t">第 6 周</span></a>
+  <a class="next" href="week08.html"><span class="lab">下一站 →</span><span class="t">数论：快速幂、筛法与约数</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W07-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

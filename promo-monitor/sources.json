@@ -1,0 +1,189 @@
+{
+ "l2_rss": [
+  {
+   "name": "appinn",
+   "url": "https://www.appinn.com/feed/"
+  },
+  {
+   "name": "sspai",
+   "url": "https://sspai.com/feed"
+  },
+  {
+   "name": "tgjai免费额度日报",
+   "url": "https://www.tgjai.cn/feed.xml"
+  },
+  {
+   "name": "gh-awesome-free-llm-api",
+   "url": "https://github.com/peter123023/awesome-free-llm-api/commits/main.atom"
+  },
+  {
+   "name": "gh-awesome-free-llm-apis",
+   "url": "https://github.com/mnfst/awesome-free-llm-apis/commits/main.atom"
+  },
+  {
+   "name": "gh-dsh-model",
+   "url": "https://github.com/AIcivilization/dsh-model/commits/main.atom"
+  },
+  {
+   "name": "gh-pi-mono",
+   "url": "https://github.com/earendil-works/pi-mono/commits/main.atom"
+  },
+  {
+   "name": "nodeseek",
+   "url": "https://www.nodeseek.com/rss.xml"
+  },
+  {
+   "name": "linuxdo-羊毛",
+   "url": "https://linux.do/tag/%E7%BE%8A%E6%AF%9B.rss"
+  },
+  {
+   "name": "cf-workers-ai",
+   "url": "https://developers.cloudflare.com/changelog/rss/workers-ai.xml"
+  }
+ ],
+ "l1_pages": [
+  {
+   "vendor": "小米MiMo",
+   "url": "https://mimo.mi.com/docs/zh-CN/news"
+  },
+  {
+   "vendor": "阿里百炼",
+   "url": "https://help.aliyun.com/zh/model-studio/whats-new"
+  },
+  {
+   "vendor": "火山方舟",
+   "url": "https://www.volcengine.com/docs/82379/1399008"
+  },
+  {
+   "vendor": "DeepSeek",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing"
+  },
+  {
+   "vendor": "DeepSeek",
+   "url": "https://api-docs.deepseek.com/updates/"
+  },
+  {
+   "vendor": "智谱",
+   "url": "https://docs.bigmodel.cn/cn/guide/start/introduction"
+  },
+  {
+   "vendor": "智谱AutoClaw",
+   "url": "https://autoclaw.zhipuai.cn/blog/news/"
+  },
+  {
+   "vendor": "Kimi",
+   "url": "https://platform.moonshot.cn/docs/pricing/chat"
+  },
+  {
+   "vendor": "商汤",
+   "url": "https://platform.sensenova.cn/docs"
+  },
+  {
+   "vendor": "Trae",
+   "url": "https://www.trae.ai/pricing"
+  },
+  {
+   "vendor": "CodeBuddy",
+   "url": "https://www.codebuddy.cn/pricing"
+  },
+  {
+   "vendor": "腾讯混元",
+   "url": "https://cloud.tencent.com/document/product/1729/97731"
+  },
+  {
+   "vendor": "讯飞星火",
+   "url": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html"
+  },
+  {
+   "vendor": "魔搭",
+   "url": "https://www.modelscope.cn/docs/model-service/API-Inference/intro"
+  },
+  {
+   "vendor": "AMD",
+   "url": "https://amd-aim.github.io/radeon-cloud-docs/"
+  },
+  {
+   "vendor": "AMD",
+   "url": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/"
+  },
+  {
+   "vendor": "Google",
+   "url": "https://ai.google.dev/gemini-api/docs/changelog"
+  },
+  {
+   "vendor": "Google",
+   "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+  },
+  {
+   "vendor": "Cloudflare",
+   "url": "https://developers.cloudflare.com/workers-ai/changelog/"
+  },
+  {
+   "vendor": "Devin",
+   "url": "https://devin.ai/changelog"
+  },
+  {
+   "vendor": "Pi",
+   "url": "https://pi.dev/changelog"
+  },
+  {
+   "vendor": "Pi",
+   "url": "https://pi.dev/models"
+  },
+  {
+   "vendor": "Cursor",
+   "url": "https://cursor.com/cn/pricing"
+  },
+  {
+   "vendor": "七牛云",
+   "url": "https://developer.qiniu.com/aitokenapi"
+  },
+  {
+   "vendor": "PPIO",
+   "url": "https://ppio.com/pricing"
+  },
+  {
+   "vendor": "PPIO",
+   "url": "https://ppio.com/docs/model/serverless"
+  },
+  {
+   "vendor": "硅基流动",
+   "url": "https://docs.siliconflow.cn/cn/userguide/introduction"
+  },
+  {
+   "vendor": "OpenRouter",
+   "url": "https://openrouter.ai/announcements"
+  },
+  {
+   "vendor": "阿里千问",
+   "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+  }
+ ],
+ "l0_catalogs": [
+  {
+   "vendor": "OpenCode免费池",
+   "url": "https://opencode.ai/inference/v1/models",
+   "doc": "https://opencode.ai",
+   "headers": {
+    "Authorization": "Bearer public",
+    "User-Agent": "opencode/latest/2.0.26/cli"
+   },
+   "probe": {
+    "url": "https://opencode.ai/inference/v1/chat/completions"
+   }
+  },
+  {
+   "vendor": "OpenRouter",
+   "url": "https://openrouter.ai/api/v1/models",
+   "doc": "https://openrouter.ai/models"
+  },
+  {
+   "vendor": "Kilo",
+   "url": "https://api.kilo.ai/api/openrouter/models",
+   "doc": "https://kilo.ai",
+   "probe": {
+    "url": "https://api.kilo.ai/api/openrouter/chat/completions"
+   }
+  }
+ ]
+}

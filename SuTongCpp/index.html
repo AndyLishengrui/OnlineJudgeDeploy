@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>蓝桥杯 C++ 速通执行包</title>
+<meta name="description" content="4 个月 16 周 127 题 / 6 个月 24 周 187 题的蓝桥杯 C++ A 组周计划执行包">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">学生执行包 · 2026-11-04</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">2027 第十八届省赛 · C++ A 组 · 4 个月 / 6 个月双节奏</div>
+  <h1>蓝桥杯 C++ 速通<br>执行包</h1>
+  <p class="lede">每周一张作战卡：<b>目标、题单、视频节点、验收、复盘</b>。C++ 版从语言地基（long long / STL / 格式化 IO）起手，按 A 组考纲排专题，最后用 17 届 A 组 8 题与 13–16 届 36 题做靶场。</p>
+  <div class="stat-row">
+    <div class="stat"><div class="n" data-stat="weeks">16</div><div class="k">周</div></div>
+    <div class="stat"><div class="n" data-stat="problems">127</div><div class="k">训练题（4 个月）</div></div>
+    <div class="stat"><div class="n">59</div><div class="k">知识节点</div></div>
+    <div class="stat"><div class="n" data-stat="mocks">2</div><div class="k">全真模拟</div></div>
+    <div class="stat"><div class="n">187</div><div class="k">精讲视频</div></div>
+  </div>
+</section>
+
+<a class="vbanner" href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">🎬 全部 187 题逐题精讲视频已上线 —— B 站合集《蓝桥杯C++速通·题解精讲》随到随看 →</a>
+
+<div class="track-bar">
+  <div class="seg" role="group" aria-label="选择节奏">
+    <button data-track-btn="4" aria-pressed="true">4 个月 · 16 周</button>
+    <button data-track-btn="6" aria-pressed="false">6 个月 · 24 周</button>
+  </div>
+  <span class="note" data-track-note>4 个月 = 16 周、127 题；6 个月 = 24 周、187 题；第 16、24 周为全真模拟。当前已完成 <b>0 / 127</b> 题。</span>
+  <button type="button" class="reset" data-reset="all">清空进度</button>
+</div>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>怎么用</h2><span class="sub">一周一个循环</span></div>
+  <div class="grid3">
+    <div class="step"><div class="kicker">STEP 01</div><h3>周日晚上：看下周卡</h3><p>读「本周目标」和「知识节点」，把题单抄进错题本首页；预计投入写进日历。</p></div>
+    <div class="step"><div class="kicker">STEP 02</div><h3>周一到周四：做题</h3><p>每天 2–3 题，按本周题单均分。先自己写 25 分钟，再看题解；卡住的题打星，不删。</p></div>
+    <div class="step"><div class="kicker">STEP 03</div><h3>周五到周日：验收</h3><p>周五重做错题；周六限时小测；周日对着「验收」逐条打勾，未过不进下周。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>节奏分段</h2><span class="sub">4 个月 127 题 · 6 个月 187 题</span></div>
+  <div class="phases">
+    <div class="phase" data-track="4 6"><span class="w">W01–02</span><b>L0 C++ 地基</b><span>22 题 · IO / STL / 位运算</span></div>
+    <div class="phase" data-track="4 6"><span class="w">W03–07</span><b>L1 算法基础</b><span>41 题 · 枚举到贪心</span></div>
+    <div class="phase" data-track="4 6"><span class="w">W08–14</span><b>L2 专题突破</b><span>56 题 · 数论/数据结构/DP</span></div>
+    <div class="phase" data-track="4 6"><span class="w">W15–16</span><b>L3 真题靶场</b><span>8 题 · 17 届 A 组 + 模拟</span></div>
+    <div class="phase" data-track="6"><span class="w">W17–20</span><b>L3 往年真题</b><span>36 题 · 13–16 届 A 组</span></div>
+    <div class="phase" data-track="6"><span class="w">W21–23</span><b>L4 提高冲刺</b><span>24 题 · 图论/进阶/补强</span></div>
+    <div class="phase" data-track="6"><span class="w">W24</span><b>全真模拟</b><span>2 套 · 4 小时计时</span></div>
+  </div>
+  <div class="callout"><b>为什么 C++ 版和 Python 版题单不同：</b>同样是省赛，C++ A 组考的是位运算贪心、异或线性代数、二分答案、KMP+概率 DP、树状数组/线段树、DSU on tree、折半搜索这些题；Python 版的「列表/字典/大数」在 C++ 里要换成「数组/STL/手写高精度」，所以 L0 与 L2 全部重排。</div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>周计划路线</h2><span class="sub">4 个月 16 周 / 6 个月 24 周</span></div>
+  <div class="weeks">
+<a class="wcard" href="week01.html" data-week="1" data-total="11" data-track="4 6">
+  <div class="no">W<b>01</b></div>
+  <div class="body">
+    <h3>读入、数组与递归</h3>
+    <p class="kp">K1 C++ IO 与类型 · K2 数组与前缀和 · K3 递归与递推</p>
+    <div class="meta"><span class="tag accent">L0</span><span class="tag">11 题</span><span class="tag copper">6–8 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week02.html" data-week="2" data-total="11" data-track="4 6">
+  <div class="no">W<b>02</b></div>
+  <div class="body">
+    <h3>STL、排序与位运算</h3>
+    <p class="kp">K4 STL 容器 · K5 sort 与结构体比较器 · K6 位运算 / lowbit</p>
+    <div class="meta"><span class="tag accent">L0</span><span class="tag">11 题</span><span class="tag copper">6–8 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week03.html" data-week="3" data-total="8" data-track="4 6">
+  <div class="no">W<b>03</b></div>
+  <div class="body">
+    <h3>枚举、模拟与构造</h3>
+    <p class="kp">K8 枚举与状态表示 · K9 模拟 · K10 构造</p>
+    <div class="meta"><span class="tag accent">L1</span><span class="tag">8 题</span><span class="tag copper">7–9 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week04.html" data-week="4" data-total="9" data-track="4 6">
+  <div class="no">W<b>04</b></div>
+  <div class="body">
+    <h3>递归、回溯与搜索</h3>
+    <p class="kp">K11 递归与回溯 · K12 DFS 与剪枝 · K13 BFS 与状态</p>
+    <div class="meta"><span class="tag accent">L1</span><span class="tag">9 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week05.html" data-week="5" data-total="8" data-track="4 6">
+  <div class="no">W<b>05</b></div>
+  <div class="body">
+    <h3>排序、二分查找与二分答案</h3>
+    <p class="kp">K14 归并/快排 · K15 二分查找 · K16 二分答案</p>
+    <div class="meta"><span class="tag accent">L1</span><span class="tag">8 题</span><span class="tag copper">7–9 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week06.html" data-week="6" data-total="8" data-track="4 6">
+  <div class="no">W<b>06</b></div>
+  <div class="body">
+    <h3>前缀和、差分与位运算</h3>
+    <p class="kp">K17 前缀和 · K18 差分 · K19 位运算与快速幂</p>
+    <div class="meta"><span class="tag accent">L1</span><span class="tag">8 题</span><span class="tag copper">7–9 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week07.html" data-week="7" data-total="8" data-track="4 6">
+  <div class="no">W<b>07</b></div>
+  <div class="body">
+    <h3>栈、队列、堆与贪心</h3>
+    <p class="kp">K20 栈与单调栈 · K21 队列与单调队列 · K22 堆与贪心</p>
+    <div class="meta"><span class="tag accent">L1</span><span class="tag">8 题</span><span class="tag copper">7–9 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week08.html" data-week="8" data-total="8" data-track="4 6">
+  <div class="no">W<b>08</b></div>
+  <div class="body">
+    <h3>数论：快速幂、筛法与约数</h3>
+    <p class="kp">K23 质数与筛法 · K24 约数与分解 · K25 模运算与逆元</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">8 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week09.html" data-week="9" data-total="7" data-track="4 6">
+  <div class="no">W<b>09</b></div>
+  <div class="body">
+    <h3>组合计数与容斥</h3>
+    <p class="kp">K27 组合数 · K28 容斥 · K29 排列与多重集</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">7 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week10.html" data-week="10" data-total="8" data-track="4 6">
+  <div class="no">W<b>10</b></div>
+  <div class="body">
+    <h3>并查集与树状数组</h3>
+    <p class="kp">K30 并查集 · K31 带权并查集 · K32 树状数组</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">8 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week11.html" data-week="11" data-total="8" data-track="4 6">
+  <div class="no">W<b>11</b></div>
+  <div class="body">
+    <h3>线段树、Trie 与字符串</h3>
+    <p class="kp">K33 线段树 · K34 Trie · K35 字符串哈希/KMP</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">8 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week12.html" data-week="12" data-total="9" data-track="4 6">
+  <div class="no">W<b>12</b></div>
+  <div class="body">
+    <h3>DP 一：线性与背包</h3>
+    <p class="kp">K36 背包 · K37 线性 DP · K38 区间 DP</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">9 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week13.html" data-week="13" data-total="8" data-track="4 6">
+  <div class="no">W<b>13</b></div>
+  <div class="body">
+    <h3>DP 二：区间、状压与数位</h3>
+    <p class="kp">K39 环形与区间 DP · K40 状压 DP · K41 数位 DP</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">8 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week14.html" data-week="14" data-total="8" data-track="4 6">
+  <div class="no">W<b>14</b></div>
+  <div class="body">
+    <h3>DP 三：树形、概率期望与优化</h3>
+    <p class="kp">K42 树形 DP · K43 概率期望 DP · K44 DP 优化</p>
+    <div class="meta"><span class="tag copper">L2</span><span class="tag">8 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week15.html" data-week="15" data-total="6" data-track="4 6">
+  <div class="no">W<b>15</b></div>
+  <div class="body">
+    <h3>17 届 A 组真题：保底 + 省一</h3>
+    <p class="kp">K45 真题读题与拆解 · K46 限时策略</p>
+    <div class="meta"><span class="tag good">L3</span><span class="tag">6 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week16.html" data-week="16" data-total="2" data-track="4 6">
+  <div class="no">W<b>16</b></div>
+  <div class="body">
+    <h3>17 届 A 组真题：国赛 + 全真模拟</h3>
+    <p class="kp">K47 综合题拆解 · K48 模拟与时间分配</p>
+    <div class="meta"><span class="tag good">L3</span><span class="tag">2 题</span><span class="tag copper">10–12 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week17.html" data-week="17" data-total="10" data-track="6">
+  <div class="no">W<b>17</b></div>
+  <div class="body">
+    <h3>13 届 A 组真题</h3>
+    <p class="kp">K45 真题读题与拆解 · K32 树状数组 · K31 带权并查集</p>
+    <div class="meta"><span class="tag good">L3</span><span class="tag">10 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week18.html" data-week="18" data-total="10" data-track="6">
+  <div class="no">W<b>18</b></div>
+  <div class="body">
+    <h3>14 届 A 组真题</h3>
+    <p class="kp">K13 BFS 与状态 · K40 状压 DP · K42 树形 DP</p>
+    <div class="meta"><span class="tag good">L3</span><span class="tag">10 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week19.html" data-week="19" data-total="8" data-track="6">
+  <div class="no">W<b>19</b></div>
+  <div class="body">
+    <h3>15 届 A 组真题</h3>
+    <p class="kp">K28 容斥 · K33 线段树 · K49 LCA</p>
+    <div class="meta"><span class="tag good">L3</span><span class="tag">8 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week20.html" data-week="20" data-total="8" data-track="6">
+  <div class="no">W<b>20</b></div>
+  <div class="body">
+    <h3>16 届 A 组真题</h3>
+    <p class="kp">K42 树形 DP · K50 基环树 · K51 计算几何入门</p>
+    <div class="meta"><span class="tag good">L3</span><span class="tag">8 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week21.html" data-week="21" data-total="8" data-track="6">
+  <div class="no">W<b>21</b></div>
+  <div class="body">
+    <h3>图论加强</h3>
+    <p class="kp">K52 最短路 · K53 最小生成树 · K49 LCA</p>
+    <div class="meta"><span class="tag copper">L4</span><span class="tag">8 题</span><span class="tag copper">8–10 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week22.html" data-week="22" data-total="8" data-track="6">
+  <div class="no">W<b>22</b></div>
+  <div class="body">
+    <h3>提高专题</h3>
+    <p class="kp">K55 字符串进阶 · K56 分块与莫队 · K57 图论进阶</p>
+    <div class="meta"><span class="tag copper">L4</span><span class="tag">8 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week23.html" data-week="23" data-total="8" data-track="6">
+  <div class="no">W<b>23</b></div>
+  <div class="body">
+    <h3>提高补强</h3>
+    <p class="kp">K58 矩阵快速幂 · K41 数位 DP · K44 DP 优化</p>
+    <div class="meta"><span class="tag copper">L4</span><span class="tag">8 题</span><span class="tag copper">9–11 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+<a class="wcard" href="week24.html" data-week="24" data-total="0" data-track="6">
+  <div class="no">W<b>24</b></div>
+  <div class="body">
+    <h3>全真模拟与总复盘</h3>
+    <p class="kp">K48 模拟与时间分配 · K59 错题地图</p>
+    <div class="meta"><span class="tag good">模拟</span><span class="tag">2 套模拟</span><span class="tag copper">10–12 小时</span></div>
+  </div>
+  <span class="done"></span>
+</a>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>每周固定节奏</h2><span class="sub">照表执行，不靠意志力</span></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th class="num">时间</th><th>动作</th><th>产出</th></tr></thead>
+    <tbody>
+      <tr><td class="num">周一</td><td>看 1 集配套视频 + 读 3 张模板卡</td><td>3 张卡进错题本</td></tr>
+      <tr><td class="num">周二–周四</td><td>每天 2–3 题（按本周题单均分），先写 25 分钟再看题解</td><td>本周题单 AC ≥ 70%</td></tr>
+      <tr><td class="num">周五</td><td>重做本周错题，不看题解</td><td>错题清零或标「二刷」</td></tr>
+      <tr><td class="num">周六</td><td>2 小时限时小测（从本周题单抽 3 题）</td><td>记录每题用时</td></tr>
+      <tr><td class="num">周日</td><td>对「验收」逐条打勾 + 预习下周</td><td>下周计划</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer class="foot">
+  <p>路线来源：《蓝桥杯 C++ 速通路线 20261104》（A 组靶心）；187 题统一收在 Contest 492，原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>4 个月版 16 周 + 6 个月加练 8 周 · 建议 2026-11-09 开始（周一），可整体平移；勾选进度只存在本机浏览器。</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 11 周 · 单调栈、树与图 · 蓝桥杯速通</title>
+<meta name="description" content="单调栈找「左右第一个更大」，树与图打通结构题。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 11 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 11 · L2 专题突破</div>
+  <h1>单调栈、树与图</h1>
+  <p class="lede">单调栈找「左右第一个更大」，树与图打通结构题。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>6 题</b></span>
+    <span class="m">预计 <b>7–8 小时</b></span>
+    <span class="m">对应真题 <b>B08 位数求和（支撑）</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 6 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>单调栈求左右第一个更大 / 更小的边界。</li>
+<li>树的重心、直径；DFS 递归边界。</li>
+<li>Dijkstra 堆优化模板。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K10 单调栈</b><span class="pre">前置：K3</span></div>
+<div class="node"><b>K15 树 / 图基础</b><span class="pre">前置：K7</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题突破</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 2/6 题配有逐题精讲视频——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">6 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w11:0" aria-label="标记完成：单调栈"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W11-01" target="_blank" rel="noopener">单调栈</a><span class="src">W11-01 · 原题 Contest 325 · O2</span></td><td class="point">单调栈</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:1" aria-label="标记完成：单调栈"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W11-02" target="_blank" rel="noopener">单调栈</a><span class="src">W11-02 · 原题 Contest 482 · E2</span></td><td class="point">单调栈</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:2" aria-label="标记完成：城市游戏"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W11-03" target="_blank" rel="noopener">城市游戏</a><span class="src">W11-03 · 原题 Contest 382 · ACW152 · <a class="vlink" href="https://www.bilibili.com/video/BV1Rg1AzwEg2" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调栈/贡献法</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:3" aria-label="标记完成：树的重心"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W11-04" target="_blank" rel="noopener">树的重心</a><span class="src">W11-04 · 原题 Contest 325 · I2</span></td><td class="point">树DFS</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:4" aria-label="标记完成：大臣的旅费"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W11-05" target="_blank" rel="noopener">大臣的旅费</a><span class="src">W11-05 · 原题 Contest 325 · I3 · <a class="vlink" href="https://www.bilibili.com/video/BV1a81FzQEjo" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树的直径</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w11:5" aria-label="标记完成：Dijkstra求最短路(2)"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W11-06" target="_blank" rel="noopener">Dijkstra求最短路(2)</a><span class="src">W11-06 · 原题 Contest 90 · W3P12</span></td><td class="point">最短路</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>6 题 AC ≥ 4。</li>
+<li>单调栈能同时求左右边界。</li>
+<li>Dijkstra 优先队列不写错。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>栈里存下标还是值？</li>
+<li>树的递归出口在哪？</li>
+<li>最短路能否用 BFS 代替？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week10.html"><span class="lab">← 上一站</span><span class="t">第 10 周</span></a>
+  <a class="next" href="week12.html"><span class="lab">下一站 →</span><span class="t">计数 DP 与期望 DP</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

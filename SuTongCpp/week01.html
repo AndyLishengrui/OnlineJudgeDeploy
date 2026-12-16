@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 1 周 · 读入、数组与递归 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="scanf/cin 读干净、数组不越界、递归能写出终止条件，是 C++ 的第一道门槛。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 01 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 01 · L0 地基</div>
+  <h1>读入、数组与递归</h1>
+  <p class="lede">scanf/cin 读干净、数组不越界、递归能写出终止条件，是 C++ 的第一道门槛。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>11 题</b></span>
+    <span class="m">预计 <b>6–8 小时</b></span>
+    <span class="m">对应真题 <b>—</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 11 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>固定格式与多组数据都能读对，不因空格/换行/EOF 读错。</li>
+<li>知道 int 的边界，金额、日期、累加一律先想 long long。</li>
+<li>递归先写终止条件，递推先写状态转移式，两者都不要漏边界。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K1 C++ IO 与类型</b><span class="pre">前置：无</span></div>
+<div class="node"><b>K2 数组与前缀和</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>K3 递归与递推</b><span class="pre">前置：K2</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S0 C++ 地基</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 11 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">11 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w01:0" aria-label="标记完成：A+B"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-01" target="_blank" rel="noopener">A+B</a><span class="src">W01-01 · 原题 Contest 88 · D1P1 · <a class="vlink" href="https://www.bilibili.com/video/BV1uA1LzxEjh" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">输入输出、变量、整除取余</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:1" aria-label="标记完成：人的周期"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-02" target="_blank" rel="noopener">人的周期</a><span class="src">W01-02 · 原题 Contest 88 · D1P3 · <a class="vlink" href="https://www.bilibili.com/video/BV1Dc1LzoEKQ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">周期模拟与边界</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:2" aria-label="标记完成：两数之和"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-03" target="_blank" rel="noopener">两数之和</a><span class="src">W01-03 · 原题 Contest 88 · D2P1 · <a class="vlink" href="https://www.bilibili.com/video/BV1MK1LzWE76" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">枚举、两数之和</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:3" aria-label="标记完成：三数之和"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-04" target="_blank" rel="noopener">三数之和</a><span class="src">W01-04 · 原题 Contest 88 · D2P2 · <a class="vlink" href="https://www.bilibili.com/video/BV1MP1LzREmN" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">三重枚举与去重</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:4" aria-label="标记完成：四数之和"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-05" target="_blank" rel="noopener">四数之和</a><span class="src">W01-05 · 原题 Contest 88 · D2P3 · <a class="vlink" href="https://www.bilibili.com/video/BV1cH1LzVETK" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">四数之和、剪枝</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:5" aria-label="标记完成：汉诺塔I"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-06" target="_blank" rel="noopener">汉诺塔I</a><span class="src">W01-06 · 原题 Contest 88 · D3P1 · <a class="vlink" href="https://www.bilibili.com/video/BV1cJ1LzyEfi" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">递归与汉诺塔</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:6" aria-label="标记完成：爬天梯"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-07" target="_blank" rel="noopener">爬天梯</a><span class="src">W01-07 · 原题 Contest 88 · D4P1 · <a class="vlink" href="https://www.bilibili.com/video/BV1fs1LzgEPb" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">递推与状态定义</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:7" aria-label="标记完成：输出前k大的数"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-08" target="_blank" rel="noopener">输出前k大的数</a><span class="src">W01-08 · 原题 Contest 89 · D1P3 · <a class="vlink" href="https://www.bilibili.com/video/BV1Fp1LzkEWe" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">排序与输出前 k 大</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:8" aria-label="标记完成：数字三角形"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-09" target="_blank" rel="noopener">数字三角形</a><span class="src">W01-09 · 原题 Contest 91 · DP06 · <a class="vlink" href="https://www.bilibili.com/video/BV1AL1Lz7EfU" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二维数组与路径 DP 雏形</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:9" aria-label="标记完成：前缀和试炼之何为前缀和"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-10" target="_blank" rel="noopener">前缀和试炼之何为前缀和</a><span class="src">W01-10 · 原题 Contest 325 · A2 · <a class="vlink" href="https://www.bilibili.com/video/BV1PV1LzUEbV" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数组、前缀和雏形</td><td class="num">≈20 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w01:10" aria-label="标记完成：校门外的树"></td><td class="num">11</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W01-11" target="_blank" rel="noopener">校门外的树</a><span class="src">W01-11 · 原题 Contest 325 · G3 · <a class="vlink" href="https://www.bilibili.com/video/BV1HE1LzLEeY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数组标记与区间覆盖</td><td class="num">≈20 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>11 题 AC ≥ 9。</li>
+<li>能默写「读 n 个数求最值与位置」模板。</li>
+<li>能独立写出汉诺塔与爬天梯，并说出递归终止条件。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题卡在读入格式？</li>
+<li>哪题数组开小了或越界？</li>
+<li>哪题递归漏了终止条件或区间写错？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="index.html"><span class="lab">← 上一站</span><span class="t">返回总览</span></a>
+  <a class="next" href="week02.html"><span class="lab">下一站 →</span><span class="t">STL、排序与位运算</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W01-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

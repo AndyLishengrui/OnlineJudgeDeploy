@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 18 周 · 15 届真题：字符串与状压 · 蓝桥杯速通</title>
+<meta name="description" content="15 届把哈希、生成树、状压 DP 全考了一遍。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 18 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 18 · L3 真题靶场</div>
+  <h1>15 届真题：字符串与状压</h1>
+  <p class="lede">15 届把哈希、生成树、状压 DP 全考了一遍。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>16 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>15 届 A/B 组</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 16 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>哈希 + 最大生成树（A05 吊坠）自己推导一遍。</li>
+<li>状压 DP 的掩码枚举不写错（B06 魔法巡游）。</li>
+<li>博弈题先手推 SG，再写代码。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K7 字符串哈希</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>K15 生成树</b><span class="pre">前置：K9、K3</span></div>
+<div class="node"><b>状压 DP</b><span class="pre">前置：K11</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S5 往年真题精讲</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 16 题逐题精讲已全部上线——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">16 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w18:0" aria-label="标记完成：拼正方形"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-01" target="_blank" rel="noopener">拼正方形</a><span class="src">W18-01 · 原题 Contest 489 · LQPY15A01 · <a class="vlink" href="https://www.bilibili.com/video/BV1x21wzUE8i" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数学推导+整数开方</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:1" aria-label="标记完成：召唤数学精灵"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-02" target="_blank" rel="noopener">召唤数学精灵</a><span class="src">W18-02 · 原题 Contest 489 · LQPY15A02 · <a class="vlink" href="https://www.bilibili.com/video/BV1K11wzJEi7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">模运算+周期计数</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:2" aria-label="标记完成：数字诗意"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-03" target="_blank" rel="noopener">数字诗意</a><span class="src">W18-03 · 原题 Contest 489 · LQPY15A03 · <a class="vlink" href="https://www.bilibili.com/video/BV1K11wzJEe8" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">位运算判2的幂</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:3" aria-label="标记完成：回文数组"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-04" target="_blank" rel="noopener">回文数组</a><span class="src">W18-04 · 原题 Contest 489 · LQPY15A04 · <a class="vlink" href="https://www.bilibili.com/video/BV1PS1wz2EAB" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">线性DP+最大权独立集</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:4" aria-label="标记完成：吊坠"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-05" target="_blank" rel="noopener">吊坠</a><span class="src">W18-05 · 原题 Contest 489 · LQPY15A05 · <a class="vlink" href="https://www.bilibili.com/video/BV1NU1wz7Eu1" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">字符串哈希+最大生成树</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:5" aria-label="标记完成：砍柴"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-06" target="_blank" rel="noopener">砍柴</a><span class="src">W18-06 · 原题 Contest 489 · LQPY15A06 · <a class="vlink" href="https://www.bilibili.com/video/BV1NU1wz7EKU" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">减法博弈+位集加速</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:6" aria-label="标记完成：智力测试"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-07" target="_blank" rel="noopener">智力测试</a><span class="src">W18-07 · 原题 Contest 489 · LQPY15A07 · <a class="vlink" href="https://www.bilibili.com/video/BV1oN1AzvEpa" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合计数+前缀积逆元</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:7" aria-label="标记完成：最大异或结点"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-08" target="_blank" rel="noopener">最大异或结点</a><span class="src">W18-08 · 原题 Contest 489 · LQPY15A08 · <a class="vlink" href="https://www.bilibili.com/video/BV1ZP1AzKE4E" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二叉Trie+异或最大值</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:8" aria-label="标记完成：穿越时空之门"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-09" target="_blank" rel="noopener">穿越时空之门</a><span class="src">W18-09 · 原题 Contest 489 · LQPY15B01 · <a class="vlink" href="https://www.bilibili.com/video/BV17P1AzTE2d" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">枚举+进制数位和</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:9" aria-label="标记完成：数字串个数"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-10" target="_blank" rel="noopener">数字串个数</a><span class="src">W18-10 · 原题 Contest 489 · LQPY15B02 · <a class="vlink" href="https://www.bilibili.com/video/BV1RM1AzYEZh" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">容斥原理+快速幂</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:10" aria-label="标记完成：连连看"></td><td class="num">11</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-11" target="_blank" rel="noopener">连连看</a><span class="src">W18-11 · 原题 Contest 489 · LQPY15B03 · <a class="vlink" href="https://www.bilibili.com/video/BV1dT1AzPED6" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">对角线枚举+哈希计数</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:11" aria-label="标记完成：神奇闹钟"></td><td class="num">12</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-12" target="_blank" rel="noopener">神奇闹钟</a><span class="src">W18-12 · 原题 Contest 489 · LQPY15B04 · <a class="vlink" href="https://www.bilibili.com/video/BV1dT1AzPEhJ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">时间换算取模</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:12" aria-label="标记完成：蓝桥村的真相"></td><td class="num">13</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-13" target="_blank" rel="noopener">蓝桥村的真相</a><span class="src">W18-13 · 原题 Contest 489 · LQPY15B05 · <a class="vlink" href="https://www.bilibili.com/video/BV1ff1wzzE1F" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">找规律+公式推导</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:13" aria-label="标记完成：魔法巡游"></td><td class="num">14</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-14" target="_blank" rel="noopener">魔法巡游</a><span class="src">W18-14 · 原题 Contest 489 · LQPY15B06 · <a class="vlink" href="https://www.bilibili.com/video/BV1cZ1wz3E5J" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状压DP+掩码转移</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:14" aria-label="标记完成：缴纳过路费"></td><td class="num">15</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-15" target="_blank" rel="noopener">缴纳过路费</a><span class="src">W18-15 · 原题 Contest 489 · LQPY15B07 · <a class="vlink" href="https://www.bilibili.com/video/BV1nZ1wz3E1V" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">并查集+按边权合并</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w18:15" aria-label="标记完成：纯职业小组"></td><td class="num">16</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W18-16" target="_blank" rel="noopener">纯职业小组</a><span class="src">W18-16 · 原题 Contest 489 · LQPY15B08 · <a class="vlink" href="https://www.bilibili.com/video/BV1Zw1AzqEQY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">贪心+余数分类</td><td class="num">≈40 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>16 题 ≥ 10 AC。</li>
+<li>能讲清「为什么是最大生成树」。</li>
+<li>状压 DP 状态转移能写三行。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哈希冲突怎么处理？</li>
+<li>状压的位运算写反了吗？</li>
+<li>哪题该放弃？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week17.html"><span class="lab">← 上一站</span><span class="t">第 17 周</span></a>
+  <a class="next" href="week19.html"><span class="lab">下一站 →</span><span class="t">14 届真题：DP 大年</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 9 周 · 组合计数与容斥 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="组合数、杨辉三角、容斥、Lucas，填空题的重灾区。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 09 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 09 · L2 专题</div>
+  <h1>组合计数与容斥</h1>
+  <p class="lede">组合数、杨辉三角、容斥、Lucas，填空题的重灾区。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>7 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A02 / 14A10</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 7 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>C(n,m) 递推与逆元两种写法都会。</li>
+<li>容斥先写全集，再逐一减去交集。</li>
+<li>知道什么时候要 Lucas、什么时候直接算。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K27 组合数</b><span class="pre">前置：K25</span></div>
+<div class="node"><b>K28 容斥</b><span class="pre">前置：K27</span></div>
+<div class="node"><b>K29 排列与多重集</b><span class="pre">前置：K27</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 7 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">7 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w09:0" aria-label="标记完成：求组合数(1)"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-01" target="_blank" rel="noopener">求组合数(1)</a><span class="src">W09-01 · 原题 Contest 325 · U2 · <a class="vlink" href="https://www.bilibili.com/video/BV1qpkSzfEZZ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合数（递推）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:1" aria-label="标记完成：求组合数(2)"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-02" target="_blank" rel="noopener">求组合数(2)</a><span class="src">W09-02 · 原题 Contest 325 · U3 · <a class="vlink" href="https://www.bilibili.com/video/BV1u6kSz7E4K" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合数（逆元）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:2" aria-label="标记完成：杨辉三角形"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-03" target="_blank" rel="noopener">杨辉三角形</a><span class="src">W09-03 · 原题 Contest 325 · U4 · <a class="vlink" href="https://www.bilibili.com/video/BV1gBkSzUEg6" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">杨辉三角/组合恒等式</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:3" aria-label="标记完成：能量分配方程的解"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-04" target="_blank" rel="noopener">能量分配方程的解</a><span class="src">W09-04 · 原题 Contest 325 · U5 · <a class="vlink" href="https://www.bilibili.com/video/BV1MCkSzLE2m" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">容斥计数</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:4" aria-label="标记完成：排列计数"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-05" target="_blank" rel="noopener">排列计数</a><span class="src">W09-05 · 原题 Contest 382 · ACW230 · <a class="vlink" href="https://www.bilibili.com/video/BV1brkSz2E7s" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">排列计数</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:5" aria-label="标记完成：古代猪文"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-06" target="_blank" rel="noopener">古代猪文</a><span class="src">W09-06 · 原题 Contest 382 · ACW213 · <a class="vlink" href="https://www.bilibili.com/video/BV1GekSzpE2G" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">卢卡斯/费马小定理</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w09:6" aria-label="标记完成：Rainbow的信号"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W09-07" target="_blank" rel="noopener">Rainbow的信号</a><span class="src">W09-07 · 原题 Contest 382 · ACW216 · <a class="vlink" href="https://www.bilibili.com/video/BV19akSzXEqG" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">位运算+组合计数</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>7 题 AC ≥ 5。</li>
+<li>能默写组合数逆元模板。</li>
+<li>能说出容斥的加减号规律。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题组合数没取模？</li>
+<li>容斥有没有漏项或重项？</li>
+<li>n 很大时用对方法了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week08.html"><span class="lab">← 上一站</span><span class="t">第 8 周</span></a>
+  <a class="next" href="week10.html"><span class="lab">下一站 →</span><span class="t">并查集与树状数组</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W09-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

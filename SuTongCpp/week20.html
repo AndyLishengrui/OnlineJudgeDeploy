@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 20 周 · 16 届 A 组真题 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="8 题全做；基环树、极角扫描、多重集排列是这一届的门槛。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 20 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 20 · L3 真题</div>
+  <h1>16 届 A 组真题</h1>
+  <p class="lede">8 题全做；基环树、极角扫描、多重集排列是这一届的门槛。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>16 届 A 组 8 题</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>8 题至少 AC 5 题。</li>
+<li>A08 基环树能独立写出。</li>
+<li>A07 极角扫描能讲清。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K42 树形 DP</b><span class="pre">前置：K37</span></div>
+<div class="node"><b>K50 基环树</b><span class="pre">前置：K42</span></div>
+<div class="node"><b>K51 计算几何入门</b><span class="pre">前置：K5</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S4 真题</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w20:0" aria-label="标记完成：寻找质数"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-01" target="_blank" rel="noopener">寻找质数</a><span class="src">W20-01 · 原题 Contest 490 · LQCPP16A01 · <a class="vlink" href="https://www.bilibili.com/video/BV14ECrzWEik" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">埃氏筛</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:1" aria-label="标记完成：黑白棋"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-02" target="_blank" rel="noopener">黑白棋</a><span class="src">W20-02 · 原题 Contest 490 · LQCPP16A02 · <a class="vlink" href="https://www.bilibili.com/video/BV1UxCszCEP7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">回溯枚举+剪枝</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:2" aria-label="标记完成：抽奖"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-03" target="_blank" rel="noopener">抽奖</a><span class="src">W20-03 · 原题 Contest 490 · LQCPP16A03 · <a class="vlink" href="https://www.bilibili.com/video/BV1XjCszSEEg" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">模拟+取模</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:3" aria-label="标记完成：红黑树"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-04" target="_blank" rel="noopener">红黑树</a><span class="src">W20-04 · 原题 Contest 490 · LQCPP16A04 · <a class="vlink" href="https://www.bilibili.com/video/BV1QJCszmEpF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">位运算结论</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:4" aria-label="标记完成：黑客"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-05" target="_blank" rel="noopener">黑客</a><span class="src">W20-05 · 原题 Contest 490 · LQCPP16A05 · <a class="vlink" href="https://www.bilibili.com/video/BV1AqCszTEym" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">多重集排列+枚举因数</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:5" aria-label="标记完成：好串的数目"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-06" target="_blank" rel="noopener">好串的数目</a><span class="src">W20-06 · 原题 Contest 490 · LQCPP16A06 · <a class="vlink" href="https://www.bilibili.com/video/BV1c6CszNEoA" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:6" aria-label="标记完成：地雷阵"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-07" target="_blank" rel="noopener">地雷阵</a><span class="src">W20-07 · 原题 Contest 490 · LQCPP16A07 · <a class="vlink" href="https://www.bilibili.com/video/BV11hCszgEUa" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">极角区间+扫描线</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:7" aria-label="标记完成：扫地机器人"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W20-08" target="_blank" rel="noopener">扫地机器人</a><span class="src">W20-08 · 原题 Contest 490 · LQCPP16A08 · <a class="vlink" href="https://www.bilibili.com/video/BV12bCszrEBc" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">基环树+单调队列</td><td class="num">≈60 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 5。</li>
+<li>基环树模板能默写。</li>
+<li>错题全部进错题本。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题需要补前置知识？</li>
+<li>哪题可以暴力拿分？</li>
+<li>哪题代码调试最久？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week19.html"><span class="lab">← 上一站</span><span class="t">第 19 周</span></a>
+  <a class="next" href="week21.html"><span class="lab">下一站 →</span><span class="t">图论加强</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W20-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

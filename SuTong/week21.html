@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 21 周 · 提高 A：前缀和 · 差分 · 堆 · 单调队列 · 蓝桥杯速通</title>
+<meta name="description" content="把省赛高频结构从「会用」练到「条件反射」。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 21 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 21 · L4 提高冲刺</div>
+  <h1>提高 A：前缀和 · 差分 · 堆 · 单调队列</h1>
+  <p class="lede">把省赛高频结构从「会用」练到「条件反射」。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>10 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>Contest 382 提高题库（非真题）</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 10 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>二维前缀和、差分掩码一遍写对，不靠试。</li>
+<li>先想清「堆里存什么」再动手。</li>
+<li>单调队列滑窗：谁进、谁出、答案取哪一头。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>二维前缀和 / 差分</b><span class="pre">前置：K2</span></div>
+<div class="node"><b>堆 + 反悔贪心</b><span class="pre">前置：K8</span></div>
+<div class="node"><b>单调队列</b><span class="pre">前置：K8</span></div>
+<div class="node"><b>二分答案</b><span class="pre">前置：K3</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S6 提高冲刺</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 10 题逐题精讲已全部上线——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">10 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w21:0" aria-label="标记完成：激光炸弹"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-01" target="_blank" rel="noopener">激光炸弹</a><span class="src">W21-01 · 原题 Contest 382 · ACW99 · <a class="vlink" href="https://www.bilibili.com/video/BV1GuySzxEkZ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二维前缀和</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:1" aria-label="标记完成：最高的牛"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-02" target="_blank" rel="noopener">最高的牛</a><span class="src">W21-02 · 原题 Contest 382 · ACW101 · <a class="vlink" href="https://www.bilibili.com/video/BV1VTySzoEhF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">差分+约束</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:2" aria-label="标记完成：糖果传递"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-03" target="_blank" rel="noopener">糖果传递</a><span class="src">W21-03 · 原题 Contest 382 · ACW122 · <a class="vlink" href="https://www.bilibili.com/video/BV1NsySzLEv8" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">中位数贪心</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:3" aria-label="标记完成：生日礼物"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-04" target="_blank" rel="noopener">生日礼物</a><span class="src">W21-04 · 原题 Contest 382 · ACW163 · <a class="vlink" href="https://www.bilibili.com/video/BV14HySz7E6n" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">堆+二分</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:4" aria-label="标记完成：分级"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-05" target="_blank" rel="noopener">分级</a><span class="src">W21-05 · 原题 Contest 382 · ACW273 · <a class="vlink" href="https://www.bilibili.com/video/BV14917zFEJd" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">排序不等式</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:5" aria-label="标记完成：环路运输"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-06" target="_blank" rel="noopener">环路运输</a><span class="src">W21-06 · 原题 Contest 382 · ACW289 · <a class="vlink" href="https://www.bilibili.com/video/BV1yZ17zxEpq" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:6" aria-label="标记完成：干草堆"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-07" target="_blank" rel="noopener">干草堆</a><span class="src">W21-07 · 原题 Contest 382 · ACW331 · <a class="vlink" href="https://www.bilibili.com/video/BV1qV1EzLEks" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列+贪心</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:7" aria-label="标记完成：天才ACM"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-08" target="_blank" rel="noopener">天才ACM</a><span class="src">W21-08 · 原题 Contest 382 · ACW109 · <a class="vlink" href="https://www.bilibili.com/video/BV1q31Ez2Emq" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二分+倍增</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:8" aria-label="标记完成：括号画家"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-09" target="_blank" rel="noopener">括号画家</a><span class="src">W21-09 · 原题 Contest 382 · ACW150 · <a class="vlink" href="https://www.bilibili.com/video/BV1ij1EzVELP" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">栈</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w21:9" aria-label="标记完成：雪花雪花雪花"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W21-10" target="_blank" rel="noopener">雪花雪花雪花</a><span class="src">W21-10 · 原题 Contest 382 · ACW137 · <a class="vlink" href="https://www.bilibili.com/video/BV1o51EzyEPb" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">哈希去重</td><td class="num">≈55 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>10 题 ≥ 5 AC。</li>
+<li>二维前缀和 / 差分模板默写。</li>
+<li>每题能说出选这个结构的理由。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>暴力复杂度是多少？优化掉了哪一层？</li>
+<li>堆里存的是值还是下标？</li>
+<li>单调队列的窗口边界对吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week20.html"><span class="lab">← 上一站</span><span class="t">第 20 周</span></a>
+  <a class="next" href="week22.html"><span class="lab">下一站 →</span><span class="t">提高 B：字符串与 Trie</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

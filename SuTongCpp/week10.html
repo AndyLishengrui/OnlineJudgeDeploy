@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 10 周 · 并查集与树状数组 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="并查集维护连通性，树状数组维护前缀信息，A 组数据结构的起手式。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 10 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 10 · L2 专题</div>
+  <h1>并查集与树状数组</h1>
+  <p class="lede">并查集维护连通性，树状数组维护前缀信息，A 组数据结构的起手式。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A07 / 13A07 / 13A10</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>路径压缩与按秩合并能写。</li>
+<li>带权并查集的权值定义与合并公式能推。</li>
+<li>树状数组的 lowbit 更新与查询区间能默写。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K30 并查集</b><span class="pre">前置：K8</span></div>
+<div class="node"><b>K31 带权并查集</b><span class="pre">前置：K30</span></div>
+<div class="node"><b>K32 树状数组</b><span class="pre">前置：K17</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w10:0" aria-label="标记完成：并查集试炼之合并集合"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-01" target="_blank" rel="noopener">并查集试炼之合并集合</a><span class="src">W10-01 · 原题 Contest 325 · M2 · <a class="vlink" href="https://www.bilibili.com/video/BV1dGkXzAEx8" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">并查集</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:1" aria-label="标记完成：并查集试炼之连通块中点的数量"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-02" target="_blank" rel="noopener">并查集试炼之连通块中点的数量</a><span class="src">W10-02 · 原题 Contest 325 · M3 · <a class="vlink" href="https://www.bilibili.com/video/BV1ejkXzhEu1" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">并查集维护大小</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:2" aria-label="标记完成：网络分析"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-03" target="_blank" rel="noopener">网络分析</a><span class="src">W10-03 · 原题 Contest 325 · M4 · <a class="vlink" href="https://www.bilibili.com/video/BV1RLkXzcEPp" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">带权并查集</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:3" aria-label="标记完成：动态求连续区间和"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-04" target="_blank" rel="noopener">动态求连续区间和</a><span class="src">W10-04 · 原题 Contest 325 · P2 · <a class="vlink" href="https://www.bilibili.com/video/BV1TakXznELs" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树状数组</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:4" aria-label="标记完成：树状数组之整数问题"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-05" target="_blank" rel="noopener">树状数组之整数问题</a><span class="src">W10-05 · 原题 Contest 325 · P4 · <a class="vlink" href="https://www.bilibili.com/video/BV128kXzDEy5" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树状数组（离散化）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:5" aria-label="标记完成：数星星"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-06" target="_blank" rel="noopener">数星星</a><span class="src">W10-06 · 原题 Contest 482 · F1 · <a class="vlink" href="https://www.bilibili.com/video/BV1NvkXzEESt" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树状数组二维偏序</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:6" aria-label="标记完成：小朋友排队"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-07" target="_blank" rel="noopener">小朋友排队</a><span class="src">W10-07 · 原题 Contest 482 · F3 · <a class="vlink" href="https://www.bilibili.com/video/BV12YkXzUEAo" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树状数组+逆序对</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w10:7" aria-label="标记完成：树状数组之波克布林排队"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W10-08" target="_blank" rel="noopener">树状数组之波克布林排队</a><span class="src">W10-08 · 原题 Contest 482 · F5 · <a class="vlink" href="https://www.bilibili.com/video/BV1UxkXzWE9u" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树状数组+桶</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 6。</li>
+<li>能默写树状数组模板。</li>
+<li>能解释带权并查集为什么能维护区间和。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题并查集忘了路径压缩？</li>
+<li>树状数组下标从 1 开始了吗？</li>
+<li>离散化做对了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week09.html"><span class="lab">← 上一站</span><span class="t">第 9 周</span></a>
+  <a class="next" href="week11.html"><span class="lab">下一站 →</span><span class="t">线段树、Trie 与字符串</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W10-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

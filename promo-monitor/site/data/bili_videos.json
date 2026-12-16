@@ -1,0 +1,72 @@
+{
+ "collection": {
+  "title": "AI 羊毛快讯",
+  "sid": 9487770,
+  "url": "https://space.bilibili.com/475155110/channel/collectiondetail?sid=9487770",
+  "owner": "厦大的Andy",
+  "owner_url": "https://space.bilibili.com/475155110"
+ },
+ "updated": "2026-12-16 23:28:47",
+ "videos": [
+  {
+   "ep": 1,
+   "bvid": "BV17d4G6qEba",
+   "title": "13 家大模型 API 免费额度速报：商汤公测全免费、火山每日 500 万",
+   "date": "2026-11-03",
+   "pubdate": 1793707329,
+   "duration": 249,
+   "views": 5418,
+   "pic": "https://i2.hdslb.com/bfs/archive/8d1949784c192cb377b529789e7cf721a75e9367.jpg"
+  },
+  {
+   "ep": 2,
+   "bvid": "BV1kfsb6QERq",
+   "title": "大模型 API 免费额度速报第 2 期：讯飞 10 亿 tokens、Google 免费层、七牛每日 1 亿",
+   "date": "2026-11-19",
+   "pubdate": 1795065755,
+   "duration": 274,
+   "views": 199,
+   "pic": "https://i1.hdslb.com/bfs/archive/405ac398f9806ef1e1426b60261ad1407a1d00ce.jpg"
+  },
+  {
+   "ep": 3,
+   "bvid": "BV1AYyJztEde",
+   "title": "大模型 API 免费额度速报第 3 期：千问 Qwen4-Max 首发送额度，12-1 收口周预警",
+   "date": "2026-11-23",
+   "pubdate": 1795400758,
+   "duration": 157,
+   "views": 669,
+   "pic": "https://i1.hdslb.com/bfs/archive/683e2c58fe690a1b5b05d53d9dac9f4328007460.jpg"
+  },
+  {
+   "ep": 4,
+   "bvid": "BV18EUczfEDt",
+   "title": "大模型 API 免费额度速报第 4 期：DeepSeek 1214 发布免费升级，天翼 10 亿明天截止",
+   "date": "2026-12-14",
+   "pubdate": 1797262440,
+   "duration": 195,
+   "views": 189,
+   "pic": "https://i1.hdslb.com/bfs/archive/1b8b485f4feec0ed91b8ed0b6cafba4a457fc8b6.jpg"
+  },
+  {
+   "ep": 5,
+   "bvid": "BV1DWUAzPEcW",
+   "title": "大模型 API 免费额度速报第 5 期：packet.ai 三模型明天转收费，天翼 10 亿今天截止",
+   "date": "2026-12-15",
+   "pubdate": 1797302015,
+   "duration": 129,
+   "views": 50,
+   "pic": "https://i2.hdslb.com/bfs/archive/9691a7da66fa37d4476005c5c31e23890c2e5fa2.jpg"
+  },
+  {
+   "ep": 6,
+   "bvid": "BV1SnmSzZEHd",
+   "title": "大模型 API 免费额度速报第 6 期：办公 AI 积分大战，千问/豆包/WorkBuddy 同周开送",
+   "date": "2026-12-16",
+   "pubdate": 1797433480,
+   "duration": 129,
+   "views": 9,
+   "pic": "https://i2.hdslb.com/bfs/archive/cdb357d1cebd9713c6ad87ebb253ceb786a08a12.jpg"
+  }
+ ]
+}

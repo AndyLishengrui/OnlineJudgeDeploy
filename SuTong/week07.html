@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 7 周 · 组合计数与数学推导 · 蓝桥杯速通</title>
+<meta name="description" content="计数题不靠枚举，靠「分类 + 公式」。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 07 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 07 · L2 专题突破</div>
+  <h1>组合计数与数学推导</h1>
+  <p class="lede">计数题不靠枚举，靠「分类 + 公式」。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>3 题</b></span>
+    <span class="m">预计 <b>5–6 小时</b></span>
+    <span class="m">对应真题 <b>A01、B02</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 3 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>组合数递推、杨辉三角、按位计数三件套。</li>
+<li>分类不重不漏；能用小数据暴力验证公式。</li>
+<li>B02 的区间求和：固定 S，分段用平方和。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K6 组合 / 数学推导</b><span class="pre">前置：K4</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题突破</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 3 题逐题精讲已全部上线——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">3 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w07:0" aria-label="标记完成：求组合数(1)"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W07-01" target="_blank" rel="noopener">求组合数(1)</a><span class="src">W07-01 · 原题 Contest 325 · U2 · <a class="vlink" href="https://www.bilibili.com/video/BV1Ln1FzZErV" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合数</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:1" aria-label="标记完成：杨辉三角形"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W07-02" target="_blank" rel="noopener">杨辉三角形</a><span class="src">W07-02 · 原题 Contest 325 · U4 · <a class="vlink" href="https://www.bilibili.com/video/BV1MB1FzjEJM" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合递推</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w07:2" aria-label="标记完成：Rainbow的信号"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W07-03" target="_blank" rel="noopener">Rainbow的信号</a><span class="src">W07-03 · 原题 Contest 382 · ACW216 · <a class="vlink" href="https://www.bilibili.com/video/BV1SE1AzdECu" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">按位计数</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>3 题 AC ≥ 2。</li>
+<li>C(n,m) 递推写对。</li>
+<li>能说出「按位计数」的适用信号。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>分类是否互斥？</li>
+<li>有没有漏 0/1 边界？</li>
+<li>公式能否用小数据验证？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week06.html"><span class="lab">← 上一站</span><span class="t">第 6 周</span></a>
+  <a class="next" href="week08.html"><span class="lab">下一站 →</span><span class="t">字符串与哈希</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

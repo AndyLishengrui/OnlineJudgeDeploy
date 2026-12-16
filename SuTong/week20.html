@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 20 周 · 13 届真题 + 17 届国赛 · 蓝桥杯速通</title>
+<meta name="description" content="最后一届真题，加上速通线一直留着的两道国赛题。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 20 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 20 · L3 真题靶场</div>
+  <h1>13 届真题 + 17 届国赛</h1>
+  <p class="lede">最后一届真题，加上速通线一直留着的两道国赛题。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>17 题</b></span>
+    <span class="m">预计 <b>10–12 小时</b></span>
+    <span class="m">对应真题 <b>13 届 A/B 组 + 17 届国赛 B04/B08</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 17 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>CRT、Miller-Rabin、二分答案三个模板现场写。</li>
+<li>B04 密室逃脱：把开关约束写成 GF(2) 方程再消元。</li>
+<li>B08 位数求和：按位贡献拆开，不逐个数。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K4 数论</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>K14 GF(2)</b><span class="pre">前置：K11、K13</span></div>
+<div class="node"><b>K5 数位统计</b><span class="pre">前置：K4</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S5 往年真题精讲</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 17 题逐题精讲已全部上线——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">17 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w20:0" aria-label="标记完成：裁纸刀"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-01" target="_blank" rel="noopener">裁纸刀</a><span class="src">W20-01 · 原题 Contest 489 · LQPY13A01 · <a class="vlink" href="https://www.bilibili.com/video/BV1x6y2zBEcA" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数学推导</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:1" aria-label="标记完成：寻找整数"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-02" target="_blank" rel="noopener">寻找整数</a><span class="src">W20-02 · 原题 Contest 489 · LQPY13A02 · <a class="vlink" href="https://www.bilibili.com/video/BV1qoy2zdEFL" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">同余方程组CRT</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:2" aria-label="标记完成：质因数个数"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-03" target="_blank" rel="noopener">质因数个数</a><span class="src">W20-03 · 原题 Contest 489 · LQPY13A03 · <a class="vlink" href="https://www.bilibili.com/video/BV17oy2zoEA9" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">Miller-Rabin判素</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:3" aria-label="标记完成：矩形拼接"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-04" target="_blank" rel="noopener">矩形拼接</a><span class="src">W20-04 · 原题 Contest 489 · LQPY13A04 · <a class="vlink" href="https://www.bilibili.com/video/BV17dy2z4EgR" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">枚举+分类讨论</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:4" aria-label="标记完成：消除游戏"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-05" target="_blank" rel="noopener">消除游戏</a><span class="src">W20-05 · 原题 Contest 489 · LQPY13A05 · <a class="vlink" href="https://www.bilibili.com/video/BV1LFymz9EL4" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">双向链表模拟</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:5" aria-label="标记完成：重新排序"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-06" target="_blank" rel="noopener">重新排序</a><span class="src">W20-06 · 原题 Contest 489 · LQPY13A06 · <a class="vlink" href="https://www.bilibili.com/video/BV1Lfy2zsEyX" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">差分+排序不等式</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:6" aria-label="标记完成：全排列的价值"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-07" target="_blank" rel="noopener">全排列的价值</a><span class="src">W20-07 · 原题 Contest 489 · LQPY13A07 · <a class="vlink" href="https://www.bilibili.com/video/BV1zQy2zFE98" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合计数推导</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:7" aria-label="标记完成：最长不下降子序列"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-08" target="_blank" rel="noopener">最长不下降子序列</a><span class="src">W20-08 · 原题 Contest 489 · LQPY13A08 · <a class="vlink" href="https://www.bilibili.com/video/BV1nSy2zhEjG" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">LIS+树状数组</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:8" aria-label="标记完成：最优清零方案"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-09" target="_blank" rel="noopener">最优清零方案</a><span class="src">W20-09 · 原题 Contest 489 · LQPY13A09 · <a class="vlink" href="https://www.bilibili.com/video/BV1eHy2zSEPj" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">贪心+单调队列</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:9" aria-label="标记完成：数的拆分"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-10" target="_blank" rel="noopener">数的拆分</a><span class="src">W20-10 · 原题 Contest 489 · LQPY13A10 · <a class="vlink" href="https://www.bilibili.com/video/BV1Z5y2zsEyB" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数论推导+试除</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:10" aria-label="标记完成：排列字母"></td><td class="num">11</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-11" target="_blank" rel="noopener">排列字母</a><span class="src">W20-11 · 原题 Contest 489 · LQPY13B01 · <a class="vlink" href="https://www.bilibili.com/video/BV1BGy2zdE44" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">计数排序</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:11" aria-label="标记完成：纸张尺寸"></td><td class="num">12</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-12" target="_blank" rel="noopener">纸张尺寸</a><span class="src">W20-12 · 原题 Contest 489 · LQPY13B03 · <a class="vlink" href="https://www.bilibili.com/video/BV1d7y2zpEYM" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">模拟</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:12" aria-label="标记完成：数位排序"></td><td class="num">13</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-13" target="_blank" rel="noopener">数位排序</a><span class="src">W20-13 · 原题 Contest 489 · LQPY13B04 · <a class="vlink" href="https://www.bilibili.com/video/BV1qLy2z9EYT" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数位和分桶</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:13" aria-label="标记完成：蜂巢"></td><td class="num">14</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-14" target="_blank" rel="noopener">蜂巢</a><span class="src">W20-14 · 原题 Contest 489 · LQPY13B05 · <a class="vlink" href="https://www.bilibili.com/video/BV1UYy2zGEy1" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">坐标变换求距离</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:14" aria-label="标记完成：技能升级"></td><td class="num">15</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-15" target="_blank" rel="noopener">技能升级</a><span class="src">W20-15 · 原题 Contest 489 · LQPY13B08 · <a class="vlink" href="https://www.bilibili.com/video/BV1bhy2zCErr" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二分答案+等差数列</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:15" aria-label="标记完成：密室逃脱开关谜题"></td><td class="num">16</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-16" target="_blank" rel="noopener">密室逃脱开关谜题</a><span class="src">W20-16 · 原题 Contest 489 · LQPY17B04 · <a class="vlink" href="https://www.bilibili.com/video/BV12iy2zgEoJ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">GF(2) 线性方程</td><td class="num">≈40 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w20:16" aria-label="标记完成：位数求和"></td><td class="num">17</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W20-17" target="_blank" rel="noopener">位数求和</a><span class="src">W20-17 · 原题 Contest 489 · LQPY17B08 · <a class="vlink" href="https://www.bilibili.com/video/BV1tey2zrEtr" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">按位贡献+数位统计</td><td class="num">≈40 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>13 届 15 题 ≥ 9 AC。</li>
+<li>国赛 2 题至少 1 题出思路。</li>
+<li>GF(2) 方程能列全。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>国赛题卡在哪一步？</li>
+<li>数论题是没想到还是写不对？</li>
+<li>13 届哪题最像 17 届？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week19.html"><span class="lab">← 上一站</span><span class="t">第 19 周</span></a>
+  <a class="next" href="week21.html"><span class="lab">下一站 →</span><span class="t">提高 A：前缀和 · 差分 · 堆 · 单调队列</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

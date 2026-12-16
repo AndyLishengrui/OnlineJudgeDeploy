@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 23 周 · 提高 C：数学与进阶 DP · 蓝桥杯速通</title>
+<meta name="description" content="压轴题的两条主线：数论推导与状态复杂的 DP。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 23 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 23 · L4 提高冲刺</div>
+  <h1>提高 C：数学与进阶 DP</h1>
+  <p class="lede">压轴题的两条主线：数论推导与状态复杂的 DP。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>10 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>Contest 382 提高题库（非真题）</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 10 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>整除分块、扩展 Lucas、BSGS 各写一遍模板。</li>
+<li>期望 DP 先写「E = Σ P」，再写转移。</li>
+<li>DP 优化：能识别「转移里带最值」的信号。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>数论推导</b><span class="pre">前置：K4</span></div>
+<div class="node"><b>期望 DP</b><span class="pre">前置：K12</span></div>
+<div class="node"><b>DP + 单调队列</b><span class="pre">前置：K11</span></div>
+<div class="node"><b>2-SAT / 高斯消元</b><span class="pre">前置：K14</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S6 提高冲刺</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 10 题逐题精讲已全部上线——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">10 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w23:0" aria-label="标记完成：余数之和"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-01" target="_blank" rel="noopener">余数之和</a><span class="src">W23-01 · 原题 Contest 382 · ACW199 · <a class="vlink" href="https://www.bilibili.com/video/BV1pZ14z7Eer" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">整除分块</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:1" aria-label="标记完成：古代猪文"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-02" target="_blank" rel="noopener">古代猪文</a><span class="src">W23-02 · 原题 Contest 382 · ACW213 · <a class="vlink" href="https://www.bilibili.com/video/BV1Wd14zUEhD" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">扩展 Lucas</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:2" aria-label="标记完成：计算器"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-03" target="_blank" rel="noopener">计算器</a><span class="src">W23-03 · 原题 Contest 382 · ACW224 · <a class="vlink" href="https://www.bilibili.com/video/BV1vV1tzTEdR" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">快速幂+BSGS</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:3" aria-label="标记完成：排列计数"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-04" target="_blank" rel="noopener">排列计数</a><span class="src">W23-04 · 原题 Contest 382 · ACW230 · <a class="vlink" href="https://www.bilibili.com/video/BV1i31tzBECZ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">错排/组合</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:4" aria-label="标记完成：换教室"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-05" target="_blank" rel="noopener">换教室</a><span class="src">W23-05 · 原题 Contest 382 · ACW233 · <a class="vlink" href="https://www.bilibili.com/video/BV15j1tzNEgX" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望 DP</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:5" aria-label="标记完成：股票交易"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-06" target="_blank" rel="noopener">股票交易</a><span class="src">W23-06 · 原题 Contest 382 · ACW332 · <a class="vlink" href="https://www.bilibili.com/video/BV1v51tziELF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">DP+单调队列</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:6" aria-label="标记完成：扑克牌(DP习题)"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-07" target="_blank" rel="noopener">扑克牌(DP习题)</a><span class="src">W23-07 · 原题 Contest 382 · ACW337 · <a class="vlink" href="https://www.bilibili.com/video/BV1BT1tz3ERo" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">计数 DP</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:7" aria-label="标记完成：XOR和路径"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-08" target="_blank" rel="noopener">XOR和路径</a><span class="src">W23-08 · 原题 Contest 382 · ACW326 · <a class="vlink" href="https://www.bilibili.com/video/BV1zN1tzkEJK" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望 DP+高斯消元</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:8" aria-label="标记完成：卡图难题"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-09" target="_blank" rel="noopener">卡图难题</a><span class="src">W23-09 · 原题 Contest 382 · ACW370 · <a class="vlink" href="https://www.bilibili.com/video/BV1jg1tzuEr7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">2-SAT</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:9" aria-label="标记完成：車的放置"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W23-10" target="_blank" rel="noopener">車的放置</a><span class="src">W23-10 · 原题 Contest 382 · ACW373 · <a class="vlink" href="https://www.bilibili.com/video/BV17M1tz6Emj" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">组合计数</td><td class="num">≈55 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>10 题 ≥ 4 AC。</li>
+<li>期望 DP 与 2-SAT 模板各默写一次。</li>
+<li>能说出每题的超纲点。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题根本不该在考场做？</li>
+<li>模板题是背下来的还是推出来的？</li>
+<li>DP 优化省掉了哪一维？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week22.html"><span class="lab">← 上一站</span><span class="t">第 22 周</span></a>
+  <a class="next" href="week24.html"><span class="lab">下一站 →</span><span class="t">6 个月收官：模拟与总复盘</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

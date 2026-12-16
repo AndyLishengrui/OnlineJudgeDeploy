@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 15 周 · 真题：省一 8 题 · 蓝桥杯速通</title>
+<meta name="description" content="省一分水岭：分类计数、期望 DP、并查集懒标记、计数 DP。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 15 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 15 · L3 真题靶场</div>
+  <h1>真题：省一 8 题</h1>
+  <p class="lede">省一分水岭：分类计数、期望 DP、并查集懒标记、计数 DP。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>17 届 A/B 组</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>B02 干涉条纹：分类计数 + 平方和公式。</li>
+<li>A08 魔法骰子：E[L] = Σ P(L ≥ k)。</li>
+<li>B06 蓝小圈：带懒标记并查集。</li>
+<li>B04/B08 属于加分项：知识点读到即可（K14 线性基、K5 贡献法），真题选做、不要求 AC；本阶段先把 14 题做稳。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>综合</b><span class="pre">K6 数学推导 / K9 并查集 / K11 计数 DP / K12 期望 DP</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S3 真题精讲</h3><p style="font-size:13.5px;color:var(--ink-2)">17 届省一 8 题（待出）</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w15:0" aria-label="标记完成：平面选点"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-01" target="_blank" rel="noopener">平面选点</a><span class="src">W15-01 · 原题 Contest 489 · LQPY17A01</span></td><td class="point">分类计数、奇偶性</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:1" aria-label="标记完成：可选数"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-02" target="_blank" rel="noopener">可选数</a><span class="src">W15-02 · 原题 Contest 489 · LQPY17A03</span></td><td class="point">质因数分解、gcd/lcm</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:2" aria-label="标记完成：购电优化"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-03" target="_blank" rel="noopener">购电优化</a><span class="src">W15-03 · 原题 Contest 489 · LQPY17A06</span></td><td class="point">贪心、单调队列/反悔贪心</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:3" aria-label="标记完成：魔法骰子"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-04" target="_blank" rel="noopener">魔法骰子</a><span class="src">W15-04 · 原题 Contest 489 · LQPY17A08</span></td><td class="point">概率期望DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:4" aria-label="标记完成：干涉条纹"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-05" target="_blank" rel="noopener">干涉条纹</a><span class="src">W15-05 · 原题 Contest 489 · LQPY17B02</span></td><td class="point">计数、数学推导</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:5" aria-label="标记完成：奇偶博弈"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-06" target="_blank" rel="noopener">奇偶博弈</a><span class="src">W15-06 · 原题 Contest 489 · LQPY17B05</span></td><td class="point">博弈论、SG/异或</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:6" aria-label="标记完成：蓝小圈"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-07" target="_blank" rel="noopener">蓝小圈</a><span class="src">W15-07 · 原题 Contest 489 · LQPY17B06</span></td><td class="point">并查集、懒标记</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w15:7" aria-label="标记完成：星光共鸣"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W15-08" target="_blank" rel="noopener">星光共鸣</a><span class="src">W15-08 · 原题 Contest 489 · LQPY17B07</span></td><td class="point">计数DP</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 ≥ 6 AC（及格线 4/8）。</li>
+<li>B02 / A08 至少一题独立完成。</li>
+<li>错题能说出卡点类型。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题该放弃？</li>
+<li>哪题花了太久？</li>
+<li>如果重来，先做哪题？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week14.html"><span class="lab">← 上一站</span><span class="t">第 14 周</span></a>
+  <a class="next" href="week16.html"><span class="lab">下一站 →</span><span class="t">全真模拟与总复盘</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

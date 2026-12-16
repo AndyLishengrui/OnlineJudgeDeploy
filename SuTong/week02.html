@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 2 周 · 数组、字符串、函数与容器 · 蓝桥杯速通</title>
+<meta name="description" content="从「会写一句」到「会组织数据」。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 02 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 02 · L0 语法地基</div>
+  <h1>数组、字符串、函数与容器</h1>
+  <p class="lede">从「会写一句」到「会组织数据」。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>16 题</b></span>
+    <span class="m">预计 <b>6–8 小时</b></span>
+    <span class="m">对应真题 <b>—</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 16 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>二维数组的遍历、下标与边界一次写对。</li>
+<li>字符串切片、统计、子串判断形成条件反射。</li>
+<li>把重复逻辑抽成函数；字典计数成为默认工具。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>列表 / 二维数组</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>字符串与切片</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>函数</b><span class="pre">前置：K1</span></div>
+<div class="node"><b>字典 / 集合</b><span class="pre">前置：列表</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S0 语法地基</h3><p style="font-size:13.5px;color:var(--ink-2)">第 4–7 章（复用；蛇形矩阵可补 1 集）</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">16 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w02:0" aria-label="标记完成：数组替换"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-01" target="_blank" rel="noopener">数组替换</a><span class="src">W02-01 · 原题 第4章 数组 · P01</span></td><td class="point">一维数组</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:1" aria-label="标记完成：数组中的行"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-02" target="_blank" rel="noopener">数组中的行</a><span class="src">W02-02 · 原题 第4章 数组 · P04</span></td><td class="point">二维数组</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:2" aria-label="标记完成：数组变换"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-03" target="_blank" rel="noopener">数组变换</a><span class="src">W02-03 · 原题 第4章 数组 · T01</span></td><td class="point">下标</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:3" aria-label="标记完成：最小数和它的位置"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-04" target="_blank" rel="noopener">最小数和它的位置</a><span class="src">W02-04 · 原题 第4章 数组 · T03</span></td><td class="point">极值</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:4" aria-label="标记完成：蛇形矩阵"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-05" target="_blank" rel="noopener">蛇形矩阵</a><span class="src">W02-05 · 原题 第4章 数组 · T11</span></td><td class="point">模拟</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:5" aria-label="标记完成：字符串中的数字个数"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-06" target="_blank" rel="noopener">字符串中的数字个数</a><span class="src">W02-06 · 原题 第5章 字符串 · P02</span></td><td class="point">字符统计</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:6" aria-label="标记完成：循环相克令"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-07" target="_blank" rel="noopener">循环相克令</a><span class="src">W02-07 · 原题 第5章 字符串 · P03</span></td><td class="point">模拟</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:7" aria-label="标记完成：只出现一次的字符"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-08" target="_blank" rel="noopener">只出现一次的字符</a><span class="src">W02-08 · 原题 第5章 字符串 · P07</span></td><td class="point">计数</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:8" aria-label="标记完成：字符串匹配"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-09" target="_blank" rel="noopener">字符串匹配</a><span class="src">W02-09 · 原题 第5章 字符串 · T01</span></td><td class="point">子串</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:9" aria-label="标记完成：字符串乘方"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-10" target="_blank" rel="noopener">字符串乘方</a><span class="src">W02-10 · 原题 第5章 字符串 · T11</span></td><td class="point">切片</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:10" aria-label="标记完成：最大公约数"></td><td class="num">11</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-11" target="_blank" rel="noopener">最大公约数</a><span class="src">W02-11 · 原题 第6章 函数 · P03</span></td><td class="point">gcd</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:11" aria-label="标记完成：递归求阶乘"></td><td class="num">12</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-12" target="_blank" rel="noopener">递归求阶乘</a><span class="src">W02-12 · 原题 第6章 函数 · P07</span></td><td class="point">递归</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:12" aria-label="标记完成：最小公倍数"></td><td class="num">13</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-13" target="_blank" rel="noopener">最小公倍数</a><span class="src">W02-13 · 原题 第6章 函数 · T04</span></td><td class="point">lcm</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:13" aria-label="标记完成：跳台阶"></td><td class="num">14</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-14" target="_blank" rel="noopener">跳台阶</a><span class="src">W02-14 · 原题 第6章 函数 · T10</span></td><td class="point">递归/DP直觉</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:14" aria-label="标记完成：数字排序"></td><td class="num">15</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-15" target="_blank" rel="noopener">数字排序</a><span class="src">W02-15 · 原题 第7章 容器 · P05</span></td><td class="point">排序</td><td class="num">≈15 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w02:15" aria-label="标记完成：出现次数最多的数"></td><td class="num">16</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W02-16" target="_blank" rel="noopener">出现次数最多的数</a><span class="src">W02-16 · 原题 第7章 容器 · T04</span></td><td class="point">字典计数</td><td class="num">≈15 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>16 题 AC ≥ 14。</li>
+<li>蛇形矩阵独立完成。</li>
+<li>字典计数模板 3 分钟默写。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题下标越界？</li>
+<li>哪题该用字典却用了列表？</li>
+<li>函数是真的复用了，还是只包了一层？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week01.html"><span class="lab">← 上一站</span><span class="t">第 1 周</span></a>
+  <a class="next" href="week03.html"><span class="lab">下一站 →</span><span class="t">枚举、递归与排序二分</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

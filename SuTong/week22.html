@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 22 周 · 提高 B：字符串与 Trie · 蓝桥杯速通</title>
+<meta name="description" content="哈希、KMP、Trie、后缀数组、分块——字符串题的完整工具箱。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 22 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 22 · L4 提高冲刺</div>
+  <h1>提高 B：字符串与 Trie</h1>
+  <p class="lede">哈希、KMP、Trie、后缀数组、分块——字符串题的完整工具箱。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>10 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>Contest 382 提高题库（非真题）</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 10 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>Trie 插入 / 查询模板默写；01-Trie 求最大异或。</li>
+<li>KMP 的 next 数组能手工推一遍。</li>
+<li>后缀数组只需会用模板 + 解释 sa / height。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>Trie / 01-Trie</b><span class="pre">前置：K7</span></div>
+<div class="node"><b>KMP / 字符串周期</b><span class="pre">前置：K7</span></div>
+<div class="node"><b>二维哈希</b><span class="pre">前置：K7</span></div>
+<div class="node"><b>分块 / 莫队</b><span class="pre">前置：K3</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S6 提高冲刺</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 10 题逐题精讲已全部上线——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">10 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w22:0" aria-label="标记完成：前缀统计"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-01" target="_blank" rel="noopener">前缀统计</a><span class="src">W22-01 · 原题 Contest 382 · ACW142 · <a class="vlink" href="https://www.bilibili.com/video/BV1Qk17ziErb" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">Trie 计数</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:1" aria-label="标记完成：Trie试炼之最大异或对"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-02" target="_blank" rel="noopener">Trie试炼之最大异或对</a><span class="src">W22-02 · 原题 Contest 382 · ACW143 · <a class="vlink" href="https://www.bilibili.com/video/BV1Xr17zTEgS" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">01-Trie</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:2" aria-label="标记完成：矩阵"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-03" target="_blank" rel="noopener">矩阵</a><span class="src">W22-03 · 原题 Contest 382 · ACW156 · <a class="vlink" href="https://www.bilibili.com/video/BV1Gr17zMErc" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二维哈希</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:3" aria-label="标记完成：项链"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-04" target="_blank" rel="noopener">项链</a><span class="src">W22-04 · 原题 Contest 382 · ACW158 · <a class="vlink" href="https://www.bilibili.com/video/BV1D117zeEn1" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">字符串哈希</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:4" aria-label="标记完成：奶牛矩阵"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-05" target="_blank" rel="noopener">奶牛矩阵</a><span class="src">W22-05 · 原题 Contest 382 · ACW159 · <a class="vlink" href="https://www.bilibili.com/video/BV1Dy17zNERk" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二维哈希+周期</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:5" aria-label="标记完成：匹配统计"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-06" target="_blank" rel="noopener">匹配统计</a><span class="src">W22-06 · 原题 Contest 382 · ACW160 · <a class="vlink" href="https://www.bilibili.com/video/BV1K317zZEdM" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">KMP</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:6" aria-label="标记完成：后缀数组"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-07" target="_blank" rel="noopener">后缀数组</a><span class="src">W22-07 · 原题 Contest 382 · ACW140 · <a class="vlink" href="https://www.bilibili.com/video/BV1t81tzxEb5" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">后缀数组</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:7" aria-label="标记完成：计算重复"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-08" target="_blank" rel="noopener">计算重复</a><span class="src">W22-08 · 原题 Contest 382 · ACW294 · <a class="vlink" href="https://www.bilibili.com/video/BV1Ne1tzXEDJ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">字符串周期</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:8" aria-label="标记完成：作诗"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-09" target="_blank" rel="noopener">作诗</a><span class="src">W22-09 · 原题 Contest 382 · ACW263 · <a class="vlink" href="https://www.bilibili.com/video/BV1KY1tzWECP" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">分块</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w22:9" aria-label="标记完成：小Z的袜子"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W22-10" target="_blank" rel="noopener">小Z的袜子</a><span class="src">W22-10 · 原题 Contest 382 · ACW251 · <a class="vlink" href="https://www.bilibili.com/video/BV1Hc1tzLEjA" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">莫队</td><td class="num">≈55 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>10 题 ≥ 4 AC。</li>
+<li>KMP 模板默写并解释 next。</li>
+<li>能判断一题该用哈希还是 KMP。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哈希为什么能替代 KMP？什么时候不能？</li>
+<li>Trie 的节点数怎么估？</li>
+<li>分块块长怎么定？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week21.html"><span class="lab">← 上一站</span><span class="t">第 21 周</span></a>
+  <a class="next" href="week23.html"><span class="lab">下一站 →</span><span class="t">提高 C：数学与进阶 DP</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

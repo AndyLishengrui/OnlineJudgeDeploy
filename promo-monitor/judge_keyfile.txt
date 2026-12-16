@@ -1,0 +1,1 @@
+/opt/algo-coach/.cloud_api_key

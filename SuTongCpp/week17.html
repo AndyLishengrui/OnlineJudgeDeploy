@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 17 周 · 13 届 A 组真题 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="10 题全做；这一届的构造、状压、树状数组、带权并查集都要吃透。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 17 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 17 · L3 真题</div>
+  <h1>13 届 A 组真题</h1>
+  <p class="lede">10 题全做；这一届的构造、状压、树状数组、带权并查集都要吃透。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>10 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>13 届 A 组 10 题</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 10 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>10 题至少 AC 6 题。</li>
+<li>A07 树状数组与 A10 带权并查集能独立复现。</li>
+<li>每题写出「数据范围放大 10 倍会怎样」。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K45 真题读题与拆解</b><span class="pre">前置：K8</span></div>
+<div class="node"><b>K32 树状数组</b><span class="pre">前置：K17</span></div>
+<div class="node"><b>K31 带权并查集</b><span class="pre">前置：K30</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S4 真题</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 10 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">10 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w17:0" aria-label="标记完成：裁纸刀"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-01" target="_blank" rel="noopener">裁纸刀</a><span class="src">W17-01 · 原题 Contest 490 · LQCPP13A01 · <a class="vlink" href="https://www.bilibili.com/video/BV1PnCzz5EB4" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">构造+计数</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:1" aria-label="标记完成：灭鼠先锋"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-02" target="_blank" rel="noopener">灭鼠先锋</a><span class="src">W17-02 · 原题 Contest 490 · LQCPP13A02 · <a class="vlink" href="https://www.bilibili.com/video/BV1TGCzzSEDa" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状压+博弈 DP</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:2" aria-label="标记完成：求和"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-03" target="_blank" rel="noopener">求和</a><span class="src">W17-03 · 原题 Contest 490 · LQCPP13A03 · <a class="vlink" href="https://www.bilibili.com/video/BV1M3CzznEtd" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">前缀和+交换求和顺序</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:3" aria-label="标记完成：选数异或"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-04" target="_blank" rel="noopener">选数异或</a><span class="src">W17-04 · 原题 Contest 490 · LQCPP13A04 · <a class="vlink" href="https://www.bilibili.com/video/BV1KLCzzmEmn" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">扫描预处理+区间查询</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:4" aria-label="标记完成：爬树的甲壳虫"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-05" target="_blank" rel="noopener">爬树的甲壳虫</a><span class="src">W17-05 · 原题 Contest 490 · LQCPP13A05 · <a class="vlink" href="https://www.bilibili.com/video/BV1T5CzzEEMc" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望递推+模逆元</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:5" aria-label="标记完成：青蛙过河"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-06" target="_blank" rel="noopener">青蛙过河</a><span class="src">W17-06 · 原题 Contest 490 · LQCPP13A06 · <a class="vlink" href="https://www.bilibili.com/video/BV1EhCzzqErk" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">二分答案+前缀和</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:6" aria-label="标记完成：最长不下降子序列"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-07" target="_blank" rel="noopener">最长不下降子序列</a><span class="src">W17-07 · 原题 Contest 490 · LQCPP13A07 · <a class="vlink" href="https://www.bilibili.com/video/BV1F8CzzMEc3" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">线性 DP+树状数组</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:7" aria-label="标记完成：扫描游戏"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-08" target="_blank" rel="noopener">扫描游戏</a><span class="src">W17-08 · 原题 Contest 490 · LQCPP13A08 · <a class="vlink" href="https://www.bilibili.com/video/BV1oeCzzeE2i" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">极角排序+线段树</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:8" aria-label="标记完成：数的拆分"></td><td class="num">9</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-09" target="_blank" rel="noopener">数的拆分</a><span class="src">W17-09 · 原题 Contest 490 · LQCPP13A09 · <a class="vlink" href="https://www.bilibili.com/video/BV1fYCzzNEw5" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">powerful 数+Miller-Rabin</td><td class="num">≈60 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w17:9" aria-label="标记完成：推导部分和"></td><td class="num">10</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W17-10" target="_blank" rel="noopener">推导部分和</a><span class="src">W17-10 · 原题 Contest 490 · LQCPP13A10 · <a class="vlink" href="https://www.bilibili.com/video/BV1wsCzzrEcF" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">带权并查集</td><td class="num">≈60 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>10 题 AC ≥ 6。</li>
+<li>两题数据结构题能讲清思路。</li>
+<li>错题全部进错题本。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题卡在读题？</li>
+<li>哪题数据结构写崩了？</li>
+<li>哪题本可以暴力拿分？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week16.html"><span class="lab">← 上一站</span><span class="t">第 16 周</span></a>
+  <a class="next" href="week18.html"><span class="lab">下一站 →</span><span class="t">14 届 A 组真题</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W17-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

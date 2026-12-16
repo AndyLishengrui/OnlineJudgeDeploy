@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 12 周 · 计数 DP 与期望 DP · 蓝桥杯速通</title>
+<meta name="description" content="DP 的两条线：数方案、算期望。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 Python 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 12 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 12 · L2 专题突破</div>
+  <h1>计数 DP 与期望 DP</h1>
+  <p class="lede">DP 的两条线：数方案、算期望。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>6 题</b></span>
+    <span class="m">预计 <b>7–8 小时</b></span>
+    <span class="m">对应真题 <b>B07 星光共鸣、A08 魔法骰子</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 6 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>状态设计：末尾连续 j、已累计 s、吸收态。</li>
+<li>背包计数：求方案数不重不漏。</li>
+<li>期望线性性：E[L] = Σ P(L ≥ k)。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K11 计数 DP</b><span class="pre">前置：DP 入门</span></div>
+<div class="node"><b>K12 期望 DP</b><span class="pre">前置：K11</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题突破</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 4/6 题配有逐题精讲视频——题单中相应题目点 <b>🎬 精讲</b> 直达；连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9648304" target="_blank" rel="noopener">《蓝桥杯速通题库题解》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">6 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w12:0" aria-label="标记完成：背包问题求方案数"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W12-01" target="_blank" rel="noopener">背包问题求方案数</a><span class="src">W12-01 · 原题 Contest 485 · F1</span></td><td class="point">背包计数</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:1" aria-label="标记完成：数字组合"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W12-02" target="_blank" rel="noopener">数字组合</a><span class="src">W12-02 · 原题 Contest 485 · A4</span></td><td class="point">背包计数</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:2" aria-label="标记完成：杨老师的照相排列"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W12-03" target="_blank" rel="noopener">杨老师的照相排列</a><span class="src">W12-03 · 原题 Contest 382 · ACW271 · <a class="vlink" href="https://www.bilibili.com/video/BV1a51Az8EDY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">计数DP</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:3" aria-label="标记完成：收集卡牌"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W12-04" target="_blank" rel="noopener">收集卡牌</a><span class="src">W12-04 · 原题 Contest 325 · V1(例题) · <a class="vlink" href="https://www.bilibili.com/video/BV1381FzQEd3" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望DP</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:4" aria-label="标记完成：扑克牌"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W12-05" target="_blank" rel="noopener">扑克牌</a><span class="src">W12-05 · 原题 Contest 325 · V4 · <a class="vlink" href="https://www.bilibili.com/video/BV1gv1FzEEFC" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望DP</td><td class="num">≈35 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w12:5" aria-label="标记完成：守卫者的挑战"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/491/problem/W12-06" target="_blank" rel="noopener">守卫者的挑战</a><span class="src">W12-06 · 原题 Contest 382 · ACW232 · <a class="vlink" href="https://www.bilibili.com/video/BV1Q51AzbEd3" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">概率DP</td><td class="num">≈35 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>6 题 AC ≥ 4。</li>
+<li>能写出「状态 + 转移 + 边界」三行。</li>
+<li>能解释为什么用后缀概率。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>状态是否无后效？</li>
+<li>计数是否重复？</li>
+<li>期望是否用了线性性？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week11.html"><span class="lab">← 上一站</span><span class="t">第 11 周</span></a>
+  <a class="next" href="week13.html"><span class="lab">下一站 →</span><span class="t">博弈与 GF(2)</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目全部收进 <a href="https://xmuoj.com/contest/491" target="_blank" rel="noopener">XMUOJ Contest 491《蓝桥杯 Python 速通题库》</a>（203 题，题号 W01-01 起，前缀即周次）；原题来自 Contest 265 / 325 / 482 / 485 / 382 / 88–91 / 489 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

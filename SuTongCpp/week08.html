@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 8 周 · 数论：快速幂、筛法与约数 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="gcd、质因数分解、筛法、欧拉函数、模逆元，A 组每届都考。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 08 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 08 · L2 专题</div>
+  <h1>数论：快速幂、筛法与约数</h1>
+  <p class="lede">gcd、质因数分解、筛法、欧拉函数、模逆元，A 组每届都考。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>8–10 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A01 / A02</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>线性筛、埃氏筛都能写。</li>
+<li>分解质因数 O(√n)，知道什么时候要 Miller-Rabin。</li>
+<li>费马小定理求逆元，模数是质数时才成立。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K23 质数与筛法</b><span class="pre">前置：K19</span></div>
+<div class="node"><b>K24 约数与分解</b><span class="pre">前置：K23</span></div>
+<div class="node"><b>K25 模运算与逆元</b><span class="pre">前置：K19</span></div>
+<div class="node"><b>K26 数论分块</b><span class="pre">前置：K24</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S2 专题</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w08:0" aria-label="标记完成：快速幂"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-01" target="_blank" rel="noopener">快速幂</a><span class="src">W08-01 · 原题 Contest 325 · Q2 · <a class="vlink" href="https://www.bilibili.com/video/BV17NkDzcESR" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">快速幂</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:1" aria-label="标记完成：互质数的个数"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-02" target="_blank" rel="noopener">互质数的个数</a><span class="src">W08-02 · 原题 Contest 325 · Q3 · <a class="vlink" href="https://www.bilibili.com/video/BV1ZAkDz8EQ3" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">欧拉函数/互质</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:2" aria-label="标记完成：分解质因数"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-03" target="_blank" rel="noopener">分解质因数</a><span class="src">W08-03 · 原题 Contest 325 · S2 · <a class="vlink" href="https://www.bilibili.com/video/BV1jTkDzfE5S" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">分解质因数</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:3" aria-label="标记完成：阶乘分解"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-04" target="_blank" rel="noopener">阶乘分解</a><span class="src">W08-04 · 原题 Contest 325 · S5 · <a class="vlink" href="https://www.bilibili.com/video/BV1oKkDzbEWZ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">阶乘分解</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:4" aria-label="标记完成：筛法求欧拉函数"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-05" target="_blank" rel="noopener">筛法求欧拉函数</a><span class="src">W08-05 · 原题 Contest 325 · W3 · <a class="vlink" href="https://www.bilibili.com/video/BV1nfkSzNEWD" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">线性筛/欧拉函数</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:5" aria-label="标记完成：最大公约数"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-06" target="_blank" rel="noopener">最大公约数</a><span class="src">W08-06 · 原题 Contest 325 · R2 · <a class="vlink" href="https://www.bilibili.com/video/BV1HokSziEj7" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">gcd</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:6" aria-label="标记完成：余数之和"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-07" target="_blank" rel="noopener">余数之和</a><span class="src">W08-07 · 原题 Contest 382 · ACW199 · <a class="vlink" href="https://www.bilibili.com/video/BV1fwkDzwEmw" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数论分块</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w08:7" aria-label="标记完成：完全平方数"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W08-08" target="_blank" rel="noopener">完全平方数</a><span class="src">W08-08 · 原题 Contest 325 · S4 · <a class="vlink" href="https://www.bilibili.com/video/BV1nFkDzeEGS" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">完全平方数判定</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 7。</li>
+<li>能默写线性筛。</li>
+<li>能解释逆元存在的条件。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题筛法开小了？</li>
+<li>分解质因数循环条件写对了吗？</li>
+<li>模运算中间结果溢出 long long 了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week07.html"><span class="lab">← 上一站</span><span class="t">第 7 周</span></a>
+  <a class="next" href="week09.html"><span class="lab">下一站 →</span><span class="t">组合计数与容斥</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W08-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

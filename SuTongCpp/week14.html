@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 14 周 · DP 三：树形、概率期望与优化 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="树上 DP、期望 DP、单调队列/斜率优化，冲省一的分水岭。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">4 个月 · 第 14 周 / 16</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 14 · L2 专题</div>
+  <h1>DP 三：树形、概率期望与优化</h1>
+  <p class="lede">树上 DP、期望 DP、单调队列/斜率优化，冲省一的分水岭。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>直接支撑 A07 / A08</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>树形 DP 的「选/不选」与子树合并能写。</li>
+<li>期望 DP 正推还是倒推，先想清楚。</li>
+<li>单调队列/斜率优化能识别出转移形式。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K42 树形 DP</b><span class="pre">前置：K37</span></div>
+<div class="node"><b>K43 概率期望 DP</b><span class="pre">前置：K37</span></div>
+<div class="node"><b>K44 DP 优化</b><span class="pre">前置：K38</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S3 DP</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w14:0" aria-label="标记完成：树形DP·战略布防"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-01" target="_blank" rel="noopener">树形DP·战略布防</a><span class="src">W14-01 · 原题 Contest 485 · M6 · <a class="vlink" href="https://www.bilibili.com/video/BV1rMC6z3EA2" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树形 DP（战略布防）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:1" aria-label="标记完成：最短Hamilton路径"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-02" target="_blank" rel="noopener">最短Hamilton路径</a><span class="src">W14-02 · 原题 Contest 91 · DP12 · <a class="vlink" href="https://www.bilibili.com/video/BV1cKC6zCEfw" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状态压缩（最短 Hamilton 路径）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:2" aria-label="标记完成：收集卡牌"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-03" target="_blank" rel="noopener">收集卡牌</a><span class="src">W14-03 · 原题 Contest 325 · V1(例题) · <a class="vlink" href="https://www.bilibili.com/video/BV163C6zuEKn" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">概率期望 DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:3" aria-label="标记完成：守卫者的挑战"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-04" target="_blank" rel="noopener">守卫者的挑战</a><span class="src">W14-04 · 原题 Contest 382 · ACW232 · <a class="vlink" href="https://www.bilibili.com/video/BV16uC6z6EKf" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">概率期望 DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:4" aria-label="标记完成：单调队列DP·修坪剪草"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-05" target="_blank" rel="noopener">单调队列DP·修坪剪草</a><span class="src">W14-05 · 原题 Contest 485 · O2 · <a class="vlink" href="https://www.bilibili.com/video/BV1CwC6zLEdp" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">单调队列优化 DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:5" aria-label="标记完成：任务安排 1"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-06" target="_blank" rel="noopener">任务安排 1</a><span class="src">W14-06 · 原题 Contest 485 · P1 · <a class="vlink" href="https://www.bilibili.com/video/BV1yFC6z2E83" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">斜率/费用提前计算 DP</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:6" aria-label="标记完成：换教室"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-07" target="_blank" rel="noopener">换教室</a><span class="src">W14-07 · 原题 Contest 382 · ACW233 · <a class="vlink" href="https://www.bilibili.com/video/BV1kNC6zVEsC" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">期望 DP（换教室）</td><td class="num">≈50 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w14:7" aria-label="标记完成：移动服务"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W14-08" target="_blank" rel="noopener">移动服务</a><span class="src">W14-08 · 原题 Contest 382 · ACW274 · <a class="vlink" href="https://www.bilibili.com/video/BV1CAC6zyEGQ" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">状压 DP（移动服务）</td><td class="num">≈50 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 5。</li>
+<li>能默写树形 DP 的 DFS 框架。</li>
+<li>能说出期望 DP 为什么常常倒推。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题树形 DP 的合并顺序错？</li>
+<li>期望题的模逆元算对了吗？</li>
+<li>优化前的朴素转移写对了吗？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week13.html"><span class="lab">← 上一站</span><span class="t">第 13 周</span></a>
+  <a class="next" href="week15.html"><span class="lab">下一站 →</span><span class="t">17 届 A 组真题：保底 + 省一</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W14-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 4 个月主路线（第 1–16 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>

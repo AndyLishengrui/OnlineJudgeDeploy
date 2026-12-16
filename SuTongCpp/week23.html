@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 23 周 · 提高补强 · 蓝桥杯 C++ 速通</title>
+<meta name="description" content="矩阵快速幂、数位 DP、斜率优化、树形背包，把 4 个月里没吃透的补上。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/sut.css?v=20261211a">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>蓝桥杯 C++ 速通</b><span>执行包</span></a>
+  <div class="right">6 个月加练 · 第 23 周 / 24</div>
+</header>
+<section class="week-hero">
+  <div class="wk">WEEK 23 · L4 提高</div>
+  <h1>提高补强</h1>
+  <p class="lede">矩阵快速幂、数位 DP、斜率优化、树形背包，把 4 个月里没吃透的补上。</p>
+  <div class="meta-row">
+    <span class="m">题量 <b>8 题</b></span>
+    <span class="m">预计 <b>9–11 小时</b></span>
+    <span class="m">对应真题 <b>综合</b></span>
+  </div>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt">0 / 8 题</span><button type="button" class="reset" data-reset="week">重置本周</button></div>
+</section>
+
+<section class="block">
+  <h2>本周目标</h2>
+  <ul class="goals"><li>矩阵快速幂能推转移矩阵。</li>
+<li>斜率优化的推式子能独立完成。</li>
+<li>树形背包的复杂度分析能说清。</li></ul>
+</section>
+
+<section class="block">
+  <h2>知识节点</h2>
+  <div class="nodes"><div class="node key"><b>K58 矩阵快速幂</b><span class="pre">前置：K25</span></div>
+<div class="node"><b>K41 数位 DP</b><span class="pre">前置：K37</span></div>
+<div class="node"><b>K44 DP 优化</b><span class="pre">前置：K38</span></div></div>
+  <div class="panel video" style="margin-top:14px"><h3>配套视频 · S6 提高</h3><p style="font-size:13.5px;color:var(--ink-2)">本周 8 题逐题精讲已全部上线——题单中每题点 <b>🎬 精讲</b> 直达；整周连播见 B 站合集 <a href="https://space.bilibili.com/475155110/lists/9684702" target="_blank" rel="noopener">《蓝桥杯C++速通·题解精讲》</a>。</p></div>
+</section>
+
+<section class="block">
+  <h2>本周题单 <span class="count">8 题</span></h2>
+  <p class="intro">按顺序做；勾选状态自动保存在本机浏览器。做不完不要跳，卡住的题记进错题本。</p>
+  <div class="table-wrap"><table class="week-table">
+<thead><tr><th class="chk" scope="col">✓</th><th class="num" scope="col">#</th><th scope="col">题目</th><th scope="col">训练点</th><th class="num" scope="col">建议用时</th></tr></thead><tbody>
+<tr><td class="chk"><input type="checkbox" data-key="w23:0" aria-label="标记完成：垒骰子"></td><td class="num">1</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-01" target="_blank" rel="noopener">垒骰子</a><span class="src">W23-01 · 原题 Contest 325 · T2 · <a class="vlink" href="https://www.bilibili.com/video/BV1jaCxzbEiP" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">矩阵快速幂</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:1" aria-label="标记完成：石头游戏"></td><td class="num">2</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-02" target="_blank" rel="noopener">石头游戏</a><span class="src">W23-02 · 原题 Contest 382 · ACW206 · <a class="vlink" href="https://www.bilibili.com/video/BV15vCxz4EBh" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">矩阵快速幂</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:2" aria-label="标记完成：计算器"></td><td class="num">3</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-03" target="_blank" rel="noopener">计算器</a><span class="src">W23-03 · 原题 Contest 382 · ACW224 · <a class="vlink" href="https://www.bilibili.com/video/BV1LYCxzZEkz" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">快速幂+逆元+BSGS</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:3" aria-label="标记完成：圆形数字"></td><td class="num">4</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-04" target="_blank" rel="noopener">圆形数字</a><span class="src">W23-04 · 原题 Contest 382 · ACW339 · <a class="vlink" href="https://www.bilibili.com/video/BV1MUCxzmEuY" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">数位 DP</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:4" aria-label="标记完成：划分大理石"></td><td class="num">5</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-05" target="_blank" rel="noopener">划分大理石</a><span class="src">W23-05 · 原题 Contest 382 · ACW318 · <a class="vlink" href="https://www.bilibili.com/video/BV1N9Cxz5Eym" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">多重背包+可行性</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:5" aria-label="标记完成：特别行动队"></td><td class="num">6</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-06" target="_blank" rel="noopener">特别行动队</a><span class="src">W23-06 · 原题 Contest 382 · ACW335 · <a class="vlink" href="https://www.bilibili.com/video/BV1gyCxznEPh" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">斜率优化 DP</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:6" aria-label="标记完成：选课"></td><td class="num">7</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-07" target="_blank" rel="noopener">选课</a><span class="src">W23-07 · 原题 Contest 382 · ACW286 · <a class="vlink" href="https://www.bilibili.com/video/BV1UmCxzEEk5" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">树形背包</td><td class="num">≈55 分钟</td></tr>
+<tr><td class="chk"><input type="checkbox" data-key="w23:7" aria-label="标记完成：任务安排 3"></td><td class="num">8</td><td class="title"><a href="https://xmuoj.com/contest/492/problem/W23-08" target="_blank" rel="noopener">任务安排 3</a><span class="src">W23-08 · 原题 Contest 485 · P3 · <a class="vlink" href="https://www.bilibili.com/video/BV1u1CxzSExn" target="_blank" rel="noopener">🎬 精讲</a></span></td><td class="point">斜率优化 DP</td><td class="num">≈55 分钟</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="block">
+  <h2>验收与复盘</h2>
+  <div class="grid2">
+    <div class="panel accept"><h3>本周验收</h3><ul><li>8 题 AC ≥ 3。</li>
+<li>矩阵快速幂模板能默写。</li>
+<li>斜率优化能推出式子。</li></ul></div>
+    <div class="panel review"><h3>复盘三问</h3><ul><li>哪题推式子卡住？</li>
+<li>哪题模板不熟？</li>
+<li>哪题可以放弃？</li></ul></div>
+  </div>
+</section>
+
+<nav class="pager">
+  <a href="week22.html"><span class="lab">← 上一站</span><span class="t">第 22 周</span></a>
+  <a class="next" href="week24.html"><span class="lab">下一站 →</span><span class="t">全真模拟与总复盘</span></a>
+</nav>
+
+<footer class="foot">
+  <p>题目收进 <a href="https://xmuoj.com/contest/492" target="_blank" rel="noopener">XMUOJ Contest 492《蓝桥杯 C++ 速通题库》</a>（题号 W23-01 起，前缀即周次）；原题来自 Contest 490 / 325 / 482 / 265 / 485 / 382 / 88–91 与语法题库 391–397。</p>
+  <p>路线版本 2026-11-04 · 6 个月加练（第 17–24 周）</p>
+</footer>
+</div>
+<script src="assets/sut.js?v=20261216a"></script>
+</body>
+</html>
