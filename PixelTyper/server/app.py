@@ -23,6 +23,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # ─────────── 配置 ───────────
 OJ_PROFILE_URL = os.environ.get("PT_OJ_PROFILE_URL", "http://oj-backend:8000/api/profile")
+# 2026-12-16 考试期间门禁：查 /api/website 的 exam_mode（active/locked 按当前会话算）
+OJ_WEBSITE_URL = os.environ.get("PT_OJ_WEBSITE_URL", "http://oj-backend:8000/api/website")
+EXAM_GATE_CACHE_TTL = 5     # 秒，session→exam_mode 短缓存（考试开始/结束最多延迟 ~5s）
 DB_PATH = os.environ.get("PT_DB_PATH", "/data/pixeltyper.db")
 LISTEN_PORT = int(os.environ.get("PT_PORT", "9100"))
 AUTH_CACHE_TTL = 60          # 秒，session→user 缓存
@@ -145,6 +148,65 @@ def current_user(headers):
                 "last_seen=excluded.last_seen",
                 (user["id"], user["username"], user["name"], now, now))
     return user
+
+
+# ─────────── 考试期间 PixelTyper 门禁（2026-12-16） ───────────
+_gate_cache = {}          # session_hash|'anon' -> (ts, exam_mode dict|None)
+_gate_lock = threading.Lock()
+
+
+def _session_of(headers):
+    cookie = headers.get("Cookie", "")
+    for part in cookie.split(";"):
+        part = part.strip()
+        if part.startswith("sessionid="):
+            return part[len("sessionid="):]
+    return None
+
+
+def _exam_mode_for(session_value):
+    key = hashlib.sha256(session_value.encode()).hexdigest() if session_value else "anon"
+    now = time.time()
+    with _gate_lock:
+        hit = _gate_cache.get(key)
+        if hit and now - hit[0] < EXAM_GATE_CACHE_TTL:
+            return hit[1]
+    mode = None
+    try:
+        headers = {"Accept": "application/json"}
+        if session_value:
+            headers["Cookie"] = "sessionid=" + session_value
+        req = urllib.request.Request(OJ_WEBSITE_URL, headers=headers)
+        with urllib.request.urlopen(req, timeout=AUTH_TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        mode = (payload.get("data") or {}).get("exam_mode")
+    except Exception:
+        mode = None
+    with _gate_lock:
+        if len(_gate_cache) > 1024:
+            _gate_cache.clear()
+        _gate_cache[key] = (now, mode)
+    return mode
+
+
+def exam_gate_allows(headers):
+    """考试期间 PixelTyper 门禁（nginx auth_request 用）：
+
+    - 没有考试在进行 → 放行；
+    - 有考试在进行：匿名 / 无效会话 → 拒绝（防止退出登录看参考代码）；
+      已登录但被考试锁锁定（exam_mode.locked=true）→ 拒绝；
+      管理员 / 名单外学生 → 放行。
+    查询 OJ 失败时放行（避免误伤正常访问）。
+    """
+    session_value = _session_of(headers)
+    mode = _exam_mode_for(session_value)
+    if not isinstance(mode, dict) or not mode.get("active"):
+        return True
+    if not session_value:
+        return False
+    if mode.get("locked"):
+        return False
+    return bool(_oj_profile(session_value))
 
 
 def _xp_of(stars, chars):
@@ -320,6 +382,8 @@ class Handler(BaseHTTPRequestHandler):
             q = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
             if path == "/ping":
                 return self._send(200, {"ok": True, "ts": time.time()})
+            if path == "/exam_gate":
+                return self._h_exam_gate()
             if path == "/me":
                 return self._h_me()
             if path == "/my-scores":
@@ -394,6 +458,14 @@ class Handler(BaseHTTPRequestHandler):
             self._err(500, "server error")
 
     # ── 端点实现 ──
+    def _h_exam_gate(self):
+        if exam_gate_allows(self.headers):
+            self.send_response(204)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self._err(403, "考试进行中，PixelTyper 暂不可用")
+
     def _h_me(self):
         user = current_user(self.headers)
         if not user:
