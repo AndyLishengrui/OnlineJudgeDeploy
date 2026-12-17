@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iSnow · 雪花是天空寄来的信</title>
+<style>
+  :root{
+    --bg:#0a0d13; --panel:#10151d; --line:rgba(140,185,220,.16);
+    --ink:#cfd9e4; --dim:#6f7f90; --rho:#6fc4ee; --beta:#f0b04e;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;
+    font:13px/1.5 "Songti SC","STSong","Noto Serif SC",serif;overflow:hidden}
+  header{padding:14px 20px 8px;border-bottom:1px solid var(--line);flex:none;
+    display:flex;align-items:baseline;gap:14px}
+  header h1{font-size:20px;font-weight:600;margin:0;letter-spacing:2px}
+  header .tag{font-size:12px;color:var(--beta);border:1px solid rgba(240,176,78,.4);
+    padding:1px 8px;border-radius:3px}
+  header .ref{margin-left:auto;color:var(--dim);font-size:11px}
+  main{display:flex;gap:16px;padding:14px 20px;flex:1;min-height:0}
+  aside{width:340px;flex:0 0 340px;display:flex;flex-direction:column;gap:12px;
+    overflow-y:auto;min-height:0;padding-right:4px}
+  @media (max-width:820px){
+    main{flex-direction:column;overflow-y:auto}
+    aside{width:100%;flex:none;overflow:visible}
+    #stage{min-height:60vh}
+  }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .card h2{margin:0 0 2px;font-size:17px}
+  .card .sub{color:var(--dim);font-size:12px;margin-bottom:8px}
+  #chart{width:100%;height:150px;display:block;background:#0b0f16;border-radius:4px}
+  .legend{display:flex;gap:16px;margin-top:6px;font-size:12px}
+  .legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  .stats{display:flex;gap:18px;margin-top:8px;font-size:12px;color:var(--dim)}
+  .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:3px;
+    padding:1px 8px;font-size:11px;color:var(--dim);margin-top:8px}
+  #stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+    min-width:0;min-height:0}
+  #view{width:100%;height:100%;object-fit:contain;image-rendering:auto;
+    touch-action:none;-webkit-tap-highlight-color:transparent}
+  #cap{position:absolute;right:10px;bottom:8px;color:var(--dim);font-size:11px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button{background:#16202c;border:1px solid var(--line);color:var(--ink);
+    border-radius:5px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--rho);color:#fff}
+  button.on{border-color:var(--beta);color:var(--beta)}
+  details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--panel)}
+  summary{cursor:pointer;color:var(--dim);font-size:12px}
+  .pgrid{display:grid;grid-template-columns:64px 1fr 46px;gap:4px 8px;align-items:center;
+    font-size:11px;color:var(--dim);margin-top:8px}
+  .pgrid input{width:100%;accent-color:var(--rho)}
+  .pgrid .v{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  #mini{display:block;margin-top:8px}
+  /* gallery modal */
+  #modal{position:fixed;inset:0;background:rgba(4,6,10,.82);display:none;
+    z-index:9;overflow:auto;padding:30px}
+  #modal.open{display:block}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .gc{border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    padding:10px;cursor:pointer}
+  .gc:hover{border-color:var(--rho)}
+  .gc .t{font-size:13px;margin-bottom:2px}
+  .gc .r{font-size:11px;color:var(--dim)}
+  .gc canvas{width:100%;height:44px;display:block;margin-top:6px;background:#0b0f16;border-radius:3px}
+  .galhead{display:flex;align-items:center;margin-bottom:14px}
+  .galhead h3{margin:0;letter-spacing:2px}
+  .galhead button{margin-left:auto}
+  #writebox input{background:#0b0f16;border:1px solid var(--line);border-radius:4px;
+    color:var(--ink);padding:5px 8px;width:170px;font:inherit}
+  .foot{color:var(--dim);font-size:11px;padding:6px 20px 10px;flex:none}
+  kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>雪花是天空寄来的信</h1>
+  <span class="tag">我用代码写下 92 封回信</span>
+  <span class="ref">介观六角格点 · Gravner–Griffeath (Physica D 237, 2008)</span>
+</header>
+
+<main>
+  <aside>
+    <div class="card">
+      <h2 id="sTitle">—</h2>
+      <div class="sub" id="sSub">—</div>
+      <canvas id="chart" width="640" height="300"></canvas>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--rho)"></span>水汽供给 ρ(t) = <b id="vRho">—</b></span>
+        <span><span class="dot" style="background:var(--beta)"></span>附着门槛 β(t) = <b id="vBeta">—</b></span>
+      </div>
+      <div class="stats">
+        <span>演化步数 <b id="vStep">0</b></span>
+        <span>结冰格数 <b id="vIce">1</b></span>
+        <span>生长进度 <b id="vProg">0%</b></span>
+      </div>
+      <div id="tags"></div>
+      <canvas id="mini" width="200" height="200" style="display:none"></canvas>
+    </div>
+
+    <div class="card controls">
+      <button id="bPlay">▶ 生长</button>
+      <button id="bReset">重置</button>
+      <button id="bPrev">← 上一封</button>
+      <button id="bNext">下一封 →</button>
+      <button id="bSpeed">速度 ×4</button>
+      <button id="bGal">✉ 92 封画廊</button>
+      <button id="bPng">导出 PNG</button>
+      <button id="bMus" class="on">♪ 背景乐</button>
+      <span id="writebox">
+        <input id="txtWord" placeholder="写一封信…" maxlength="24">
+        <button id="bWrite">编码成雪花</button>
+      </span>
+      <span style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dim);width:100%">
+        恒定来信：ρ <input id="knRho" type="range" min="0.35" max="0.80" step="0.01" value="0.52" style="width:70px;accent-color:var(--rho)">
+        β <input id="knBeta" type="range" min="1.10" max="2.00" step="0.01" value="1.56" style="width:70px;accent-color:var(--beta)">
+        <button id="bConst">生长</button>
+      </span>
+      <span style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dim);width:100%">
+        曝光 <input id="knExp" type="range" min="0.4" max="2.2" step="0.05" value="1" style="width:80px;accent-color:var(--rho)">
+        放大 <input id="knZoom" type="range" min="0.6" max="4" step="0.1" value="1" style="width:80px;accent-color:var(--rho)">
+      </span>
+    </div>
+
+    <details>
+      <summary>高级旋钮（微环境参数 α θ κ μ γ σ）</summary>
+      <div class="pgrid" id="pgrid"></div>
+    </details>
+  </aside>
+
+  <section id="stage">
+    <canvas id="view"></canvas>
+    <span id="cap">2D 实算 · −15 °C 星花平面 · 点击画面暂停</span>
+  </section>
+</main>
+
+<div id="modal"><div class="galhead"><h3>标本实算巡礼 · 92 封回信</h3><button id="bClose">关闭</button></div><div class="gal" id="gal"></div></div>
+
+<div class="foot">
+  规则每拍：① 水汽向六邻匀开 ② 边界吸进水膜(1−κ)/冰(κ) ③ 数邻居判结冰（1–2 邻需 b≥β，3 邻看 α/θ，≥4 邻自动填平）④ 微量升华回空气 μ·b+γ·c。
+  把 ρ(t)、β(t) 沿生长进度写成曲线，就是一封"回信"。<kbd>空格</kbd> 暂停 · <kbd>←</kbd><kbd>→</kbd> 翻信
+</div>
+
+<script>
+"use strict";
+/* ================= 模拟核心：Gravner–Griffeath 六角格点元胞自动机 ============
+   每格状态: a∈{0,1} 是否结冰 | b 边界(准液态)质量 | c 冰晶质量 | d 水汽(扩散)质量
+   初始化: 中心 a=c=1，其余 d=ρ。
+   每步依序: 1 扩散 2 冻结 3 附着 4 消融 5 扰动/水汽补给(ρ(t))
+========================================================================== */
+const P = {alpha:0.03, theta:0.01, kappa:0.03, mu:0.015, gamma:0.01,
+           sigma:0.00006, resup:0.00015};
+
+let N = 448;                    // 格点边长（不含 padding）
+let S, stride, IA, IB, IC, ID, D2, NB, AGE, MARK;
+
+function allocSim(){
+  stride = N + 2;
+  const M = stride * stride;
+  IA = new Uint8Array(M);  IB = new Float32Array(M);
+  IC = new Float32Array(M);ID = new Float32Array(M);
+  D2 = new Float32Array(M);NB = new Uint8Array(M);
+  AGE= new Float32Array(M);MARK= new Uint8Array(M);
+  S = {step:0, ice:1, maxR:0, done:false};
+  allocRender();
+}
+
+function resetSim(rho0){
+  IA.fill(0); IB.fill(0); IC.fill(0); ID.fill(rho0);
+  D2.fill(0); NB.fill(0); AGE.fill(0); MARK.fill(0);
+  const c0 = ((N>>1)+1) * stride + ((N>>1)+1);
+  IA[c0] = 1; IC[c0] = 1; AGE[c0] = 0;
+  // 中心 6 邻 NB=1
+  const r = (N>>1)+1, c = (N>>1)+1, i = r*stride+c;
+  for (const j of nbr6(i, r&1)) NB[j]++;
+  S.step = 0; S.ice = 1; S.maxR = 0; S.done = false;
+}
+
+function nbr6(i, odd){
+  return odd
+    ? [i-stride, i-stride+1, i-1, i+1, i+stride, i+stride+1]
+    : [i-stride-1, i-stride, i-1, i+1, i+stride-1, i+stride];
+}
+
+/* 一轮演化；rho/beta 为当前时刻参数 */
+function epoch(rho, beta){
+  const st = stride;
+  const {alpha, theta, kappa, mu, gamma, sigma, resup} = P;
+
+  /* 1) 扩散: 未冻格 d ← (Σ闭邻域 d + n_frozen·d)/7 —— 冰格项以自身 d 顶替(汇) */
+  for (let r = 1; r <= N; r++){
+    const base = r*st, odd = r&1;
+    for (let c = 1; c <= N; c++){
+      const i = base + c;
+      if (IA[i]) { D2[i] = 0; continue; }
+      const d = ID;
+      let s;
+      if (odd) s = d[i] + d[i-1] + d[i+1] + d[i-st] + d[i-st+1] + d[i+st] + d[i+st+1];
+      else     s = d[i] + d[i-1] + d[i+1] + d[i-st-1] + d[i-st] + d[i+st-1] + d[i+st];
+      D2[i] = (s + NB[i]*d[i]) / 7;
+    }
+  }
+  ID.set(D2);
+
+  /* 2) 冻结: 边界格 d → κ·c + (1−κ)·b */
+  for (let r = 1; r <= N; r++){
+    const base = r*st;
+    for (let c = 1; c <= N; c++){
+      const i = base + c;
+      if (IA[i] || NB[i] === 0) continue;
+      const dv = ID[i];
+      IB[i] += (1 - kappa) * dv;
+      IC[i] += kappa * dv;
+      ID[i] = 0;
+    }
+  }
+
+  /* 3a) 附着判定（同步更新：先标记） */
+  let anyMark = false;
+  for (let r = 1; r <= N; r++){
+    const base = r*st, odd = r&1;
+    for (let c = 1; c <= N; c++){
+      const i = base + c;
+      if (IA[i] || NB[i] === 0) continue;
+      const k = NB[i], bv = IB[i];
+      let at = false;
+      if (k <= 2)      at = bv >= beta;
+      else if (k === 3){
+        if (bv >= 1) at = true;
+        else if (bv >= alpha){
+          const d = ID;
+          const vs = odd
+            ? d[i] + d[i-1] + d[i+1] + d[i-st] + d[i-st+1] + d[i+st] + d[i+st+1]
+            : d[i] + d[i-1] + d[i+1] + d[i-st-1] + d[i-st] + d[i+st-1] + d[i+st];
+          at = vs < theta;
+        }
+      }
+      else             at = true;                 // ≥4 邻：自动填平
+      if (at){ MARK[i] = 1; anyMark = true; }
+    }
+  }
+
+  /* 3b) 附着生效：a=1, c+=b, b=0；邻格 NB++ */
+  if (anyMark){
+    for (let r = 1; r <= N; r++){
+      const base = r*st, odd = r&1, ccol = r;
+      for (let c = 1; c <= N; c++){
+        const i = base + c;
+        if (!MARK[i]) continue;
+        MARK[i] = 0;
+        IA[i] = 1; IC[i] += IB[i]; IB[i] = 0; AGE[i] = S.step;
+        S.ice++;
+        for (const j of nbr6(i, odd)) NB[j]++;
+        const rr = Math.max(Math.abs(r - (N>>1)), Math.abs(c - (N>>1)));
+        if (rr > S.maxR) S.maxR = rr;
+        if (r < 5 || r > N-6 || c < 5 || c > N-6) S.done = true;
+      }
+    }
+  }
+
+  /* 4) 消融: 边界格 μ·b + γ·c 回到水汽 */
+  for (let r = 1; r <= N; r++){
+    const base = r*st;
+    for (let c = 1; c <= N; c++){
+      const i = base + c;
+      if (IA[i] || NB[i] === 0) continue;
+      ID[i] += mu*IB[i] + gamma*IC[i];
+      IB[i] *= (1 - mu); IC[i] *= (1 - gamma);
+    }
+  }
+
+  /* 5) 扰动 + 水汽向 ρ(t) 松弛（天空的"供给"） + padding 钉在 ρ */
+  for (let r = 1; r <= N; r++){
+    const base = r*st;
+    for (let c = 1; c <= N; c++){
+      const i = base + c;
+      if (IA[i]) continue;
+      let dv = ID[i] + resup*(rho - ID[i]);
+      if (sigma) dv += sigma * (Math.random()*2 - 1);
+      ID[i] = dv < 0 ? 0 : dv;
+    }
+  }
+  for (let c = 0; c < st; c++){ ID[c] = rho; ID[(st-1)*st + c] = rho; }
+  for (let r = 0; r < st; r++){ ID[r*st] = rho; ID[r*st + st-1] = rho; }
+
+  S.step++;
+}
+
+/* ===================== "来信"曲线：ρ(t) β(t) 的分段定义 ==================== */
+const C  = v        => ({c:v});
+const R  = (a,b)    => ({r:[a,b]});
+const SN = (b,a,k,p=0)=> ({sin:[b,a,k,p]});
+const SQ = (lo,hi,k,duty=0.5)=>({sq:[lo,hi,k,duty]});
+const BITS = (s,hi,lo)=>({bits:{s,hi,lo}});
+
+function strBits(s){
+  const bits = [];
+  for (const ch of s){
+    const v = ch.codePointAt(0);
+    const nb = v > 0xFF ? 16 : 8;
+    for (let k = nb-1; k >= 0; k--) bits.push((v>>k)&1);
+  }
+  return bits;
+}
+function evalSpec(spec, u){
+  if (spec.c !== undefined) return spec.c;
+  if (spec.r){ const [a,b]=spec.r; return a + (b-a)*u; }
+  if (spec.sin){ const [b,a,k,p]=spec.sin; return b + a*Math.sin(2*Math.PI*(k*u+p)); }
+  if (spec.sq){ const [lo,hi,k,duty]=spec.sq; return ((k*u)%1) < duty ? hi : lo; }
+  if (spec.bits){ const bs=strBits(spec.bits.s);
+    return bs[Math.min(bs.length-1, Math.floor(u*bs.length))] ? spec.bits.hi : spec.bits.lo; }
+  return 0;
+}
+function sampleCurve(segs, M){
+  const out = new Float32Array(M);
+  for (let i = 0; i < M; i++){
+    const t = i/(M-1);
+    let v = null;
+    for (const [t0,t1,sp] of segs)
+      if (t >= t0 && (t <= t1 || t1 >= 1)){ v = evalSpec(sp,(t-t0)/Math.max(t1-t0,1e-9)); break; }
+    if (v === null){
+      const last = segs[segs.length-1]; v = evalSpec(last[2], 1);
+    }
+    out[i] = v;
+  }
+  // 轻微平滑（云团过渡不是台阶）
+  for (let p = 0; p < 2; p++){
+    let prev = out[0];
+    for (let i = 1; i < M-1; i++){
+      const cur = out[i];
+      out[i] = (prev + cur + out[i+1]) / 3;
+      prev = cur;
+    }
+  }
+  return out;
+}
+
+/* ============================ 92 封回信标本 ============================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;
+  let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296}}
+
+const ADJ = ["稳态","干向湿","湿向干","双环","多环","正弦波","波浪","深波","细珠","高频",
+  "方波","脉冲","渐变","交错","回响","阶梯","夜航","初晴","长云","穿雾","逆风","碎浪",
+  "涟漪","回环","波谷","波峰","层云","乱流","静稳","轻雾","晚波","晨霜","远雷","碎冰",
+  "过境","暖锋","冷涡","悬滴","晴澜","弥散"];
+const NOUN = ["六角板","星板","星花","蕨叶","花瓣","枝晶","羽叶","针簇","环霜","冰簪",
+  "霜羽","蕾丝盘","玫瑰窗","王冠","扇板","波星","珠蕨","郁金香","海星","菱花","冰盏",
+  "雪绒","霜铃","藤花","冰柳","绡扇","琉璃","银蕨","霜杉","雪松","冰裙","雪簪","霜环",
+  "冰绸","雪珊瑚","霜蝶","冰羽衣","雪塔","霜冠","冰冕","雪环","霜镜"];
+
+function buildSpecimens(){
+  const out = []; let id = 0;
+  const add = (name,sub,dur,rho,beta)=>out.push({id:++id,name,sub,dur,rho,beta});
+
+  /* —— 视频同款招牌标本 —— */
+  add('宝石刻面六角板','偏干慢速雕刻 · 内部阶梯棱纹',45000,
+      [[0,1,C(0.35)]],[[0,1,C(2.04)]]);
+  add('镂空扇形星板','中水汽 · 中高门槛 · 扇瓣与棱纹初现',26000,
+      [[0,1,C(0.52)]],[[0,1,C(1.56)]]);
+  add('玫瑰花窗星盘','中湿高凹槽门槛 · 宽瓣几何对称',28000,
+      [[0,1,SQ(0.50,0.60,3)]],[[0,1,SQ(1.60,1.45,3)]]);
+  add('高湿蕨叶华','高水汽 · 低门槛 · 蕨叶疯长',20000,
+      [[0,1,C(0.66)]],[[0,1,C(1.45)]]);
+  add('年轮多环星花','高频波浪穿云 · 周期性水汽起伏',24000,
+      [[0,1,SN(0.55,0.12,3)]],[[0,1,SN(1.55,0.15,3,0.5)]]);
+  add('王冠复合星花','四段温湿交响 · 核/枝/环/冠',32000,
+      [[0,1,SQ(0.50,0.72,2)]],[[0,1,SQ(1.66,1.32,2)]]);
+  add('干向湿渐开','干冷起步 · 渐入高湿',30000,
+      [[0,1,R(0.42,0.70)]],[[0,1,R(1.78,1.30)]]);
+  add('湿向干收甲','湿盛开枝 · 干冷收棱',30000,
+      [[0,1,R(0.72,0.42)]],[[0,1,R(1.28,1.80)]]);
+
+  /* —— 词编码信（呼应「用 bilibili 编码雪花」）—— */
+  for (const w of ['bilibili','snow','winter']){
+    add(`编码信「${w}」`, '词编码 · β 脉冲串记录字节', 26000,
+        [[0,1,C(0.55)]],[[0,1,BITS(w,1.72,1.30)]]);
+  }
+
+  /* —— 程序化生成的其余信件 —— */
+  const rng = mulberry32(0x92);
+  const pick = arr => arr[Math.floor(rng()*arr.length)];
+  while (id < 92){
+    const fam = id % 6;
+    const nm  = pick(ADJ) + pick(NOUN);
+    const r0 = 0.40 + rng()*0.15, r1 = 0.55 + rng()*0.22;   // ρ 低/高区
+    const b0 = 1.20 + rng()*0.20, b1 = 1.55 + rng()*0.38;   // β 低/高区
+    const dur = 18000 + Math.floor(rng()*26000);
+    let rho, beta, sub;
+    switch (fam){
+      case 0: // 稳态
+        rho=[[0,1,C(0.42+rng()*0.3)]]; beta=[[0,1,C(1.25+rng()*0.6)]];
+        sub='稳态来信 · 恒湿恒阈'; break;
+      case 1: // 方波双态
+        { const k=2+Math.floor(rng()*4);
+          rho=[[0,1,SQ(r0,r1,k)]]; beta=[[0,1,SQ(b1,b0,k)]];
+          sub=`方波 ${k} 段 · 干湿交替`; } break;
+      case 2: // 渐变交叉
+        { const f=rng()<0.5;
+          rho=[[0,1,R(r0,r1)]]; beta=[[0,1,R(f?b1:b0,f?b0:b1)]];
+          sub='轨迹分叉 · 渐变交错'; } break;
+      case 3: // 正弦波
+        { const k=2+Math.floor(rng()*6), ph=rng();
+          rho=[[0,1,SN((r0+r1)/2,(r1-r0)/2,k)]];
+          beta=[[0,1,SN((b0+b1)/2,(b1-b0)/2,k,rng()<0.5?0.5:ph)]];
+          sub=`正弦周期 ${k} · 波纹刻环`; } break;
+      case 4: // 阶梯台地
+        { const k=2+Math.floor(rng()*4), segsR=[],segsB=[];
+          for(let s=0;s<k;s++){
+            segsR.push([s/k,(s+1)/k,C(r0+(r1-r0)*(s%2?1:0)*(0.5+rng()*0.5))]);
+            segsB.push([s/k,(s+1)/k,C(b0+(b1-b0)*rng())]);
+          }
+          rho=segsR; beta=segsB; sub=`阶梯 ${k} 幕 · 温湿变奏`; } break;
+      default: // 三段式：干-湿-干 对称信
+        { const t1=0.3+rng()*0.2, t2=0.6+rng()*0.2;
+          rho=[[0,t1,C(r0)],[t1,t2,R(r0,r1)],[t2,1,C(r1*0.85+0.05)]];
+          beta=[[0,t1,C(b1)],[t1,t2,R(b1,b0)],[t2,1,C(b0+(b1-b0)*0.4)]];
+          sub='三段天气 · 核/翼/缘'; } break;
+    }
+    add(nm, sub, dur, rho, beta);
+  }
+  return out;
+}
+const SPECIMENS = buildSpecimens();
+
+/* ================================ 渲染 ================================= */
+const view = document.getElementById('view');
+const vctx = view.getContext('2d');
+const off  = document.createElement('canvas');
+const octx = off.getContext('2d');
+let IMG;
+let EXP = 1, ZOOM = 1;          // 整体调光 / 画面放大
+let PANX = 0, PANY = 0;         // 拖拽平移（画布像素）
+
+function setupCanvases(){
+  off.width = 2*N + 1; off.height = N;          // 每格 2px 宽，奇行右移 1px → 六角错位
+  IMG = octx.createImageData(off.width, off.height);
+  view.width = view.height = 1200;              // 正方形画布，雪花转 30° 尖角朝上
+  vctx.imageSmoothingEnabled = true;
+}
+
+/* 渲染用平滑场：SM=冰体实心度(含边界), HT=高度场(质量+冰), RA=平滑结冰时刻 */
+let SM, HT, HR, RA;
+function allocRender(){
+  SM = new Float32Array(stride*stride);
+  HT = new Float32Array(stride*stride);
+  HR = new Float32Array(stride*stride);
+  RA = new Float32Array(stride*stride);
+}
+function blurHex(src, dst, passes){
+  dst.set(src);
+  const st = stride;
+  for (let p = 0; p < passes; p++){
+    for (let r = 1; r <= N; r++){
+      const base = r*st, odd = r&1;
+      for (let c = 1; c <= N; c++){
+        const i = base + c;
+        HR[i] = odd
+          ? (dst[i]+dst[i-1]+dst[i+1]+dst[i-st]+dst[i-st+1]+dst[i+st]+dst[i+st+1])/7
+          : (dst[i]+dst[i-1]+dst[i+1]+dst[i-st-1]+dst[i-st]+dst[i+st-1]+dst[i+st])/7;
+      }
+    }
+    dst.set(HR);
+  }
+}
+function buildFields(){
+  const st = stride;
+  for (let i = 0; i < st*st; i++){
+    SM[i] = IA[i] ? 1 : (NB[i] ? 0.5 : 0);
+    HT[i] = IA[i] ? 1 + Math.min(1.2, IC[i]*0.5)
+                  : (NB[i] ? 0.3 + Math.min(0.6, IB[i]*0.4) : 0);
+    RA[i] = AGE[i];
+  }
+  blurHex(SM, SM, 3);            // 实心度：冰=1 内核→边缘渐变
+  blurHex(HT, HT, 2);            // 高度场：给浮雕光照用
+  blurHex(RA, RA, 5);            // 结冰时刻平滑 → 环带刻槽去噪
+}
+
+function render(){
+  const px = IMG.data, st = stride;
+  const rhoMax = 0.85, c0r = N>>1, maxR = Math.max(8, S.maxR);
+  buildFields();
+  for (let r = 1; r <= N; r++){
+    const base = r*st, odd = r&1, y = r - 1, rowBase = y*off.width;
+    for (let c = 1; c <= N; c++){
+      const i = base + c;
+      const x = 2*(c-1) + odd, p = (rowBase + x)*4;
+      const m = SM[i];                                  // 0..1 实心度
+      if (IA[i] || m > 0.22){
+        /* —— 玻璃冰体 —— */
+        // 浮雕光照：光从左上来（高度场沿半径向外下降）
+        const gx = HT[i+1] - HT[i-1];
+        const gy = HT[i+st] - HT[i-st];
+        let lit = 0.5 - 1.9*(gx*0.55 + gy*0.84);
+        lit = lit < 0 ? 0 : lit > 1 ? 1 : lit;
+        // 穹顶：中心厚亮 → 边缘暗
+        const dx = 2*(c-c0r)+odd, dy = (r-c0r)*1.732;
+        const rad = Math.sqrt(dx*dx + dy*dy)/2;
+        const q = Math.min(1, rad/maxR);
+        const dome = 1 - 0.30*q*q;
+        // 年轮刻槽：平滑后的结冰时刻 → 稀疏的生长环纹
+        const ring = 0.92 + 0.08*Math.abs(Math.sin(RA[i]*0.012));
+        // 放射棱线：六向冰脊（与晶臂同轴）
+        const ang = Math.atan2(dy, dx);
+        const vein = 0.94 + 0.06*Math.abs(Math.cos(3*ang));
+        let lum = (0.38 + 0.86*lit) * dome * ring * vein * EXP;
+        lum = lum < 0 ? 0 : lum > 1.25 ? 1.25 : lum;
+        // 三段色标：中蓝暗部 → 亮钢蓝 → 冰白高光（整体高亮，晶莹透亮）
+        let Rr, Gg, Bb;
+        if (lum < 0.5){ const u = lum*2;
+          Rr = 46+64*u;  Gg = 72+78*u;  Bb = 104+82*u;
+        } else { const u = (lum-0.5)*2;
+          Rr = 110+114*u; Gg = 150+94*u; Bb = 186+64*u;
+        }
+        // 边缘菲涅尔：实心度低处提亮成银边
+        const rim = Math.min(1, Math.max(0, (1.15 - m)*1.6));
+        Rr += rim*58; Gg += rim*52; Bb += rim*42;
+        // 非冰格（边界薄雾）整体压暗
+        if (!IA[i]){ Rr*=0.55; Gg*=0.62; Bb*=0.72; }
+        px[p]=Math.min(255,Rr); px[p+1]=Math.min(255,Gg); px[p+2]=Math.min(255,Bb); px[p+3]=255;
+      } else {
+        // 水汽：很淡的圆形光晕
+        const dx = 2*(c-c0r)+odd, dy = (r-c0r)*1.732;
+        const rr = (dx*dx + dy*dy) / (c0r*c0r*1.35);
+        const fall = rr > 1 ? 0 : (1-rr)*(1-rr);
+        const v = Math.sqrt(Math.min(1, ID[i]/rhoMax)) * fall;
+        px[p]=11+16*v; px[p+1]=15+40*v; px[p+2]=21+58*v; px[p+3]=255;
+      }
+    }
+  }
+  octx.putImageData(IMG, 0, 0);
+  const W = view.width, dw = W*0.78*ZOOM, dh = dw*(N*1.732/(2*N+1));
+  vctx.clearRect(0,0,W,view.height);
+  // 冷光晕（bloom）：先画一层模糊放大，再叠清晰本体；整体转 30° → 尖角朝上
+  vctx.save();
+  vctx.translate(W/2 + PANX, view.height/2 + PANY); vctx.rotate(Math.PI/6);
+  vctx.filter = 'blur(26px)'; vctx.globalAlpha = 0.5;
+  vctx.drawImage(off, -dw/2*1.05, -dh/2*1.05, dw*1.05, dh*1.05);
+  vctx.filter = 'none'; vctx.globalAlpha = 1;
+  vctx.drawImage(off, -dw/2, -dh/2, dw, dh);
+  vctx.restore();
+}
+
+/* ============================ UI / 曲线图 ============================== */
+const chart = document.getElementById('chart'), chx = chart.getContext('2d');
+let curSpec, curveRho, curveBeta, CM = 600, playing = false, speed = 1;
+let rhoNow = 0.5, betaNow = 1.4;
+
+function curveAt(arr, t){ return arr[Math.min(CM-1, Math.floor(t*CM))]; }
+function regionName(rho){ return rho > 0.62 ? '高湿蕨叶区' : rho > 0.48 ? '中湿星板区' : '干冷刻面区'; }
+
+function drawChart(){
+  const W = chart.width, H = chart.height;
+  chx.clearRect(0,0,W,H);
+  const L=30,Rm=8,T=26,B=36, w=W-L-Rm, h=H-T-B;
+  const yR = v => T + h*(1 - (v-0.3)/0.55);         // ρ 0.3–0.85
+  const yB = v => T + h*(1 - (v-1.05)/1.05);        // β 1.05–2.1
+  // 区域带
+  chx.fillStyle='rgba(111,196,238,.05)';
+  chx.fillRect(L, yR(0.85), w, yR(0.62)-yR(0.85));
+  chx.fillRect(L, yR(0.62), w, yR(0.48)-yR(0.62));
+  chx.fillStyle='rgba(240,176,78,.05)';
+  chx.fillRect(L, yR(0.48), w, yR(0.30)-yR(0.48));
+  chx.fillStyle='rgba(180,200,215,.4)'; chx.font='18px Songti SC';
+  chx.fillText('高湿蕨叶区', L+w-112, yR(0.72)+5);
+  chx.fillText('中湿星板区', L+w-112, yR(0.55)+5);
+  chx.fillText('干冷刻面区', L+w-112, yR(0.38)+5);
+  // 轴
+  chx.strokeStyle='rgba(140,185,220,.25)'; chx.strokeRect(L,T,w,h);
+  chx.fillStyle='#6f7f90'; chx.font='16px Songti SC';
+  chx.fillText('高', 4, T+14); chx.fillText('低', 4, T+h);
+  chx.fillText('生长进度 0%', L, H-14); chx.fillText('100%', L+w-46, H-14);
+  // 曲线
+  const trace = (arr, yFn, color) => {
+    chx.beginPath();
+    for (let i=0;i<CM;i++){
+      const x = L + w*i/(CM-1), y = yFn(arr[i]);
+      i ? chx.lineTo(x,y) : chx.moveTo(x,y);
+    }
+    chx.strokeStyle=color; chx.lineWidth=2.4; chx.stroke(); chx.lineWidth=1;
+  };
+  trace(curveRho, yR, '#6fc4ee');
+  trace(curveBeta, yB, '#f0b04e');
+  // 进度竖线 + 当前值圆点
+  const p = progress();
+  const x = L + w*p;
+  chx.strokeStyle='rgba(200,215,230,.28)';
+  chx.beginPath(); chx.moveTo(x,T); chx.lineTo(x,T+h); chx.stroke();
+  for (const [v,yf,col] of [[rhoNow,yR,'#6fc4ee'],[betaNow,yB,'#f0b04e']]){
+    chx.beginPath(); chx.arc(x,yf(v),5,0,7); chx.fillStyle=col; chx.fill();
+  }
+}
+
+function setStats(){
+  document.getElementById('vStep').textContent = S.step.toLocaleString();
+  document.getElementById('vIce').textContent  = S.ice.toLocaleString();
+  document.getElementById('vProg').textContent =
+    Math.round(100*progress()) + '%';
+  document.getElementById('vRho').textContent  = rhoNow.toFixed(2);
+  document.getElementById('vBeta').textContent = betaNow.toFixed(2);
+  const t = progress();
+  let segIdx = 0;
+  for (const [t0] of curSpec.rho) if (t >= t0 - 1e-9) segIdx++;
+  segIdx = Math.max(1, segIdx);
+  document.getElementById('tags').innerHTML =
+    `<span class="chip">阶段 ${segIdx} · ${regionName(rhoNow)}</span>` +
+    `<span class="chip">半径 ${S.maxR} 格</span>` +
+    (S.done ? '<span class="chip" style="color:var(--beta);border-color:rgba(240,176,78,.4)">已触边 · 信已寄达</span>' : '');
+}
+
+function loadSpecimen(sp){
+  curSpec = sp;
+  PANX = PANY = 0;
+  curveRho  = sampleCurve(sp.rho,  CM);
+  curveBeta = sampleCurve(sp.beta, CM);
+  rhoNow  = curveAt(curveRho,0); betaNow = curveAt(curveBeta,0);
+  resetSim(rhoNow);
+  document.getElementById('sTitle').textContent =
+    `${String(sp.id).padStart(2,'0')} / ${SPECIMENS.length} · ${sp.name}`;
+  document.getElementById('sSub').textContent = sp.sub || '';
+  setStats(); drawChart(); render();
+}
+
+/* ================================ 主循环 ================================ */
+const SPEEDS = [1, 4, 16, 48];
+function progress(){ return Math.min(1, S.maxR / (N/2 - 12)); }
+
+function frame(){
+  if (playing && !S.done){
+    const n = SPEEDS[speed];
+    for (let k = 0; k < n && !S.done; k++){
+      const t = progress();
+      rhoNow  = Math.min(.85, Math.max(.30, curveAt(curveRho, t)));
+      betaNow = Math.min(2.10,Math.max(1.05,curveAt(curveBeta,t)));
+      epoch(rhoNow, betaNow);
+    }
+    render(); setStats(); drawChart();
+    if (S.done){ playing=false; document.getElementById('bPlay').textContent='✦ 已长成'; }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================================ 交互 ================================= */
+const $ = id => document.getElementById(id);
+$('bPlay').onclick = () => {
+  if (S.done) return;
+  playing = !playing;
+  $('bPlay').textContent = playing ? '⏸ 暂停' : '▶ 生长';
+};
+$('bReset').onclick = () => { loadSpecimen(curSpec); playing = true;
+  $('bPlay').textContent = '⏸ 暂停'; };
+$('bPrev').onclick = () => loadSpecimen(SPECIMENS[(curSpec.id+SPECIMENS.length-2)%SPECIMENS.length]);
+$('bNext').onclick = () => loadSpecimen(SPECIMENS[curSpec.id%SPECIMENS.length]);
+$('bSpeed').onclick = e => { speed=(speed+1)%SPEEDS.length;
+  e.target.textContent='速度 ×'+SPEEDS[speed]; };
+$('bPng').onclick = () => {
+  // 发布级导出：1800px 暗底 + 光晕 + 落款
+  const S0 = 1800, cv = document.createElement('canvas');
+  cv.width = cv.height = S0;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#0a0d13'; x.fillRect(0,0,S0,S0);
+  // 背景极淡水汽雾
+  const g = x.createRadialGradient(S0/2,S0/2,0,S0/2,S0/2,S0*0.62);
+  g.addColorStop(0,'rgba(90,160,200,.10)'); g.addColorStop(1,'rgba(10,13,19,0)');
+  x.fillStyle = g; x.fillRect(0,0,S0,S0);
+  const pad = S0*0.07, side = S0-2*pad;
+  const dw = side*0.82, dh = dw*(N*1.732/(2*N+1));
+  x.imageSmoothingEnabled = true;
+  x.save(); x.translate(S0/2,S0/2); x.rotate(Math.PI/6);
+  x.filter='blur(34px)'; x.globalAlpha=0.55;
+  x.drawImage(off, -dw/2*1.06, -dh/2*1.06, dw*1.06, dh*1.06);
+  x.filter='none'; x.globalAlpha=1;
+  x.drawImage(off, -dw/2, -dh/2, dw, dh);
+  x.restore();
+  x.fillStyle='rgba(160,185,205,.55)';
+  x.font=`${Math.round(S0*0.018)}px "Songti SC",serif`;
+  x.fillText(`回信 #${String(curSpec.id).padStart(2,'0')} · ${curSpec.name} · 2D 实算 · Gravner–Griffeath`, pad, S0-pad*0.55);
+  const a=document.createElement('a');
+  a.download=`回信${String(curSpec.id).padStart(2,'0')}_${curSpec.name}.png`;
+  a.href=cv.toDataURL(); a.click();
+};
+/* 画布独立操控：拖动平移，滚轮缩放，双指捏合缩放，点按才暂停 */
+let drag = null;
+const pts = new Map();           // 多指跟踪（捏合）
+let pinchD0 = 0, pinchZ0 = 1;
+view.style.cursor = 'grab';
+view.addEventListener('pointerdown', e => {
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  view.setPointerCapture(e.pointerId);
+  if (pts.size === 2){
+    const [a,b] = [...pts.values()];
+    pinchD0 = Math.hypot(a.x-b.x, a.y-b.y); pinchZ0 = ZOOM;
+    drag = null;
+  } else if (pts.size === 1){
+    drag = {x:e.clientX, y:e.clientY, moved:false};
+  }
+  view.style.cursor = 'grabbing';
+});
+view.addEventListener('pointermove', e => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pts.size === 2 && pinchD0 > 0){
+    const [a,b] = [...pts.values()];
+    const d = Math.hypot(a.x-b.x, a.y-b.y);
+    if (d > 0){
+      ZOOM = Math.min(4, Math.max(0.6, pinchZ0 * d / pinchD0));
+      $('knZoom').value = ZOOM; render();
+    }
+    return;
+  }
+  if (!drag) return;
+  const rect = view.getBoundingClientRect();
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  PANX += dx * view.width / rect.width;
+  PANY += dy * view.height / rect.height;
+  drag.x = e.clientX; drag.y = e.clientY;
+  render();
+});
+const endPointer = e => {
+  pts.delete(e.pointerId);
+  const wasDrag = drag && drag.moved;
+  if (pts.size === 0){
+    drag = null;
+    view.style.cursor = 'grab';
+    if (!wasDrag && e.type === 'pointerup') $('bPlay').click();
+  } else if (pts.size === 1){
+    const [p] = pts.values();
+    drag = {x:p.x, y:p.y, moved:true};
+  }
+};
+view.addEventListener('pointerup', endPointer);
+view.addEventListener('pointercancel', endPointer);
+view.addEventListener('wheel', e => {
+  e.preventDefault();
+  ZOOM = Math.min(4, Math.max(0.6, ZOOM * (e.deltaY < 0 ? 1.12 : 0.9)));
+  $('knZoom').value = ZOOM;
+  render();
+}, {passive:false});
+view.addEventListener('dblclick', () => {
+  PANX = PANY = 0; ZOOM = 1; $('knZoom').value = 1; render();
+});
+document.addEventListener('keydown', e => {
+  if (e.code==='Space' && e.target.tagName!=='INPUT'){e.preventDefault();$('bPlay').click();}
+  if (e.key==='ArrowRight') $('bNext').click();
+  if (e.key==='ArrowLeft')  $('bPrev').click();
+});
+
+/* 写信：把文字编码成 β(t) 脉冲串 */
+$('bConst').onclick = () => {
+  const rv=+$('knRho').value, bv=+$('knBeta').value;
+  const sp = {id:0, name:`恒定来信 ρ${rv.toFixed(2)}·β${bv.toFixed(2)}`,
+    sub:'两个旋钮 · 恒湿恒阈', dur:24000,
+    rho:[[0,1,C(rv)]], beta:[[0,1,C(bv)]]};
+  SPECIMENS.unshift(sp); if(SPECIMENS.length>92)SPECIMENS.pop();
+  renumber(); loadSpecimen(sp); playing=true;
+  $('bPlay').textContent='⏸ 暂停';
+};
+$('bWrite').onclick = () => {
+  const s = $('txtWord').value.trim() || 'snow';
+  const sp = {id:0, name:`手写信「${s}」`, sub:'文字编码回信 · β 脉冲串',
+    dur: 24000,
+    rho :[[0,1,C(0.55)]],
+    beta:[[0,1,BITS(s,1.72,1.30)]]};
+  SPECIMENS.unshift(sp);
+  if (SPECIMENS.length > 92) SPECIMENS.pop();
+  renumber(); loadSpecimen(sp); playing=true;
+  $('bPlay').textContent='⏸ 暂停';
+};
+function renumber(){ SPECIMENS.forEach((s,i)=>s.id=i+1); }
+
+/* 曝光 / 放大 */
+$('knExp').oninput  = e => { EXP  = +e.target.value; render(); };
+$('knZoom').oninput = e => { ZOOM = +e.target.value; render(); };
+
+/* 画廊 */
+function spark(cv, segs, col, yMin, yMax){
+  const x=cv.getContext('2d'), W=cv.width, H=cv.height, a=sampleCurve(segs,120);
+  x.clearRect(0,0,W,H); x.beginPath();
+  for(let i=0;i<120;i++){const px=6+ (W-12)*i/119, py=H-4-(H-8)*(a[i]-yMin)/(yMax-yMin);
+    i?x.lineTo(px,py):x.moveTo(px,py);}
+  x.strokeStyle=col;x.stroke();
+}
+$('bGal').onclick = () => {
+  const g=$('gal'); g.innerHTML='';
+  for (const sp of SPECIMENS){
+    const d=document.createElement('div'); d.className='gc';
+    d.innerHTML=`<div class="t">#${String(sp.id).padStart(2,'0')} ${sp.name}</div>
+      <div class="r">${sp.sub}</div>`;
+    const cv=document.createElement('canvas');cv.width=200;cv.height=44;
+    d.appendChild(cv);
+    spark(cv, sp.rho, '#6fc4ee', .3,.85);
+    spark(cv, sp.beta,'#f0b04e',1.05,2.1);
+    d.onclick=()=>{loadSpecimen(sp);$('modal').classList.remove('open');
+      playing=true;$('bPlay').textContent='⏸ 暂停';};
+    g.appendChild(d);
+  }
+  $('modal').classList.add('open');
+};
+$('bClose').onclick = () => $('modal').classList.remove('open');
+
+/* 高级参数滑块 */
+const PDEF = [
+  ['alpha α', 'alpha', 0.0005, 0.4,  0.0005],
+  ['theta θ', 'theta', 0.001,  0.1,  0.001 ],
+  ['kappa κ', 'kappa', 0.005,  0.3,  0.001 ],
+  ['mu μ',    'mu',    0,      0.1,  0.001 ],
+  ['gamma γ', 'gamma', 0,      0.05, 0.0005],
+  ['sigma σ', 'sigma', 0,      0.001,0.000005],
+  ['resup λ', 'resup', 0,      0.002,0.00002],
+];
+for (const [label,key,lo,hi,st] of PDEF){
+  const row=document.createElement('div');
+  row.style.display='contents';
+  row.innerHTML=`<span>${label}</span>
+    <input type="range" min="${lo}" max="${hi}" step="${st}" value="${P[key]}">
+    <span class="v">${P[key]}</span>`;
+  const [inp,v]=[row.querySelector('input'),row.querySelector('.v')];
+  inp.oninput=()=>{P[key]=+inp.value;v.textContent=(+inp.value).toFixed(4);};
+  $('pgrid').appendChild(row);
+}
+
+/* ================= 背景音乐：WebAudio 生成式环境音乐 =================
+   C 宫五声音阶随机漫步旋律 + 慢变和声垫 + 延迟混响。无外部资源，离线可播。
+   浏览器要求用户手势后才能出声 → 首次交互时自动开播。 */
+let AC = null, musGain = null, musOn = true, musTimer = null, melIdx = 4;
+const PENT = [261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99,880.00];
+const CHORDS = [[0,4,7],[5,9,12],[7,11,14],[2,5,9]];   // 以半音计的进行（对 C）
+const SEMI = k => 261.63 * Math.pow(2, k/12);
+
+function musNote(f, t, dur, vol, type){
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(musGain);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+
+let chordStep = 0, tickN = 0;
+function musTick(){
+  if (!AC || !musOn) return;
+  const t = AC.currentTime + 0.06;
+  tickN++;
+  // 旋律：五声音阶±1 漫步，偶尔跳音；八成概率出声
+  if (Math.random() < 0.82){
+    melIdx += Math.random() < 0.6 ? (Math.random()<0.5?-1:1) : (Math.random()<0.5?-2:2);
+    melIdx = Math.max(0, Math.min(PENT.length-1, melIdx));
+    const d = 1.2 + Math.random()*1.6;
+    musNote(PENT[melIdx], t, d, 0.11);
+    musNote(PENT[melIdx]*2.001, t, d*0.6, 0.022, 'triangle');   // 泛音铃感
+  }
+  // 和声垫：每 4 拍换一组三音，慢起慢落
+  if (tickN % 4 === 1){
+    chordStep = (chordStep + 1) % CHORDS.length;
+    for (const k of CHORDS[chordStep]){
+      musNote(SEMI(k)/2, t, 4.5, 0.030, 'triangle');
+      musNote(SEMI(k),   t, 4.5, 0.016, 'sine');
+    }
+  }
+}
+
+function musStart(){
+  if (!AC){
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    musGain = AC.createGain(); musGain.gain.value = 0.5;
+    // 简单厅堂：延迟反馈当混响
+    const dry = AC.createGain(); dry.gain.value = 0.8;
+    const dly = AC.createDelay(1); dly.delayTime.value = 0.32;
+    const fb  = AC.createGain(); fb.gain.value = 0.38;
+    const wet = AC.createGain(); wet.gain.value = 0.45;
+    musGain.connect(dry); dry.connect(AC.destination);
+    musGain.connect(dly); dly.connect(fb); fb.connect(dly);
+    dly.connect(wet); wet.connect(AC.destination);
+    musTimer = setInterval(musTick, 430);
+  }
+  AC.resume(); musOn = true; $('bMus').classList.add('on');
+}
+function musStop(){ musOn = false; $('bMus').classList.remove('on');
+  if (AC) AC.suspend(); }
+$('bMus').onclick = () => musOn ? musStop() : musStart();
+// 首次手势开播（自动播放限制）
+const kick = () => { if (musOn) musStart();
+  window.removeEventListener('pointerdown', kick);
+  window.removeEventListener('keydown', kick); };
+window.addEventListener('pointerdown', kick);
+window.addEventListener('keydown', kick);
+
+/* ================================ 启动 ================================= */
+const urlN = +new URLSearchParams(location.search).get('n');
+if (urlN) N = Math.max(160, Math.min(800, urlN));
+allocSim(); setupCanvases();
+loadSpecimen(SPECIMENS[0]);
+playing = true; $('bPlay').textContent='⏸ 暂停';
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
